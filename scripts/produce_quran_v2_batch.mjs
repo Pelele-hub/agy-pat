@@ -664,10 +664,16 @@ export async function produceQuranV2Video({
   // --- Step 10: Git Commit & Push ---
   console.log(`[Git Sync] Syncing updated queue & state to origin/main...`);
   try {
-    execSync(`git pull --rebase --autostash origin main`, { cwd: ROOT_DIR });
     execSync(`git add jobs/cloud_publish_queue.json jobs/quran_v2_progress_state.json`, { cwd: ROOT_DIR });
-    execSync(`git commit -m "feat: produce and queue Quran V2 Minshawi Video #${seriesNumber} (${reelTitle}) [skip ci]"`, { cwd: ROOT_DIR });
-    execSync(`git push origin main`, { cwd: ROOT_DIR });
+    execSync(`git commit -m "feat: produce and queue Quran V2 Minshawi Video #${seriesNumber} (${reelTitle}) [skip ci]" -- jobs/cloud_publish_queue.json jobs/quran_v2_progress_state.json`, { cwd: ROOT_DIR });
+    try {
+      execSync(`git push origin main`, { cwd: ROOT_DIR });
+    } catch {
+      // If origin/main advanced during render, pull --rebase only on clean repo or merge queue/state cleanly
+      execSync(`git fetch origin main`, { cwd: ROOT_DIR });
+      execSync(`git rebase --autostash origin/main`, { cwd: ROOT_DIR });
+      execSync(`git push origin main`, { cwd: ROOT_DIR });
+    }
     console.log(`[Git Sync] ✓ Committed and pushed to GitHub!`);
   } catch (gitErr) {
     console.warn(`[Git Sync Notice]:`, gitErr.message);
