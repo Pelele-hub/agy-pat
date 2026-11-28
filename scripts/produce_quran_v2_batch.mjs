@@ -409,45 +409,43 @@ export async function produceQuranV2Video({
   await browser.close();
   console.log(`[Typography Engine] All ${chunks.length} subtitle phrase cards rendered!`);
 
-  // --- Step 5: Google Flow Visual Generation ---
-  let sceneImages = [];
-  let existingScenes = true;
-  for (let i = 1; i <= imageCount; i++) {
-    const fPath = path.join(jobDir, `scene_${i}.jpeg`);
-    if (!fs.existsSync(fPath) || fs.statSync(fPath).size === 0) {
-      existingScenes = false;
-      break;
+  // --- Step 5: Google Flow Visual Generation (Per-Scene Resume + Auto-Retry) ---
+  const sceneImages = [];
+  const missingIndices = [];
+  for (let i = 0; i < imageCount; i++) {
+    const fPath = path.join(jobDir, `scene_${i + 1}.jpeg`);
+    if (fs.existsSync(fPath) && fs.statSync(fPath).size > 0) {
+      sceneImages[i] = fPath;
+    } else {
+      missingIndices.push(i);
     }
   }
 
-  if (existingScenes) {
+  if (missingIndices.length === 0) {
     console.log(`[Flow Visuals] Reusing ${imageCount} existing high-res Flow scenes from ${jobDir}...`);
-    for (let i = 1; i <= imageCount; i++) {
-      sceneImages.push(path.join(jobDir, `scene_${i}.jpeg`));
-    }
   } else {
+    if (missingIndices.length < imageCount) {
+      console.log(`[Flow Visuals] Resuming: ${imageCount - missingIndices.length}/${imageCount} scenes already cached, generating ${missingIndices.length} missing scene(s)...`);
+    }
     await verifyFlowBridge();
     const promptsPool = THEMATIC_CATEGORIES[resolvedCategory] || THEMATIC_CATEGORIES.islamic_architecture;
     const startOffset = ((Number(seriesNumber) || 1) - 1) * imageCount;
-    const selectedPrompts = [];
-    for (let i = 0; i < imageCount; i++) {
-      selectedPrompts.push(promptsPool[(startOffset + i) % promptsPool.length]);
-    }
-
-    console.log(`\n[Flow Visuals] Preparing ${selectedPrompts.length} prompts for category: "${resolvedCategory}"...`);
     const token = getFlowToken();
     const projectName = `QuranV2_${timestamp}`;
 
-    const scenesPayload = selectedPrompts.map((prompt, idx) => ({
-      prompt: prompt.endsWith('.') ? prompt : `${prompt}.`,
-      model: 'Nano Banana 2.1',
-      aspect_ratio: '9:16',
-      download_quality: 'original',
-      type: 'image',
-      scene: `scene-${String(idx + 1).padStart(2, '0')}`
-    }));
+    const scenesPayload = missingIndices.map((idx) => {
+      const prompt = promptsPool[(startOffset + idx) % promptsPool.length];
+      return {
+        prompt: prompt.endsWith('.') ? prompt : `${prompt}.`,
+        model: 'Nano Banana 2.1',
+        aspect_ratio: '9:16',
+        download_quality: 'original',
+        type: 'image',
+        scene: `scene-${String(idx + 1).padStart(2, '0')}`
+      };
+    });
 
-    console.log(`[Flow Visuals] Submitting batch of ${scenesPayload.length} scenes to Google Flow via MCP...`);
+    console.log(`\n[Flow Visuals] Submitting ${scenesPayload.length} prompt(s) for category: "${resolvedCategory}"...`);
     let genRes;
     for (let gAttempt = 1; gAttempt <= 3; gAttempt++) {
       try {
@@ -470,12 +468,19 @@ export async function produceQuranV2Video({
     }
 
     const genData = await genRes.json();
-    const jobIds = (genData.jobs || []).map(j => j.id);
+    const submittedJobs = genData.jobs || [];
+    const jobToSceneIdx = new Map();
+    const retryCounts = new Map();
+    const jobIds = submittedJobs.map((j, pos) => {
+      jobToSceneIdx.set(j.id, missingIndices[pos]);
+      retryCounts.set(j.id, 0);
+      return j.id;
+    });
     console.log(`[Flow Visuals] Flow jobs submitted: ${jobIds.map(id => id.slice(0, 8)).join(', ')}`);
 
-    console.log(`[Flow Visuals] Waiting for all ${jobIds.length} scenes to complete (safe timeout 15m)...`);
+    console.log(`[Flow Visuals] Waiting for ${jobIds.length} scene(s) to complete (with auto-retry on failure)...`);
     const flowStart = Date.now();
-    let completedJobs = [];
+    const savedJobs = new Set();
 
     while (Date.now() - flowStart < 15 * 60 * 1000) {
       try {
@@ -487,31 +492,52 @@ export async function produceQuranV2Video({
         if (waitRes.ok) {
           const waitData = await waitRes.json();
           const currentJobs = waitData.jobs || [];
-          const finished = currentJobs.filter(j => j.status === 'done');
-          console.log(`[Flow Visuals] Progress: ${finished.length}/${jobIds.length} scenes finished.`);
-          if (finished.length === jobIds.length) {
-            completedJobs = currentJobs;
+          const failedToRetry = [];
+
+          for (const j of currentJobs) {
+            const sceneIdx = jobToSceneIdx.get(j.id);
+            if (j.status === 'done' && j.files?.[0] && !savedJobs.has(j.id)) {
+              const targetFile = path.join(jobDir, `scene_${sceneIdx + 1}.jpeg`);
+              fs.copyFileSync(j.files[0], targetFile);
+              sceneImages[sceneIdx] = targetFile;
+              savedJobs.add(j.id);
+              console.log(`[Flow Visuals] ✅ Scene ${sceneIdx + 1} ready: ${targetFile}`);
+            } else if (j.status === 'failed') {
+              const tries = retryCounts.get(j.id) || 0;
+              if (tries < 3) {
+                retryCounts.set(j.id, tries + 1);
+                failedToRetry.push(j.id);
+              } else {
+                throw new Error(`Flow scene ${sceneIdx + 1} (${j.id}) failed after 3 retries: ${j.error || 'unknown'}`);
+              }
+            }
+          }
+
+          if (failedToRetry.length > 0) {
+            console.warn(`[Flow Visuals] Auto-retrying ${failedToRetry.length} failed Flow job(s): ${failedToRetry.join(', ')}`);
+            await fetch(`${FLOW_API_BASE}/retry`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-flow-token': token },
+              body: JSON.stringify({ job_ids: failedToRetry })
+            }).catch(() => {});
+          }
+
+          console.log(`[Flow Visuals] Progress: ${savedJobs.size}/${jobIds.length} missing scenes saved.`);
+          if (savedJobs.size === jobIds.length) {
             break;
           }
         } else {
           console.warn(`[Flow Visuals] Wait returned status ${waitRes.status}, continuing to poll...`);
         }
       } catch (waitErr) {
+        if (waitErr.message?.includes('failed after 3 retries')) throw waitErr;
         console.warn(`[Flow Visuals] Polling connection hiccup (${waitErr.message}), retrying in 4s...`);
       }
       await sleep(4000);
     }
 
-    if (completedJobs.length < imageCount) {
-      throw new Error(`Flow scenes generation timed out! Finished: ${completedJobs.length}/${imageCount}`);
-    }
-
-    for (let i = 0; i < imageCount; i++) {
-      const srcFile = completedJobs[i].files[0];
-      const targetFile = path.join(jobDir, `scene_${i + 1}.jpeg`);
-      fs.copyFileSync(srcFile, targetFile);
-      sceneImages.push(targetFile);
-      console.log(`[Flow Visuals] ✅ Scene ${i + 1} ready: ${targetFile}`);
+    if (savedJobs.size < jobIds.length) {
+      throw new Error(`Flow scenes generation timed out! Finished: ${savedJobs.size}/${jobIds.length}`);
     }
   }
 
