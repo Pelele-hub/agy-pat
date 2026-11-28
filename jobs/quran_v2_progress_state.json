@@ -1,17 +1,17 @@
 {
   "currentSurah": 2,
-  "nextAyah": 41,
+  "nextAyah": 45,
   "reciter": "Sheikh Muhammad Siddiq Al-Minshawi",
   "reciterId": 9,
-  "lastRunAt": "2026-11-28T15:08:01.030Z",
+  "lastRunAt": "2026-11-28T21:43:35.808Z",
   "lastBatch": {
-    "surahRange": "2:38 -> 2:40",
-    "duration": 71.34,
-    "category": "countryside_and_rural_life",
-    "imageDuration": 14.668000000000001,
-    "imageCount": 5,
-    "outputMp4": "quran_v2_minshawi_1795877884299_output.mp4",
-    "completedAt": "2026-11-28T15:08:01.030Z"
+    "surahRange": "2:41 -> 2:44",
+    "duration": 62.87,
+    "category": "aerial_and_drone_views",
+    "imageDuration": 16.0925,
+    "imageCount": 4,
+    "outputMp4": "quran_v2_minshawi_1795901656603_output.mp4",
+    "completedAt": "2026-11-28T21:43:35.808Z"
   },
   "history": [
     {
@@ -125,6 +125,14 @@
       "category": "countryside_and_rural_life",
       "outputFile": "quran_v2_minshawi_1795877884299_output.mp4",
       "timestamp": "2026-11-28T15:08:01.030Z"
+    },
+    {
+      "start": "2:41",
+      "end": "2:44",
+      "duration": "62.87",
+      "category": "aerial_and_drone_views",
+      "outputFile": "quran_v2_minshawi_1795901656603_output.mp4",
+      "timestamp": "2026-11-28T21:43:35.808Z"
     }
   ]
 }
