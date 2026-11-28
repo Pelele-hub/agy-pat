@@ -15,7 +15,7 @@ const BUFFER_API_URL = 'https://api.buffer.com';
 export const CHANNELS = [
   {
     channelName: 'YouTube Shorts',
-    channelId: '6af071d462b70b94b0bde992',
+    channelId: '6b0ae1038541f09ecbd3a32e',
     service: 'youtube'
   },
   {

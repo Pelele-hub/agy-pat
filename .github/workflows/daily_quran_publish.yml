@@ -1,9 +1,9 @@
-name: Daily 8:00 AM & 8:00 PM Quran Reel Publisher
+name: Quran 6AM & 6PM Buffer Scheduler
 
 on:
   schedule:
-    # 08:00 UTC = 8:00 AM & 20:00 UTC = 8:00 PM (Morocco / UTC)
-    - cron: '0 8,20 * * *'
+    # Run right after 06:00 & 18:00 Casablanca publish times (+ backup windows in case of GitHub cron delays)
+    - cron: '23 0,7,12,19 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub Actions tab anytime
 
 permissions:
@@ -17,12 +17,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 18
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24
 
-      - name: Run Daily Cloud Publisher
+      - name: Schedule Upcoming Posts in Buffer (6AM & 6PM Casablanca)
         env:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
         run: |
@@ -33,4 +33,4 @@ jobs:
           git config --global user.name "Quran Studio Bot"
           git config --global user.email "bot@quranstudio.local"
           git add jobs/cloud_publish_queue.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-published daily reel [skip ci]" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-scheduled Quran reel in Buffer [skip ci]" && git push)

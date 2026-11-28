@@ -968,9 +968,35 @@
       "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795877884299_output.mp4",
       "surah": 2,
       "engine": "quran_v2_minshawi",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-28T15:08:01.022Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-11-28T22:38:29.401Z",
+      "scheduledSlot": "2026-11-29T06:00:00.000Z",
+      "scheduledDueAt": "2026-11-29T06:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b0b57e16deb644351e56614",
+          "dueAt": "2026-11-29T06:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b0b57e2c2c05b6cf4a99e7c",
+          "dueAt": "2026-11-29T06:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b0b57e35d4376bde3e3b601",
+          "dueAt": "2026-11-29T06:00:00.000Z",
+          "status": "scheduled"
+        }
+      ]
     },
     {
       "id": "quran_v2_1795902215805_iyk638",
@@ -981,9 +1007,35 @@
       "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795901656603_output.mp4",
       "surah": 2,
       "engine": "quran_v2_minshawi",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-28T21:43:35.805Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-11-28T22:38:31.614Z",
+      "scheduledSlot": "2026-11-29T18:00:00.000Z",
+      "scheduledDueAt": "2026-11-29T18:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b0b57e55d4376bde3e3b697",
+          "dueAt": "2026-11-29T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b0b57e56deb644351e56693",
+          "dueAt": "2026-11-29T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b0b57e65e276ead9fdc92f9",
+          "dueAt": "2026-11-29T18:00:00.000Z",
+          "status": "scheduled"
+        }
+      ]
     },
     {
       "id": "quran_v2_1795902764625_q2ztaf",
@@ -1038,5 +1090,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-11-28T22:22:50.055Z"
+  "updatedAt": "2026-11-28T22:38:31.614Z"
 }
