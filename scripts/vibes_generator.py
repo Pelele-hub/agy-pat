@@ -68,17 +68,30 @@ def generate_vibes_clips(prompts, output_dir="assets/visuals/vibes_ai", job_id="
         dest_path = os.path.join(output_dir, filename)
 
         print(f"[Vibes.ai] Submitting Prompt {i+1}: \"{p[:60]}...\"", flush=True)
-        # generate with poll=False to submit immediately
-        res = client.generate_video(
-            project_id=project_id,
-            prompt=p,
-            aspect_ratio=AspectRatio.PORTRAIT,
-            resolution=Resolution.P720,
-            variations=1,
-            poll=False
-        )
-        batch_id = res.get("batchId") or res.get("id") or res.get("batch_id") or (res.get("batch", {}).get("id") if isinstance(res.get("batch"), dict) else None)
-        print(f"  -> Submitted batch: {batch_id}", flush=True)
+        batch_id = None
+        max_retries = 4
+        for attempt in range(max_retries):
+            try:
+                res = client.generate_video(
+                    project_id=project_id,
+                    prompt=p,
+                    aspect_ratio=AspectRatio.PORTRAIT,
+                    resolution=Resolution.P720,
+                    variations=1,
+                    poll=False
+                )
+                batch_id = res.get("batchId") or res.get("id") or res.get("batch_id") or (res.get("batch", {}).get("id") if isinstance(res.get("batch"), dict) else None)
+                if batch_id:
+                    print(f"  -> Submitted batch: {batch_id}", flush=True)
+                    break
+            except Exception as e:
+                wait_sec = (attempt + 1) * 4
+                print(f"  [Attempt {attempt+1}/{max_retries}] Vibes busy/error: {e}. Retrying in {wait_sec}s...", flush=True)
+                time.sleep(wait_sec)
+
+        if not batch_id:
+            raise RuntimeError(f"Failed to submit prompt {i+1} after {max_retries} attempts.")
+
         batch_ids.append({
             "index": i + 1,
             "batch_id": batch_id,
@@ -86,7 +99,7 @@ def generate_vibes_clips(prompts, output_dir="assets/visuals/vibes_ai", job_id="
             "prompt": p,
             "downloaded": False
         })
-        time.sleep(1.2) # brief throttle between submissions
+        time.sleep(2.5) # safe throttle between submissions
 
     # 2. Poll and download videos as soon as videoUrl is ready on CDN
     print(f"\n[Vibes.ai] Polling Meta AI CDN for completed video clips...", flush=True)
@@ -108,7 +121,9 @@ def generate_vibes_clips(prompts, output_dir="assets/visuals/vibes_ai", job_id="
                     video_url = item.get("videoUrl")
                     if video_url:
                         print(f"[Vibes.ai] Clip {b['index']} ready on Meta CDN! Downloading...", flush=True)
-                        urllib.request.urlretrieve(video_url, b["dest_path"])
+                        req = urllib.request.Request(video_url, headers={'User-Agent': 'Mozilla/5.0'})
+                        with urllib.request.urlopen(req) as resp, open(b["dest_path"], "wb") as out:
+                            out.write(resp.read())
                         file_size = os.path.getsize(b["dest_path"])
                         print(f"  [SUCCESS] Clip {b['index']} saved to {b['dest_path']} ({file_size} bytes)", flush=True)
                         b["downloaded"] = True

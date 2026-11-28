@@ -30,68 +30,26 @@ const RELEASE_TAG = 'stock-videos';
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-export const THEMATIC_CATEGORIES = {
-  cascading_waterfalls_rivers: [
-    "Cinematic vertical 9:16 macro shot of a crystal clear turquoise mountain waterfall cascading gently over smooth mossy river rocks, soft morning sun rays piercing through mist, peaceful, tranquil, hyper-realistic, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 panoramic view of a wide serene winding river meandering through a lush green valley at golden hour sunset, calm gentle ripples reflecting the golden sky, peaceful water, 4k hyper-realistic, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 slow-motion close-up of pure mountain spring water bubbling softly over jade-green riverbed pebbles, sun glints on the surface, tranquil zen atmosphere, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 majestic tiered waterfall in an enchanted bamboo and weeping willow forest at dawn, ethereal morning fog rising from the calm plunge pool, spiritual serenity, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 high-angle shot looking down at a tranquil crystal-clear turquoise river pool surrounded by ancient ferns and blooming water lilies, gentle sunlight filtering through trees, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 serene view of a calm river estuary at blue hour twilight, still reflective mirror water reflecting distant mountain silhouettes and a faint crescent moon, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 close-up of a gentle veil waterfall flowing softly like silk into an emerald forest pool, lush hanging vines and soft ambient morning light, 4k hyper-realistic, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 drone shot flying smoothly over a roaring crystal clear alpine river cutting through lush emerald moss canyons at sunrise, 4k hyper-realistic, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 serene hidden waterfall pouring into a deep turquoise grotto pool, soft sunbeams filtering through cave opening, peaceful tranquility, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 wide peaceful sunset over a tranquil river bend lined with flowering reeds and gentle weeping willows, golden pink reflections on water, 4k, clean frame, absolutely no watermarks, no logos, no text"
-  ],
-  misty_forests_big_trees: [
-    "Cinematic vertical 9:16 towering ancient redwood giant trees shrouded in soft rolling morning fog, ethereal golden sunbeams streaming through the lush green canopy, majestic, tranquil, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 slow low-angle perspective looking up at colossal emerald pine trees meeting the misty dawn sky, soft warm sunlight piercing the morning clouds, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 peaceful moss-covered forest path winding between ancient weeping willow trees, soft glowing ambient twilight, profound stillness, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 tranquil sun-dappled grove of giant birch trees in a quiet morning valley, soft dewdrops glistening on lush green ferns, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 panoramic view of an expansive ancient forest canopy rolling across misty mountain ridges at golden sunrise, 4k hyper-realistic, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 intimate close-up of an ancient gnarly oak tree branch draped in soft emerald moss, gentle golden morning light illuminating dancing dust motes, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 serene deep woodland stream flowing softly between massive mossy tree trunks at dawn, sunbeams breaking through canopy, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 magical sunlit grove in an ancient cedar forest, golden ethereal light filtering through misty branches, lush carpet of emerald moss, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 towering mossy ancient forest giants reflected in a still, glass-like forest tarn at dawn, soft rolling mist, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 high canopy shot looking up through ancient autumn maple and cedar branches as morning sunlight dances on falling golden leaves, 4k, clean frame, absolutely no watermarks, no logos, no text"
-  ],
-  grand_mosques: [
-    "Cinematic vertical 9:16 low-angle shot of a majestic grand white marble mosque courtyard at dawn, polished mirror marble reflecting soft lavender sunrise clouds and glowing warm lanterns, tranquil, spiritual, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 serene perspective looking through intricate Islamic geometric marble arches toward a soaring illuminated minaret against a twilight sky, ethereal golden glow, peaceful, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 wide view of a magnificent grand mosque surrounded by calm reflective turquoise water fountains at golden hour sunset, warm ambient light, awe-inspiring tranquility, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 close-up architectural shot of elegant arabesque carved marble pillars and illuminated lanterns inside a peaceful prayer hall, soft morning light beams, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 high-angle view over majestic turquoise and gold domes of an ancient grand mosque emerging through soft dawn mist, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 dusk view of a breathtaking grand mosque with illuminated white domes reflected in perfectly still reflecting pool, deep indigo evening sky with crescent moon, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 intricate ceiling dome with gold arabesque mosaic patterns and a grand warm chandelier softly glowing in quiet mosque interior, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 wide breathtaking view of grand white marble mosque arches framing a calm reflecting pool under a soft golden dawn sky, ethereal peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 majestic soaring minaret rising into a peaceful twilight sky with a delicate crescent moon, warm lantern glow on carved stone, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 interior perspective of a quiet grand mosque prayer hall with sunlight streaming through stained glass arches onto ornate carpets, spiritual tranquility, 4k, clean frame, absolutely no watermarks, no logos, no text"
-  ],
-  al_madinah: [
-    "Cinematic vertical 9:16 serene view of Al-Madinah Al-Munawwarah giant shaded architectural umbrellas open in the courtyard at golden dawn, soft warm light, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 majestic perspective looking up at the illuminated minarets of the Prophet's Mosque at blue hour dusk, soft golden glowing lanterns, profound reverence and calm, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 peaceful panoramic view of the vast marble courtyard in Medina at sunrise, golden sun rays glistening across polished stone, serene, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 close-up of intricate gold Arabic calligraphy and green marble architectural motifs in Medina, soft ambient illumination, spiritual elegance, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 tranquil twilight view of Medina skyline with illuminated domes against a serene violet and amber sunset sky, peaceful atmosphere, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 early morning view across the quiet Medina marble plaza with morning mist kissing distant mountains, soft warm sunbeams, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 breathtaking low angle view of illuminated white and green domes of Medina under a tranquil starry night sky, ethereal golden glow, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 serene panoramic view of the Prophet's Mosque courtyard with illuminated green dome and minarets against an amber sunset, peaceful spiritual serenity, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 close-up of polished white marble courtyard tiles reflecting the warm glow of evening lanterns at Al-Madinah Al-Munawwarah, tranquil atmosphere, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 beautiful dawn view over Al-Madinah Al-Munawwarah with soft purple morning clouds and gentle sun rays illuminating the mosque skyline, 4k, clean frame, absolutely no watermarks, no logos, no text"
-  ],
-  majestic_mountains_skies: [
-    "Cinematic vertical 9:16 breathtaking view of towering snow-dusted alpine mountain peaks bathed in ethereal rose-gold morning light, tranquil sea of clouds rolling gently below, spiritual awe, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 peaceful view looking out from a high mountain ridge at sunset, radiant golden and purple light rays spreading across the cosmic twilight sky, profound stillness, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 macro shot of a solitary alpine wildflower resting on rugged granite cliff edge overlooking a vast misty mountain valley, morning dew, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 dramatic cloudscape of majestic golden sunbeams piercing through billowing thundercloud formations over distant peaks, heavenly and calm, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 starry night sky filled with the glowing Milky Way galaxy arching gracefully over tranquil silhouetted mountain ridges, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 serene mountain plateau with calm reflective lake mirroring the towering cliffs and soft pastel morning sky, crystal clear water, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 majestic aerial perspective flying above glowing sunset clouds toward sharp mountain silhouettes under twilight sky, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 sweeping aerial view of majestic snow-capped mountain peaks rising above an endless ocean of golden sunrise clouds, awe-inspiring tranquility, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 peaceful alpine lake nestled at the foot of towering granite peaks at twilight, crystal mirror reflections of starry cosmos, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 dramatic sunbeams breaking through morning mist over rolling alpine meadows and distant rugged mountain spires, 4k, clean frame, absolutely no watermarks, no logos, no text"
-  ]
-};
+const SURAHS_META_FILE = path.join(ROOT_DIR, 'assets', 'quran_surahs.json');
+function getSurahNames(surahId) {
+  try {
+    if (fs.existsSync(SURAHS_META_FILE)) {
+      const list = JSON.parse(fs.readFileSync(SURAHS_META_FILE, 'utf-8'));
+      const entry = Array.isArray(list) ? list.find(s => Number(s.id) === Number(surahId)) : null;
+      if (entry) {
+        return {
+          nameSimple: entry.name_simple || `Surah ${surahId}`,
+          nameArabic: entry.name_arabic || String(surahId)
+        };
+      }
+    }
+  } catch {}
+  return { nameSimple: surahId === 2 ? 'Al-Baqarah' : `${surahId}`, nameArabic: surahId === 2 ? 'البقرة' : `${surahId}` };
+}
+
+import { THEMATIC_CATEGORIES, resolveCategoryKey } from './quran_v2_categories.mjs';
+
+export { THEMATIC_CATEGORIES };
 
 function getFlowToken() {
   if (!fs.existsSync(FLOW_TOKEN_FILE)) {
@@ -264,29 +222,30 @@ export async function produceQuranV2Video({
   endWord = null,
   category,
   seriesNumber,
-  jobId: customJobId = null
+  jobId: customJobId = null,
+  renderOnly = false,
+  outputPath: customOutputPath = null
 }) {
   const timestamp = Date.now();
   const jobId = customJobId || `quran_v2_minshawi_${timestamp}`;
   const jobDir = path.join(JOBS_DIR, jobId);
   fs.mkdirSync(jobDir, { recursive: true });
+  const resolvedCategory = resolveCategoryKey(category);
 
   console.log(`\n======================================================`);
   console.log(`[Quran Studio V2] BATCH PRODUCTION (Series #${seriesNumber})`);
   console.log(`Job ID: ${jobId}`);
   console.log(`Reciter: Sheikh Muhammad Siddiq Al-Minshawi (الشيخ محمد صديق المنشاوي)`);
   console.log(`Passage: Surah ${surah}:${startAyah} (word ${startWord}) - ${surah}:${endAyah} (word ${endWord || 'end'})`);
-  console.log(`Category: "${category}"`);
+  console.log(`Category: "${resolvedCategory}"${renderOnly ? ' [RENDER-ONLY TEST MODE]' : ''}`);
   console.log(`======================================================\n`);
 
-  // --- Step 1: Pre-Flight Bridge Verification ---
-  await verifyFlowBridge();
-
-  // --- Step 2: Fetch Quran Data & Timings ---
+  // --- Step 1: Fetch Quran Data & Timings ---
   const { batchStartMs, batchEndMs, totalDuration, chunks } = await fetchBatchData(surah, startAyah, endAyah, startWord, endWord);
 
-  const imageCount = Math.max(5, Math.min(8, Math.round(totalDuration / 9.2)));
-  const transitionDur = 0.300; // 300ms seamless dissolve with zero dip-to-black
+  const TARGET_SCENE_SECONDS = 15.0;
+  const imageCount = Math.max(3, Math.round(totalDuration / TARGET_SCENE_SECONDS));
+  const transitionDur = 0.500; // 500ms seamless dissolve with zero dip-to-black
   const sceneDur = (totalDuration + (imageCount - 1) * transitionDur) / imageCount;
 
   console.log(`\n[Planning] Total Duration: ${totalDuration.toFixed(2)}s`);
@@ -395,13 +354,15 @@ export async function produceQuranV2Video({
       sceneImages.push(path.join(jobDir, `scene_${i}.jpeg`));
     }
   } else {
-    const promptsPool = THEMATIC_CATEGORIES[category] || THEMATIC_CATEGORIES.majestic_mountains_skies;
+    await verifyFlowBridge();
+    const promptsPool = THEMATIC_CATEGORIES[resolvedCategory] || THEMATIC_CATEGORIES.islamic_architecture;
+    const startOffset = ((Number(seriesNumber) || 1) - 1) * imageCount;
     const selectedPrompts = [];
     for (let i = 0; i < imageCount; i++) {
-      selectedPrompts.push(promptsPool[i % promptsPool.length]);
+      selectedPrompts.push(promptsPool[(startOffset + i) % promptsPool.length]);
     }
 
-    console.log(`\n[Flow Visuals] Preparing ${selectedPrompts.length} prompts for category: "${category}"...`);
+    console.log(`\n[Flow Visuals] Preparing ${selectedPrompts.length} prompts for category: "${resolvedCategory}"...`);
     const token = getFlowToken();
     const projectName = `QuranV2_${timestamp}`;
 
@@ -485,23 +446,25 @@ export async function produceQuranV2Video({
   // --- Step 6: Master FFmpeg Composite Pipeline ---
   console.log(`\n[Composite Engine] Constructing multi-layer filtergraph for ${imageCount} scenes (~${sceneDur.toFixed(2)}s each)...`);
   const phoneFrame = path.join(OVERLAYS_DIR, 'phone_frame_clean.png');
-  const outputMp4 = path.join(OUTPUT_DIR, `${jobId}_output.mp4`);
-  const crossfadeDur = 0.30;
+  const outputMp4 = customOutputPath || path.join(OUTPUT_DIR, `${jobId}_output.mp4`);
 
-  const liteZoomProfiles = [
-    { zoom: "min(1.0+0.00022*on,1.06)", x: "iw/2-(iw/zoom/2)", y: "ih/2-(ih/zoom/2)+0.02*on" },
-    { zoom: "min(1.01+0.00020*on,1.06)", x: "iw/2-(iw/zoom/2)-0.03*on", y: "ih/2-(ih/zoom/2)" },
-    { zoom: "max(1.06-0.00020*on,1.01)", x: "iw/2-(iw/zoom/2)", y: "ih/2-(ih/zoom/2)-0.03*on" },
-    { zoom: "min(1.01+0.00022*on,1.06)", x: "iw/2-(iw/zoom/2)+0.03*on", y: "ih/2-(ih/zoom/2)" },
-    { zoom: "min(1.0+0.00020*on,1.06)", x: "iw/2-(iw/zoom/2)", y: "ih/2-(ih/zoom/2)+0.02*on" },
-    { zoom: "max(1.06-0.00022*on,1.01)", x: "iw/2-(iw/zoom/2)+0.04*on", y: "ih/2-(ih/zoom/2)" },
-    { zoom: "min(1.01+0.00020*on,1.06)", x: "iw/2-(iw/zoom/2)-0.02*on", y: "ih/2-(ih/zoom/2)" },
-    { zoom: "min(1.0+0.00022*on,1.06)", x: "iw/2-(iw/zoom/2)", y: "ih/2-(ih/zoom/2)+0.02*on" }
+  const dFrames = Math.ceil(sceneDur * 30);
+  const progressNorm = `on/${Math.max(1, dFrames - 1)}`;
+  // Alternating slow cinematic Ken Burns motions (~15s per scene):
+  // 0: Zoom In | 1: Pan Left -> Right | 2: Zoom Out | 3: Pan Right -> Left | 4: Tilt Bottom -> Top | 5: Tilt Top -> Bottom
+  const cameraProfiles = [
+    { name: 'zoom_in', zoom: `1.00+0.16*(${progressNorm})`, x: 'iw/2-(iw/zoom/2)', y: 'ih/2-(ih/zoom/2)' },
+    { name: 'pan_left_to_right', zoom: '1.14', x: `(iw-iw/zoom)*(${progressNorm})`, y: 'ih/2-(ih/zoom/2)' },
+    { name: 'zoom_out', zoom: `1.16-0.16*(${progressNorm})`, x: 'iw/2-(iw/zoom/2)', y: 'ih/2-(ih/zoom/2)' },
+    { name: 'pan_right_to_left', zoom: '1.14', x: `(iw-iw/zoom)*(1-(${progressNorm}))`, y: 'ih/2-(ih/zoom/2)' },
+    { name: 'tilt_bottom_to_top', zoom: '1.14', x: 'iw/2-(iw/zoom/2)', y: `(ih-ih/zoom)*(1-(${progressNorm}))` },
+    { name: 'tilt_top_to_bottom', zoom: '1.14', x: 'iw/2-(iw/zoom/2)', y: `(ih-ih/zoom)*(${progressNorm})` }
   ];
 
   const inputArgs = [];
   for (let i = 0; i < imageCount; i++) {
-    inputArgs.push('-loop', '1', '-t', (sceneDur + 1.0).toFixed(2), '-i', sceneImages[i]);
+    // Single-frame input so scale + zoompan generate exactly dFrames once (not once per looped frame)
+    inputArgs.push('-i', sceneImages[i]);
   }
   inputArgs.push('-i', phoneFrame);
   for (let i = 0; i < chunks.length; i++) {
@@ -515,9 +478,9 @@ export async function produceQuranV2Video({
 
   let f = '';
   // 1. Zoompan for each scene (Scene 0 starts IMMEDIATELY at full opacity - zero black pitch)
-  const dFrames = Math.ceil(sceneDur * 30);
   for (let i = 0; i < imageCount; i++) {
-    const p = liteZoomProfiles[i % liteZoomProfiles.length];
+    const p = cameraProfiles[i % cameraProfiles.length];
+    console.log(`  [Camera] Scene ${i + 1}: ${p.name}`);
     f += `[${i}:v]scale=4320:7680:flags=lanczos,zoompan=z='${p.zoom}':d=${dFrames}:x='${p.x}':y='${p.y}':s=1080x1920:fps=30,setsar=1,trim=duration=${sceneDur.toFixed(3)},setpts=PTS-STARTPTS[sc${i}];`;
   }
 
@@ -591,6 +554,23 @@ export async function produceQuranV2Video({
     console.log(`[Thumbnail] ✅ Extracted high-res cover frame: ${thumbPath}`);
   } catch {}
 
+  if (renderOnly) {
+    console.log(`\n[Render-Only Test Mode] Skipping GitHub release upload, cloud queue update, state tracking, and git push.`);
+    return {
+      success: true,
+      renderOnly: true,
+      jobId,
+      outputMp4,
+      totalDuration,
+      sceneDur,
+      imageCount,
+      category: resolvedCategory,
+      renderSecs,
+      nextAyah: endAyah + 1,
+      surahRange: `${surah}:${startAyah} -> ${surah}:${endAyah}`
+    };
+  }
+
   // --- Step 7: Upload to GitHub Releases Vault ---
   console.log(`\n[GitHub Vault] Fetching release metadata for tag: "${RELEASE_TAG}"...`);
   const relRes = await ghFetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/tags/${RELEASE_TAG}`);
@@ -604,14 +584,26 @@ export async function produceQuranV2Video({
   const downloadUrl = await uploadFile(release.upload_url, outputMp4, path.basename(outputMp4));
 
   // --- Step 8: Update Cloud Publish Queue ---
+  console.log(`[Cloud Queue] Syncing latest cloud queue from origin/main...`);
+  try {
+    execSync(`git fetch origin main`, { cwd: ROOT_DIR, stdio: 'ignore' });
+    const dirtyQueue = execSync(`git status --porcelain jobs/cloud_publish_queue.json`, { cwd: ROOT_DIR }).toString().trim();
+    if (!dirtyQueue) {
+      execSync(`git checkout origin/main -- jobs/cloud_publish_queue.json`, { cwd: ROOT_DIR, stdio: 'ignore' });
+    }
+  } catch (syncErr) {
+    console.warn(`[Cloud Queue] Could not refresh queue from origin/main:`, syncErr.message);
+  }
   console.log(`[Cloud Queue] Updating ${path.basename(outputMp4)} in cloud publish queue...`);
   let cloudQueue = { items: [] };
   if (fs.existsSync(QUEUE_FILE)) {
     try { cloudQueue = JSON.parse(fs.readFileSync(QUEUE_FILE, 'utf-8')); } catch {}
   }
   if (!cloudQueue.items) cloudQueue.items = [];
-  const reelTitle = `Surah Al-Baqarah (2:${startAyah}-${endAyah}) | Sheikh Al-Minshawi (المنشاوي)`;
-  const reelCaption = `سورة البقرة الآيات (${startAyah} - ${endAyah})\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (${startAyah} - ${endAyah}) recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #Minshawi #SurahBaqarah #Recitation #QuranV2`;
+  const { nameSimple, nameArabic } = getSurahNames(surah);
+  const ayahRangeLabel = startAyah === endAyah ? `${surah}:${startAyah}` : `${surah}:${startAyah} - ${surah}:${endAyah}`;
+  const reelTitle = `Surah ${nameSimple} (${ayahRangeLabel})`;
+  const reelCaption = `سورة ${nameArabic} الآيات (${startAyah} - ${endAyah})\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\n${reelTitle} recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_${nameArabic.replace(/\s+/g, '_')} #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2`;
 
   const existingQueueIdx = cloudQueue.items.findIndex(i => i.videoFilename === path.basename(outputMp4));
   const queueEntry = {
@@ -644,9 +636,9 @@ export async function produceQuranV2Video({
   state.nextAyah = Math.max(state.nextAyah || 1, endAyah + 1);
   state.lastRunAt = new Date().toISOString();
   state.lastBatch = {
-    surahRange: `2:${startAyah} -> 2:${endAyah}`,
+    surahRange: `${surah}:${startAyah} -> ${surah}:${endAyah}`,
     duration: totalDuration,
-    category,
+    category: resolvedCategory,
     imageDuration: sceneDur,
     imageCount,
     outputMp4: path.basename(outputMp4),
@@ -654,10 +646,10 @@ export async function produceQuranV2Video({
   };
   const existingHistoryIdx = state.history.findIndex(h => h.outputFile === path.basename(outputMp4));
   const historyEntry = {
-    start: `2:${startAyah}`,
-    end: `2:${endAyah}`,
+    start: `${surah}:${startAyah}`,
+    end: `${surah}:${endAyah}`,
     duration: totalDuration.toFixed(2),
-    category,
+    category: resolvedCategory,
     outputFile: path.basename(outputMp4),
     timestamp: new Date().toISOString()
   };
@@ -672,9 +664,9 @@ export async function produceQuranV2Video({
   // --- Step 10: Git Commit & Push ---
   console.log(`[Git Sync] Syncing updated queue & state to origin/main...`);
   try {
-    try { execSync(`git pull --rebase origin main`, { cwd: ROOT_DIR }); } catch {}
+    execSync(`git pull --rebase --autostash origin main`, { cwd: ROOT_DIR });
     execSync(`git add jobs/cloud_publish_queue.json jobs/quran_v2_progress_state.json`, { cwd: ROOT_DIR });
-    execSync(`git commit -m "feat: produce and queue Quran V2 Minshawi Video #${seriesNumber} (Surah 2:${startAyah}-${endAyah}) [skip ci]"`, { cwd: ROOT_DIR });
+    execSync(`git commit -m "feat: produce and queue Quran V2 Minshawi Video #${seriesNumber} (${reelTitle}) [skip ci]"`, { cwd: ROOT_DIR });
     execSync(`git push origin main`, { cwd: ROOT_DIR });
     console.log(`[Git Sync] ✓ Committed and pushed to GitHub!`);
   } catch (gitErr) {
@@ -684,11 +676,12 @@ export async function produceQuranV2Video({
   return {
     success: true,
     jobId,
+    title: reelTitle,
     outputMp4,
     downloadUrl,
     totalDuration,
     renderSecs,
     nextAyah: endAyah + 1,
-    surahRange: `2:${startAyah} -> 2:${endAyah}`
+    surahRange: `${surah}:${startAyah} -> ${surah}:${endAyah}`
   };
 }

@@ -7,12 +7,14 @@ import { chromium } from 'playwright';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
-const CDP_URL = 'http://localhost:9222';
+const CDP_URL = 'http://127.0.0.1:9333';
+const FLOW_PROJECT_URL = 'https://flow.google.com/project/76fe10ae-3a20-430a-8dd3-46604e2b0c27?hl=en';
+const PROFILE_DIR = 'C:\\Users\\majji\\.flow-mcp\\chrome-profile';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * Checks if Chrome is responding on remote debugging port 9222
+ * Checks if Chrome is responding on remote debugging port 9333
  */
 export async function checkCDPConnection() {
   try {
@@ -30,7 +32,7 @@ export async function checkCDPConnection() {
 }
 
 /**
- * Ensures Chrome is actively running with --remote-debugging-port=9222.
+ * Ensures Chrome is actively running with --remote-debugging-port=9333.
  * Auto-launches Chrome if not already running with CDP.
  */
 export async function ensureChromeRunning() {
@@ -39,36 +41,34 @@ export async function ensureChromeRunning() {
     return true;
   }
 
-  console.log('[Veo CDP Engine] Chrome remote debugging port 9222 not active. Initializing Chrome in background...');
-
-  // If Chrome is already running without port 9222, close it so port 9222 can bind
-  try {
-    execSync('taskkill /f /im chrome.exe 2>NUL');
-    await sleep(2000);
-  } catch (e) {}
+  console.log('[Veo CDP Engine] Chrome remote debugging port 9333 not active. Initializing Chrome connected to Google Flow project...');
 
   const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
   const chromeProc = spawn(chromePath, [
-    '--remote-debugging-port=9222',
-    'https://flow.google.com'
+    '--remote-debugging-port=9333',
+    `--user-data-dir=${PROFILE_DIR}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--start-maximized',
+    FLOW_PROJECT_URL
   ], {
     detached: true,
     stdio: 'ignore'
   });
   chromeProc.unref();
 
-  // Wait for port 9222 to come online (up to 20s)
+  // Wait for port 9333 to come online (up to 20s)
   const startTime = Date.now();
   while (Date.now() - startTime < 20000) {
     await sleep(1500);
     cdp = await checkCDPConnection();
     if (cdp.up) {
-      console.log(`[Veo CDP Engine] ✅ Chrome connected on port 9222 (${cdp.browser})!`);
+      console.log(`[Veo CDP Engine] ✅ Chrome connected on port 9333 (${cdp.browser})!`);
       return true;
     }
   }
 
-  throw new Error('Failed to auto-start Chrome with remote debugging on port 9222.');
+  throw new Error('Failed to auto-start Chrome with remote debugging on port 9333.');
 }
 
 /**

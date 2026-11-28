@@ -18,6 +18,20 @@ const JOBS_DIR = path.join(ROOT_DIR, 'jobs');
   if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true });
 });
 
+export function getSurahTitle(surahNumber) {
+  try {
+    const surahsPath = path.join(ROOT_DIR, 'assets', 'quran_surahs.json');
+    if (fs.existsSync(surahsPath)) {
+      const surahs = JSON.parse(fs.readFileSync(surahsPath, 'utf-8'));
+      const s = surahs.find(item => item.id === parseInt(surahNumber, 10));
+      if (s && s.name_simple) {
+        return `Surah ${s.name_simple}`;
+      }
+    }
+  } catch (e) {}
+  return `Surah ${surahNumber}`;
+}
+
 export const PROMPT_POOLS = {
   masjid_quran: [
     "Cinematic vertical 9:16 shot of the Holy Quran resting open on an ornate carved wooden rehal inside a magnificent peaceful mosque, gentle morning god rays illuminating the sacred gold-leaf calligraphy, ornate Turkish carpets, grand arches in background, spiritual tranquility, 4k hyper-realistic, zero text",
@@ -186,32 +200,32 @@ export async function produceWorkflow2(options = {}) {
 
   console.log(`\n======================================================`);
   console.log(`[Workflow 2 - Meta AI Vibes.ai Engine] STARTING: ${jobId}`);
-  console.log(`Duration Rule: AT LEAST 60 SECONDS (>= 60s)`);
-  console.log(`Vibes.ai Policy: STRICT SINGLE-USE (Fresh Generation per Job)`);
+  console.log(`Duration Rule: STRICTLY BETWEEN 60s AND 90s (60s <= Duration <= 90s)`);
+  console.log(`Vibes.ai Policy: STRICT SINGLE-USE (Fresh Generation per Job - Zero Reuse)`);
   console.log(`Progression Rule: SEQUENTIAL QURAN CONTINUATION`);
   console.log(`======================================================\n`);
 
-  // 1. Get next sequential batch of Quran verses (minimum 60 seconds)
+  // 1. Get next sequential batch of Quran verses (strictly 60s to 90s)
   const batch = await getNextQuranBatch({
     surah: options.surah,
     startAyah: options.startAyah,
     minDuration: options.minDuration || 60.0,
-    reciterId: options.reciterId || 7
+    maxDuration: options.maxDuration || 90.0,
+    reciterId: options.reciterId || 6
   });
 
   const totalDuration = batch.totalDuration;
   console.log(`[Workflow 2] Sequential batch selected: ${batch.startVerse} to ${batch.endVerse} (${batch.verses.length} verses, ${totalDuration.toFixed(2)}s)`);
 
   // 2. Fetch Continuous Master Audio & Render Typography Cards
-  const quranData = await fetchConsecutiveQuranBatch(batch.verses, options.reciterId || 7, jobDir);
+  const quranData = await fetchConsecutiveQuranBatch(batch.verses, options.reciterId || 6, jobDir);
   const verses = quranData.verses;
   const masterAudio = quranData.masterAudioPath;
 
   // 3. Dynamic Scene Calculation to Occupy Entire Reel (Tranquil Slow-Motion Pacing)
-  // Meta AI produces 5.2s clips natively. Applying ~2x serene slow-motion extends them to ~10.5s per scene.
-  const TARGET_SCENE_DUR = 10.5;
-  const targetSceneCount = Math.max(4, Math.ceil(totalDuration / TARGET_SCENE_DUR));
-  console.log(`[Workflow 2] Reel Duration: ${totalDuration.toFixed(2)}s -> Target Scene Count: ${targetSceneCount} unique scenes (~${(totalDuration / targetSceneCount).toFixed(2)}s each)`);
+  // Generating 4 fresh Meta AI video scenes per reel ensures rapid generation and single-use compliance.
+  const targetSceneCount = 4;
+  console.log(`[Workflow 2] Reel Duration: ${totalDuration.toFixed(2)}s -> Target Scene Count: ${targetSceneCount} unique fresh scenes (~${(totalDuration / targetSceneCount).toFixed(2)}s each)`);
 
   const prompts = (options.prompts && Array.isArray(options.prompts) && options.prompts.length > 0)
     ? options.prompts
@@ -234,12 +248,9 @@ export async function produceWorkflow2(options = {}) {
     console.warn(`[Workflow 2] Warning during Vibes generation: ${err.message}`);
   }
 
-  // Fallback check if any clip generation failed
+  // Strict Single-Use Policy Enforcement: NEVER reuse old clips
   if (generatedClips.length === 0) {
-    console.warn('[Workflow 2] Falling back to pre-seeded atmospheric scenes for rendering');
-    const fallbackDir = path.join(ROOT_DIR, 'assets', 'visuals', 'vibes_ai');
-    const available = [1, 2, 3, 4].map(i => path.join(fallbackDir, `vibes_scene_${i}.mp4`));
-    generatedClips = Array.from({ length: targetSceneCount }, (_, i) => available[i % available.length]);
+    throw new Error(`[Workflow 2 - Meta AI] Zero fresh clips generated! Strict single-use policy prohibits reusing old clips.`);
   }
 
   console.log(`[Workflow 2] Ready with ${generatedClips.length} Meta AI video scenes for Job ${jobId}`);
@@ -282,7 +293,7 @@ export async function produceWorkflow2(options = {}) {
     // Dip to black on EVERY transition from video to video (900ms gentle fade in/out)
     const fadeFilter = `fade=t=in:st=0:d=${transDur.toFixed(3)},fade=t=out:st=${(sceneDur - transDur).toFixed(3)}:d=${transDur.toFixed(3)}`;
 
-    filterParts.push(`[${i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,setpts=${ptsFactor.toFixed(4)}*PTS,minterpolate=fps=30:mi_mode=blend,trim=duration=${sceneDur.toFixed(3)},${fadeFilter}[sc${i}]`);
+    filterParts.push(`[${i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,setpts=${ptsFactor.toFixed(4)}*PTS,fps=30,trim=duration=${sceneDur.toFixed(3)},${fadeFilter}[sc${i}]`);
     sceneLabels.push(`[sc${i}]`);
   }
 
@@ -316,13 +327,21 @@ export async function produceWorkflow2(options = {}) {
   const filterComplexStr = filterParts.join(';');
 
   // Hardware acceleration check
-  let vcodec = 'h264_nvenc';
-  let codecExtra = ['-preset', 'p5', '-tune', 'hq', '-b:v', '6500k'];
+  let vcodec = 'libx264';
+  let codecExtra = ['-preset', 'fast', '-crf', '18'];
   try {
-    execSync('ffmpeg -f lavfi -i nullsrc -c:v h264_nvenc -f null NUL 2>NUL');
-  } catch (e) {
-    vcodec = 'libx264';
-    codecExtra = ['-preset', 'fast', '-crf', '18'];
+    execSync('ffmpeg -f lavfi -i nullsrc -t 0.1 -c:v h264_nvenc -f null - 2>NUL');
+    vcodec = 'h264_nvenc';
+    codecExtra = ['-preset', 'p5', '-tune', 'hq', '-b:v', '6500k'];
+  } catch (e1) {
+    try {
+      execSync('ffmpeg -f lavfi -i nullsrc -t 0.1 -c:v h264_mf -f null - 2>NUL');
+      vcodec = 'h264_mf';
+      codecExtra = ['-b:v', '6500k'];
+    } catch (e2) {
+      vcodec = 'libx264';
+      codecExtra = ['-preset', 'fast', '-crf', '18'];
+    }
   }
 
   const ffmpegArgs = [
@@ -368,8 +387,12 @@ export async function produceWorkflow2(options = {}) {
     });
   }
 
+  const surahTitle = getSurahTitle(verses[0].surah);
+  console.log(`[Workflow 2] Video Title Generated: "${surahTitle}"`);
+
   return {
     jobId,
+    title: surahTitle,
     outputPath,
     renderDuration,
     totalDuration,
@@ -385,7 +408,16 @@ export async function produceWorkflow2(options = {}) {
 }
 
 if (process.argv[1] && process.argv[1].endsWith('produce_workflow_2.mjs')) {
-  produceWorkflow2()
+  const args = process.argv.slice(2);
+  const options = {};
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--surah' && args[i + 1]) options.surah = parseInt(args[++i], 10);
+    else if (args[i] === '--start-ayah' && args[i + 1]) options.startAyah = parseInt(args[++i], 10);
+    else if (args[i] === '--min-duration' && args[i + 1]) options.minDuration = parseFloat(args[++i]);
+    else if (args[i] === '--reciter-id' && args[i + 1]) options.reciterId = parseInt(args[++i], 10);
+    else if (args[i] === '--job-id' && args[i + 1]) options.job_id = args[++i];
+  }
+  produceWorkflow2(options)
     .then(r => console.log('Successfully completed 60s+ Workflow 2 production:\n', JSON.stringify(r, null, 2)))
     .catch(console.error);
 }

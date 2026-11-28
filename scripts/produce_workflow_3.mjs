@@ -24,7 +24,7 @@ export async function produceWorkflow3(options = {}) {
   const surah = options.surah || 94; // Surah Al-Inshirah
   const startAyah = options.startAyah || 5;
   const count = options.count || 4; // 94:5, 94:6, 94:7, 94:8
-  const reciterId = options.reciterId || 7; // Mishari Rashid Alafasy
+  const reciterId = options.reciterId || 6; // Sheikh Mahmoud Khalil Al-Husary
 
   const jobDir = path.join(JOBS_DIR, jobId);
   fs.mkdirSync(jobDir, { recursive: true });
@@ -84,7 +84,12 @@ export async function produceWorkflow3(options = {}) {
   const ffmpegInputs = [];
 
   for (let i = 0; i < count; i++) {
-    ffmpegInputs.push('-stream_loop', '-1', '-i', veoClips[i]);
+    const isImage = /\.(jpe?g|png|webp)$/i.test(veoClips[i]);
+    if (isImage) {
+      ffmpegInputs.push('-loop', '1', '-t', totalDuration.toFixed(3), '-i', veoClips[i]);
+    } else {
+      ffmpegInputs.push('-stream_loop', '-1', '-i', veoClips[i]);
+    }
   }
 
   ffmpegInputs.push('-i', cleanMaskPath);
@@ -205,6 +210,30 @@ export async function produceWorkflow3(options = {}) {
   console.log(`Total Duration: ${totalDuration.toFixed(2)}s`);
   console.log(`Keyframes Generated: ${keyframes.length}`);
   console.log(`======================================================\n`);
+
+  // 7. Cleanup Intermediate Assets (Keep ONLY the Final Result Video & Keyframe Thumbnails)
+  console.log(`[Workflow 3] Cleaning up intermediate scene images and scratch files...`);
+  try {
+    if (fs.existsSync(jobScenesDir)) {
+      const sceneFiles = fs.readdirSync(jobScenesDir);
+      for (const sf of sceneFiles) {
+        try { fs.unlinkSync(path.join(jobScenesDir, sf)); } catch (_) {}
+      }
+      try { fs.rmdirSync(jobScenesDir); } catch (_) {}
+    }
+
+    if (fs.existsSync(jobDir)) {
+      const jobFiles = fs.readdirSync(jobDir);
+      for (const jf of jobFiles) {
+        if (jf.endsWith('.wav') || jf.endsWith('.png') || jf.endsWith('.jpeg') || jf.endsWith('.jpg')) {
+          try { fs.unlinkSync(path.join(jobDir, jf)); } catch (_) {}
+        }
+      }
+    }
+    console.log(`[Workflow 3] ✅ Intermediate images and scratch files deleted. Only final master video preserved on disk.`);
+  } catch (cleanErr) {
+    console.warn(`[Workflow 3] Cleanup notice (non-fatal):`, cleanErr.message);
+  }
 
   return {
     jobId,

@@ -10,17 +10,16 @@ fs.mkdirSync(testDir, { recursive: true });
 
 async function runTest() {
   console.log('======================================================');
-  console.log('[Veo CDP Test] Step 1: Checking Chrome Remote Debugging on Port 9222...');
+  console.log('[Veo CDP Test] Step 1: Checking Chrome Remote Debugging on Port 9333...');
   console.log('======================================================');
 
   const status = await checkCDPConnection();
   if (!status.up) {
-    console.log('\n❌ Chrome is not currently running with remote debugging on port 9222.');
+    console.log('\n❌ Chrome is not currently running with remote debugging on port 9333.');
     console.log('Reason:', status.reason);
-    console.log('\nTo enable port 9222 on your normal Chrome:');
-    console.log('1. Close any running Chrome windows.');
-    console.log('2. Double-click or run: C:\\Users\\majji\\quran_video_studio\\scripts\\start_chrome_cdp.bat');
-    console.log('3. Re-run this test script: node scripts/test_cdp_veo.mjs\n');
+    console.log('\nTo enable port 9333 on your Flow Chrome:');
+    console.log('1. Double-click or run: C:\\Users\\majji\\quran_video_studio\\scripts\\start_chrome_cdp.bat');
+    console.log('2. Re-run this test script: node scripts/test_cdp_veo.mjs\n');
     process.exit(1);
   }
 

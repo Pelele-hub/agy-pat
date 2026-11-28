@@ -1,17 +1,17 @@
 {
   "currentSurah": 2,
-  "nextAyah": 38,
+  "nextAyah": 41,
   "reciter": "Sheikh Muhammad Siddiq Al-Minshawi",
   "reciterId": 9,
-  "lastRunAt": "2026-11-23T21:01:32.462Z",
+  "lastRunAt": "2026-11-28T15:08:01.030Z",
   "lastBatch": {
-    "surahRange": "2:35 -> 2:37",
-    "duration": 68.94,
-    "category": "grand_mosques",
-    "imageDuration": 10.105714285714285,
-    "imageCount": 7,
-    "outputMp4": "quran_v2_minshawi_1795466785640_output.mp4",
-    "completedAt": "2026-11-23T21:01:32.462Z"
+    "surahRange": "2:38 -> 2:40",
+    "duration": 71.34,
+    "category": "countryside_and_rural_life",
+    "imageDuration": 14.668000000000001,
+    "imageCount": 5,
+    "outputMp4": "quran_v2_minshawi_1795877884299_output.mp4",
+    "completedAt": "2026-11-28T15:08:01.030Z"
   },
   "history": [
     {
@@ -117,6 +117,14 @@
       "category": "grand_mosques",
       "outputFile": "quran_v2_minshawi_1795466785640_output.mp4",
       "timestamp": "2026-11-23T21:01:32.462Z"
+    },
+    {
+      "start": "2:38",
+      "end": "2:40",
+      "duration": "71.34",
+      "category": "countryside_and_rural_life",
+      "outputFile": "quran_v2_minshawi_1795877884299_output.mp4",
+      "timestamp": "2026-11-28T15:08:01.030Z"
     }
   ]
 }

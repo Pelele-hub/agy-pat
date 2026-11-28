@@ -40,10 +40,10 @@ function downloadFile(url, dest) {
 /**
  * Fetch and assemble continuous master audio & typography cards for an array of consecutive verses
  * @param {Array} verseList - Array of verse objects from quran_progress_tracker
- * @param {number} reciterId - Reciter ID (default 7 Mishari Rashid Alafasy)
+ * @param {number} reciterId - Reciter ID (default 6 Mahmoud Khalil Al-Husary)
  * @param {string} outputDir - Job output directory
  */
-export async function fetchConsecutiveQuranBatch(verseList, reciterId = 7, outputDir = AUDIO_DIR) {
+export async function fetchConsecutiveQuranBatch(verseList, reciterId = 6, outputDir = AUDIO_DIR) {
   if (!verseList || verseList.length === 0) {
     throw new Error('fetchConsecutiveQuranBatch: verseList cannot be empty');
   }
@@ -52,7 +52,7 @@ export async function fetchConsecutiveQuranBatch(verseList, reciterId = 7, outpu
   const endVerse = verseList[verseList.length - 1].verseKey;
   console.log(`\n======================================================`);
   console.log(`[Quran Continuous Studio] Processing Verses ${startVerse} to ${endVerse} (${verseList.length} verses)`);
-  console.log(`Reciter ID: ${reciterId} (Mishari Rashid Alafasy)`);
+  console.log(`Reciter ID: ${reciterId} (Sheikh Mahmoud Khalil Al-Husary)`);
   console.log(`======================================================\n`);
 
   // 1. Group verses by Surah to slice audio per chapter
@@ -202,7 +202,7 @@ export async function fetchConsecutiveQuranBatch(verseList, reciterId = 7, outpu
 }
 
 // Backward-compatible wrapper
-export async function fetchConsecutiveQuran(surah = 1, startAyah = 1, count = 7, reciterId = 7, outputDir = AUDIO_DIR) {
+export async function fetchConsecutiveQuran(surah = 1, startAyah = 1, count = 7, reciterId = 6, outputDir = AUDIO_DIR) {
   const { fetchChapterTimestamps } = await import('./quran_progress_tracker.mjs');
   const chapterData = await fetchChapterTimestamps(surah, reciterId);
   const verses = [];
@@ -218,7 +218,7 @@ export async function fetchConsecutiveQuran(surah = 1, startAyah = 1, count = 7,
         audioUrl: chapterData.audioUrl,
         timestamp_from: ts.timestamp_from,
         timestamp_to: ts.timestamp_to,
-        duration: ts.duration / 1000
+        duration: Math.abs(ts.timestamp_to - ts.timestamp_from) / 1000
       });
     }
   }

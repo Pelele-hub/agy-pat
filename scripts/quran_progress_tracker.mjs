@@ -12,7 +12,7 @@ if (!fs.existsSync(CHAPTERS_DIR)) fs.mkdirSync(CHAPTERS_DIR, { recursive: true }
 // Cache for chapter recitations metadata to avoid duplicate network calls
 const chapterCache = new Map();
 
-export async function fetchChapterTimestamps(surah, reciterId = 7) {
+export async function fetchChapterTimestamps(surah, reciterId = 6) {
   if (chapterCache.has(surah)) return chapterCache.get(surah);
   const apiUrl = `https://api.quran.com/api/v4/chapter_recitations/${reciterId}/${surah}?segments=true`;
   const res = await fetch(apiUrl).then(r => r.json());
@@ -57,12 +57,13 @@ export function saveProgressState(state) {
 }
 
 /**
- * Determine the next sequential batch of Quran verses with minimum duration >= minDurationSec
- * @param {Object} options - Optional overrides { surah, startAyah, minDuration }
+ * Determine the next sequential batch of Quran verses with duration strictly between minDurationSec and maxDurationSec (60s - 90s)
+ * @param {Object} options - Optional overrides { surah, startAyah, minDuration, maxDuration }
  */
 export async function getNextQuranBatch(options = {}) {
   const minDurationSec = options.minDuration || 60.0; // User rule: at least 60 seconds
-  const reciterId = options.reciterId || 7; // Sheikh Mishari Rashid Alafasy
+  const maxDurationSec = options.maxDuration || 90.0; // User rule: at most 90 seconds
+  const reciterId = options.reciterId || 6; // Sheikh Mahmoud Khalil Al-Husary
 
   const state = loadProgressState();
   let currSurah = options.surah ? parseInt(options.surah, 10) : state.currentSurah;
@@ -76,19 +77,48 @@ export async function getNextQuranBatch(options = {}) {
   console.log(`\n======================================================`);
   console.log(`[Quran Sequential Progress Tracker]`);
   console.log(`Starting Position: Surah ${currSurah}, Ayah ${currAyah}`);
-  console.log(`Target Minimum Duration: >= ${minDurationSec} seconds`);
+  console.log(`Target Duration Window: ${minDurationSec}s - ${maxDurationSec}s`);
+  console.log(`Reciter ID: ${reciterId} (Sheikh Mahmoud Khalil Al-Husary)`);
   console.log(`======================================================\n`);
 
-  while (accumulatedDuration < minDurationSec) {
-    const chapterData = await fetchChapterTimestamps(currSurah, reciterId);
-    const timestamps = chapterData.timestamps;
+  const chapterData = await fetchChapterTimestamps(currSurah, reciterId);
+  const timestamps = chapterData.timestamps;
 
+  // Helper to fetch verse duration
+  const getVerseDur = (a) => {
+    const item = timestamps.find(t => t.verse_key === `${currSurah}:${a}`);
+    return item ? Math.abs(item.timestamp_to - item.timestamp_from) / 1000 : 0;
+  };
+
+  // Special case: if starting ayah alone is < 60s and next ayah exceeds 90s (e.g. 2:60 is 42.89s, 2:61 is 120s)
+  // Prepend previous ayah if that places the batch in the 60-90s window
+  if (currAyah > 1) {
+    const currentAyahDur = getVerseDur(currAyah);
+    const nextAyahDur = currAyah < chapterData.totalVerses ? getVerseDur(currAyah + 1) : 0;
+    if (currentAyahDur < minDurationSec && (currentAyahDur + nextAyahDur > maxDurationSec)) {
+      const prevAyahDur = getVerseDur(currAyah - 1);
+      if (prevAyahDur + currentAyahDur >= minDurationSec && prevAyahDur + currentAyahDur <= maxDurationSec) {
+        console.log(`[Progress Tracker] Optimizing window: prepending Ayah ${currAyah - 1} (${prevAyahDur.toFixed(2)}s) with Ayah ${currAyah} (${currentAyahDur.toFixed(2)}s) to achieve ${(prevAyahDur + currentAyahDur).toFixed(2)}s (within ${minDurationSec}-${maxDurationSec}s)`);
+        currAyah = currAyah - 1;
+      }
+    }
+  }
+
+  while (accumulatedDuration < minDurationSec) {
     for (let a = currAyah; a <= chapterData.totalVerses; a++) {
       const vKey = `${currSurah}:${a}`;
       const ts = timestamps.find(t => t.verse_key === vKey);
       if (!ts) continue;
 
-      const dur = ts.duration / 1000;
+      const dur = Math.abs(ts.timestamp_to - ts.timestamp_from) / 1000;
+
+      // If adding this verse would push over maxDuration and we already have >= minDuration, stop
+      if (accumulatedDuration >= minDurationSec && (accumulatedDuration + dur > maxDurationSec)) {
+        nextSurah = currSurah;
+        nextAyah = a;
+        break;
+      }
+
       accumulatedDuration += dur;
 
       selectedVerses.push({
@@ -102,7 +132,7 @@ export async function getNextQuranBatch(options = {}) {
         accumulated: accumulatedDuration
       });
 
-      console.log(`  + Verse ${vKey} (${dur.toFixed(2)}s) | Total: ${accumulatedDuration.toFixed(2)}s / ${minDurationSec}s`);
+      console.log(`  + Verse ${vKey} (${dur.toFixed(2)}s) | Total: ${accumulatedDuration.toFixed(2)}s [Target: ${minDurationSec}-${maxDurationSec}s]`);
 
       if (accumulatedDuration >= minDurationSec) {
         if (a < chapterData.totalVerses) {
@@ -117,7 +147,6 @@ export async function getNextQuranBatch(options = {}) {
     }
 
     if (accumulatedDuration < minDurationSec) {
-      // Completed this Surah, transition to the next Surah
       console.log(`  [Surah ${currSurah} Finished] Accumulating next Surah to reach ${minDurationSec}s...`);
       currSurah = currSurah >= 114 ? 1 : currSurah + 1;
       currAyah = 1;

@@ -229,7 +229,8 @@ export async function runVideo4() {
   const chosenCategory = 'al_madinah';
   const totalDuration = 65.940; // 160.840s to 226.780s in Surah 2
   const imageCount = 7;         // 7 scenes -> ~9.42s per image
-  const sceneDur = totalDuration / imageCount;
+  const transitionDur = 0.300;
+  const sceneDur = (totalDuration + (imageCount - 1) * transitionDur) / imageCount;
 
   console.log(`\n======================================================`);
   console.log(`[Quran Studio V2] PRODUCTION RUN #4 (Video 2 of 10)`);
@@ -416,15 +417,23 @@ export async function runVideo4() {
   const audioIdx = imageCount + 1 + PHRASE_CHUNKS.length;
 
   let f = '';
+  // 1. Zoompan for each scene (Scene 0 starts IMMEDIATELY at full opacity - zero black pitch)
+  const dFrames = Math.ceil(sceneDur * 30);
   for (let i = 0; i < imageCount; i++) {
     const p = liteZoomProfiles[i];
-    const fadeOutStart = (sceneDur - crossfadeDur).toFixed(3);
-    const dFrames = Math.ceil(sceneDur * 30);
-    f += `[${i}:v]scale=4320:7680:flags=lanczos,zoompan=z='${p.zoom}':d=${dFrames}:x='${p.x}':y='${p.y}':s=1080x1920:fps=30,setsar=1,trim=duration=${sceneDur.toFixed(3)},setpts=PTS-STARTPTS,fade=t=in:st=0:d=${crossfadeDur.toFixed(3)},fade=t=out:st=${fadeOutStart}:d=${crossfadeDur.toFixed(3)}[sc${i}];`;
+    f += `[${i}:v]scale=4320:7680:flags=lanczos,zoompan=z='${p.zoom}':d=${dFrames}:x='${p.x}':y='${p.y}':s=1080x1920:fps=30,setsar=1,trim=duration=${sceneDur.toFixed(3)},setpts=PTS-STARTPTS[sc${i}];`;
   }
 
-  const scLabels = Array.from({ length: imageCount }, (_, i) => `[sc${i}]`).join('');
-  f += `${scLabels}concat=n=${imageCount}:v=1:a=0[bg_concat];`;
+  // 2. Cascade xfade transitions (True 300ms soft dissolve with zero black dip)
+  let prevXf = 'sc0';
+  let curOffset = sceneDur - transitionDur;
+  for (let i = 1; i < imageCount; i++) {
+    const outLabel = i === imageCount - 1 ? 'bg_concat' : `xf${i}`;
+    f += `[${prevXf}][sc${i}]xfade=transition=fade:duration=${transitionDur.toFixed(3)}:offset=${curOffset.toFixed(3)}[${outLabel}];`;
+    prevXf = outLabel;
+    curOffset += sceneDur - transitionDur;
+  }
+
   f += `[bg_concat]noise=alls=5:allf=t+u,eq=contrast=1.04:brightness=-0.01:saturation=0.97[bg_graded];`;
   f += `[bg_graded][${maskIdx}:v]overlay=0:0[bg_bezeled];`;
 

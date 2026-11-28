@@ -939,7 +939,24 @@
       "status": "pending",
       "createdAt": "2026-11-23T21:01:32.421Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_1795878481022_kpnz2e",
+      "jobId": "quran_v2_minshawi_1795877884299_output",
+      "title": "Surah Al-Baqarah (2:38 - 2:40)",
+      "caption": "سورة البقرة الآيات (38 - 40)\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:38 - 2:40) recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_minshawi_1795877884299_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795877884299_output.mp4",
+      "surah": 2,
+      "engine": "quran_v2_minshawi",
+      "status": "pending",
+      "createdAt": "2026-11-28T15:08:01.022Z",
+      "publishedAt": null
     }
   ],
+<<<<<<< Updated upstream
   "updatedAt": "2026-11-28T02:27:09.093Z"
+=======
+  "updatedAt": "2026-11-28T15:08:01.023Z"
+>>>>>>> Stashed changes
 }

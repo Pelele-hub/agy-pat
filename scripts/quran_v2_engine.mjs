@@ -27,49 +27,9 @@ const FLOW_API_BASE = 'http://127.0.0.1:8787/api';
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-export const THEMATIC_CATEGORIES = {
-  cascading_waterfalls_rivers: [
-    "Cinematic vertical 9:16 macro shot of a crystal clear turquoise mountain waterfall cascading gently over smooth mossy river rocks, soft morning sun rays piercing through mist, peaceful, tranquil, hyper-realistic, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 panoramic view of a wide serene winding river meandering through a lush green valley at golden hour sunset, calm gentle ripples reflecting the golden sky, peaceful water, 4k hyper-realistic, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 slow-motion close-up of pure mountain spring water bubbling softly over jade-green riverbed pebbles, sun glints on the surface, tranquil zen atmosphere, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 majestic tiered waterfall in an enchanted bamboo and weeping willow forest at dawn, ethereal morning fog rising from the calm plunge pool, spiritual serenity, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 high-angle shot looking down at a tranquil crystal-clear turquoise river pool surrounded by ancient ferns and blooming water lilies, gentle sunlight filtering through trees, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 serene view of a calm river estuary at blue hour twilight, still reflective mirror water reflecting distant mountain silhouettes and a faint crescent moon, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 close-up of a gentle veil waterfall flowing softly like silk into an emerald forest pool, lush hanging vines and soft ambient morning light, 4k hyper-realistic, clean frame, absolutely no watermarks, no logos, no text, no signatures"
-  ],
-  misty_forests_big_trees: [
-    "Cinematic vertical 9:16 towering ancient redwood giant trees shrouded in soft rolling morning fog, ethereal golden sunbeams streaming through the lush green canopy, majestic, tranquil, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 slow low-angle perspective looking up at colossal emerald pine trees meeting the misty dawn sky, soft warm sunlight piercing the morning clouds, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 peaceful moss-covered forest path winding between ancient weeping willow trees, soft glowing ambient twilight, profound stillness, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 tranquil sun-dappled grove of giant birch trees in a quiet morning valley, soft dewdrops glistening on lush green ferns, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 panoramic view of an expansive ancient forest canopy rolling across misty mountain ridges at golden sunrise, 4k hyper-realistic, clean frame, absolutely no watermarks, no logos, no text, no signatures",
-    "Cinematic vertical 9:16 intimate close-up of an ancient gnarly oak tree branch draped in soft emerald moss, gentle golden morning light illuminating dancing dust motes, 4k, clean frame, absolutely no watermarks, no logos, no text, no signatures"
-  ],
-  grand_mosques: [
-    "Cinematic vertical 9:16 low-angle shot of a majestic grand white marble mosque courtyard at dawn, polished mirror marble reflecting soft lavender sunrise clouds and glowing warm lanterns, tranquil, spiritual, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 serene perspective looking through intricate Islamic geometric marble arches toward a soaring illuminated minaret against a twilight sky, ethereal golden glow, peaceful, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 wide view of a magnificent grand mosque surrounded by calm reflective turquoise water fountains at golden hour sunset, warm ambient light, awe-inspiring tranquility, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 close-up architectural shot of elegant arabesque carved marble pillars and illuminated lanterns inside a peaceful prayer hall, soft morning light beams, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 high-angle view over majestic turquoise and gold domes of an ancient grand mosque emerging through soft dawn mist, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 dusk view of a breathtaking grand mosque with illuminated white domes reflected in perfectly still reflecting pool, deep indigo evening sky with crescent moon, 4k, clean frame, absolutely no watermarks, no logos, no text"
-  ],
-  al_madinah: [
-    "Cinematic vertical 9:16 serene view of Al-Madinah Al-Munawwarah giant shaded architectural umbrellas open in the courtyard at golden dawn, soft warm light, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 majestic perspective looking up at the illuminated minarets of the Prophet's Mosque at blue hour dusk, soft golden glowing lanterns, profound reverence and calm, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 peaceful panoramic view of the vast marble courtyard in Medina at sunrise, golden sun rays glistening across polished stone, serene, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 close-up of intricate gold Arabic calligraphy and green marble architectural motifs in Medina, soft ambient illumination, spiritual elegance, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 tranquil twilight view of Medina skyline with illuminated domes against a serene violet and amber sunset sky, peaceful atmosphere, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 early morning view across the quiet Medina marble plaza with morning mist kissing distant mountains, soft warm sunbeams, 4k, clean frame, absolutely no watermarks, no logos, no text"
-  ],
-  majestic_mountains_skies: [
-    "Cinematic vertical 9:16 breathtaking view of towering snow-dusted alpine mountain peaks bathed in ethereal rose-gold morning light, tranquil sea of clouds rolling gently below, spiritual awe, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 peaceful view looking out from a high mountain ridge at sunset, radiant golden and purple light rays spreading across the cosmic twilight sky, profound stillness, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 macro shot of a solitary alpine wildflower resting on rugged granite cliff edge overlooking a vast misty mountain valley, morning dew, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 dramatic cloudscape of majestic golden sunbeams piercing through billowing thundercloud formations over distant peaks, heavenly and calm, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 starry night sky filled with the glowing Milky Way galaxy arching gracefully over tranquil silhouetted mountain ridges, spiritual peace, 4k, clean frame, absolutely no watermarks, no logos, no text",
-    "Cinematic vertical 9:16 serene mountain plateau with calm reflective lake mirroring the towering cliffs and soft pastel morning sky, crystal clear water, 4k, clean frame, absolutely no watermarks, no logos, no text"
-  ]
-};
+import { THEMATIC_CATEGORIES, CATEGORY_ROTATION, resolveCategoryKey } from './quran_v2_categories.mjs';
+
+export { THEMATIC_CATEGORIES, CATEGORY_ROTATION };
 
 export function loadState() {
   if (fs.existsSync(STATE_FILE)) {
@@ -131,14 +91,9 @@ export async function runNextSequentialVideo(categoryOverride = null) {
   const startAyah = state.nextAyah || 1;
   const seriesNumber = (state.history ? state.history.length : 0) + 1;
 
-  const CATEGORY_ROTATION = [
-    'cascading_waterfalls_rivers',
-    'misty_forests_big_trees',
-    'grand_mosques',
-    'al_madinah',
-    'majestic_mountains_skies'
-  ];
-  const category = categoryOverride || CATEGORY_ROTATION[(seriesNumber - 1) % CATEGORY_ROTATION.length];
+  const category = categoryOverride
+    ? resolveCategoryKey(categoryOverride)
+    : CATEGORY_ROTATION[(seriesNumber - 1) % CATEGORY_ROTATION.length];
 
   console.log(`[Quran V2 Engine] Calculating optimal range from Surah ${surah}:${startAyah}...`);
   const batch = await calculateNextBatch(surah, startAyah, 60.0, 75.0);

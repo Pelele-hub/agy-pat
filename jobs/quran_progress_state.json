@@ -1,12 +1,12 @@
 {
   "currentSurah": 2,
-  "nextAyah": 60,
-  "lastRunAt": "2026-11-09T13:52:31.219Z",
+  "nextAyah": 64,
+  "lastRunAt": "2026-11-20T16:18:55.066Z",
   "lastBatch": {
-    "surahRange": "2:56 -> 2:59",
-    "verseCount": 4,
-    "duration": 77.63000000000001,
-    "completedAt": "2026-11-09T13:52:31.219Z"
+    "surahRange": "2:62 -> 2:63",
+    "verseCount": 2,
+    "duration": 81.43000000000006,
+    "completedAt": "2026-11-20T16:18:55.066Z"
   },
   "history": [
     {
@@ -120,6 +120,27 @@
       "verses": 4,
       "duration": "77.63",
       "timestamp": "2026-11-09T13:52:31.219Z"
+    },
+    {
+      "start": "2:59",
+      "end": "2:60",
+      "verses": 2,
+      "duration": "71.15",
+      "timestamp": "2026-11-17T14:45:17.850Z"
+    },
+    {
+      "start": "2:61",
+      "end": "2:61",
+      "verses": 1,
+      "duration": "119.82",
+      "timestamp": "2026-11-20T16:01:24.031Z"
+    },
+    {
+      "start": "2:62",
+      "end": "2:63",
+      "verses": 2,
+      "duration": "81.43",
+      "timestamp": "2026-11-20T16:18:55.066Z"
     }
   ]
 }

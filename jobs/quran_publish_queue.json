@@ -565,7 +565,44 @@
         }
       ],
       "scheduledDueAt": "2026-11-18T18:00:00.000Z"
+    },
+    {
+      "id": "quran_1795191105341",
+      "jobId": "flow_hussary_surah2_62_63_1795191105341",
+      "title": "Surah Al-Baqarah (Ayahs 2:62 - 2:63)",
+      "caption": "Surah Al-Baqarah (Ayahs 2:62 - 2:63)\n\n\"إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَٱلَّذِينَ هَادُوا۟ وَٱلنَّصَـٰرَىٰ وَٱلصَّـٰبِـِٔينَ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ وَعَمِلَ صَـٰلِحًا فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ ۝ وَإِذْ أَخَذْنَا مِيثَـٰقَكُمْ وَرَفَعْنَا فَوْقَكُمُ ٱلطُّورَ خُذُوا۟ مَآ ءَاتَيْنَـٰكُم بِقُوَّةٍ وَٱذْكُرُوا۟ مَا فِيهِ لَعَلَّكُمْ تَتَّقُونَ\"\n\nReciter: Sheikh Mahmoud Khalil Al-Husary (الشيخ محمود خليل الحصري) 🕊️✨\n\n#quran #islam #alhusary #surahbaqarah #peace #recitation #reels #shorts #tiktok",
+      "videoFilename": "flow_hussary_surah2_62_63_1795191105341_output.mp4",
+      "surah": 2,
+      "verses": [
+        "2:62",
+        "2:63"
+      ],
+      "engine": "google_flow_nano_banana_zoompan",
+      "status": "scheduled",
+      "createdAt": "2026-11-20T16:18:55.068Z",
+      "scheduledAt": "2026-11-22T12:05:17.741Z",
+      "scheduledDueAt": "2026-11-22T18:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "postId": "6b02da79c72676f5e927074e",
+          "dueAt": "2026-11-22T18:00:00.000Z",
+          "status": "success"
+        },
+        {
+          "channel": "TikTok",
+          "postId": "6b02da7bc72676f5e92707bc",
+          "dueAt": "2026-11-22T18:00:00.000Z",
+          "status": "success"
+        },
+        {
+          "channel": "Facebook Reels",
+          "postId": "6b02da7dd5eabfb8cca5f5ed",
+          "dueAt": "2026-11-22T18:00:00.000Z",
+          "status": "success"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-11-10T15:32:30.652Z"
+  "updatedAt": "2026-11-22T12:05:17.741Z"
 }

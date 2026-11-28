@@ -6,8 +6,9 @@ import EventEmitter from 'events';
 import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import { produceWorkflow1 } from './produce_workflow_1.mjs';
-import { produceWorkflow2 } from './produce_workflow_2.mjs';
+import { produceWorkflow2, getSurahTitle } from './produce_workflow_2.mjs';
 import { produceWorkflow3 } from './produce_workflow_3.mjs';
+import { produceShalabiQuranReel } from './produce_quran_al_shalabi.mjs';
 import { getNextPassage } from './passage_catalogue.mjs';
 import { loadQueue, saveQueue, addToQueue, checkBufferLimits, dispatchNext, CHANNELS } from './publish_queue_manager.mjs';
 
@@ -325,7 +326,38 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // Generate Reel Endpoint (Workflow 1, Workflow 2 & Workflow 3)
+  // Generate Reel Endpoint (Workflow 1, Workflow 2, Workflow 3 & Al Shalabi)
+  if (req.method === 'POST' && url.pathname === '/generate-quran-reel-shalabi') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', async () => {
+      try {
+        let params = {};
+        if (body.trim()) {
+          try { params = JSON.parse(body); } catch (e) {}
+        }
+        console.log('[API Shalabi] Producing Al Shalabi Quran Reel with 9 synchronized phrases (including Isti\'adhah)...');
+        const result = await produceShalabiQuranReel(params);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({
+          success: true,
+          workflow: 'al_shalabi_quran',
+          reciter: 'Sheikh Ahmad Al Shalabi',
+          surah: 1,
+          jobId: result.jobId,
+          duration: result.duration,
+          videoPath: result.videoPath,
+          streamUrl: `http://localhost:${PORT}/stream/${path.basename(result.videoPath)}`
+        }));
+      } catch (err) {
+        console.error('[API Shalabi Error]:', err);
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ success: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
   const isGenerateEndpoint = req.method === 'POST' && (
     url.pathname === '/generate-quran-reel' ||
     url.pathname === '/generate-quran-reel-vibes' ||
@@ -361,7 +393,7 @@ const server = http.createServer(async (req, res) => {
           startAyah: params.startAyah,
           count: params.count,
           minDuration: params.minDuration || 60.0,
-          reciterId: params.reciterId || 7,
+          reciterId: params.reciterId || 6,
           prompts: params.prompts,
           chosenCategories: params.chosenCategories
         });
@@ -369,8 +401,8 @@ const server = http.createServer(async (req, res) => {
         const videoFilename = path.basename(result.outputPath);
         const arabicFullText = (result.verses || []).map(v => v.text).join(' ۝ ');
         const verseKeys = (result.verses || []).map(v => v.key).join(', ');
-        const reelTitle = `Surah ${result.startVerse?.surah || ''} (Ayahs ${verseKeys})`;
-        const reelCaption = `Surah ${result.startVerse?.surah || ''} (Ayahs ${verseKeys})\n\n"${arabicFullText}"\n\nReciter: Mishari Rashid Alafasy\n\nRelax your heart and find peace in the words of the Almighty. 🕊️✨\n\n#quran #islam #relaxation #quranrecitation #peace #reels #shorts #tiktok`;
+        const reelTitle = result.title || getSurahTitle(result.startVerse?.surah || 2);
+        const reelCaption = `${reelTitle}\n\n"${arabicFullText}"\n\nReciter: Sheikh Mahmoud Khalil Al-Husary\n\nRelax your heart and find peace in the words of the Almighty. 🕊️✨\n\n#quran #islam #relaxation #quranrecitation #peace #reels #shorts #tiktok`;
 
         // Automatically enqueue in local queue
         const queueItem = addToQueue({

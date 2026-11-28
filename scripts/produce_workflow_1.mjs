@@ -25,7 +25,7 @@ export async function produceWorkflow1(options = {}) {
   const surah = passage.surah;
   const startAyah = passage.startAyah;
   const count = passage.count;
-  const reciterId = options.reciterId || 7; // Mishari Rashid Alafasy
+  const reciterId = options.reciterId || 6; // Sheikh Mahmoud Khalil Al-Husary
 
   const jobDir = path.join(JOBS_DIR, jobId);
   fs.mkdirSync(jobDir, { recursive: true });
