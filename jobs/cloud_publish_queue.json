@@ -936,9 +936,28 @@
       "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795466785640_output.mp4",
       "surah": 2,
       "engine": "quran_v2_minshawi",
-      "status": "pending",
+      "status": "partially_published",
       "createdAt": "2026-11-23T21:01:32.421Z",
-      "publishedAt": null
+      "publishedAt": "2026-11-28T16:33:34.779Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6af071d462b70b94b0bde992",
+          "error": "{\"data\":{\"createPost\":{}}}"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b0b0249f8adb18796e958c2",
+          "status": "sending"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b0b0254f8adb18796e95dc5",
+          "status": "sending"
+        }
+      ]
     },
     {
       "id": "quran_v2_1795878481022_kpnz2e",
@@ -954,5 +973,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-11-28T15:08:01.023Z"
+  "updatedAt": "2026-11-28T16:33:34.779Z"
 }
