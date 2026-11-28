@@ -1,17 +1,17 @@
 {
   "currentSurah": 2,
-  "nextAyah": 49,
+  "nextAyah": 52,
   "reciter": "Sheikh Muhammad Siddiq Al-Minshawi",
   "reciterId": 9,
-  "lastRunAt": "2026-11-28T21:52:44.628Z",
+  "lastRunAt": "2026-11-28T22:02:19.413Z",
   "lastBatch": {
-    "surahRange": "2:45 -> 2:48",
-    "duration": 62.09,
-    "category": "snow_and_winter",
-    "imageDuration": 15.8975,
+    "surahRange": "2:49 -> 2:51",
+    "duration": 67.31,
+    "category": "autumn_and_seasonal_nature",
+    "imageDuration": 17.2025,
     "imageCount": 4,
-    "outputMp4": "quran_v2_minshawi_1795902230152_output.mp4",
-    "completedAt": "2026-11-28T21:52:44.628Z"
+    "outputMp4": "quran_v2_minshawi_1795902778903_output.mp4",
+    "completedAt": "2026-11-28T22:02:19.413Z"
   },
   "history": [
     {
@@ -141,6 +141,14 @@
       "category": "snow_and_winter",
       "outputFile": "quran_v2_minshawi_1795902230152_output.mp4",
       "timestamp": "2026-11-28T21:52:44.628Z"
+    },
+    {
+      "start": "2:49",
+      "end": "2:51",
+      "duration": "67.31",
+      "category": "autumn_and_seasonal_nature",
+      "outputFile": "quran_v2_minshawi_1795902778903_output.mp4",
+      "timestamp": "2026-11-28T22:02:19.413Z"
     }
   ]
 }
