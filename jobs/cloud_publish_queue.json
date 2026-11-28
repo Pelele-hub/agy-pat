@@ -1023,7 +1023,20 @@
       "status": "pending",
       "createdAt": "2026-11-28T22:14:15.592Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_1795904570054_dugi3i",
+      "jobId": "quran_v2_minshawi_1795904066165_output",
+      "title": "Surah Al-Baqarah (2:56 - 2:58)",
+      "caption": "سورة البقرة الآيات (56 - 58)\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:56 - 2:58) recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_minshawi_1795904066165_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795904066165_output.mp4",
+      "surah": 2,
+      "engine": "quran_v2_minshawi",
+      "status": "pending",
+      "createdAt": "2026-11-28T22:22:50.054Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-11-28T22:14:15.592Z"
+  "updatedAt": "2026-11-28T22:22:50.055Z"
 }
