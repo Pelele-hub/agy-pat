@@ -1,17 +1,17 @@
 {
   "currentSurah": 2,
-  "nextAyah": 52,
+  "nextAyah": 56,
   "reciter": "Sheikh Muhammad Siddiq Al-Minshawi",
   "reciterId": 9,
-  "lastRunAt": "2026-11-28T22:02:19.413Z",
+  "lastRunAt": "2026-11-28T22:14:15.594Z",
   "lastBatch": {
-    "surahRange": "2:49 -> 2:51",
-    "duration": 67.31,
-    "category": "autumn_and_seasonal_nature",
-    "imageDuration": 17.2025,
-    "imageCount": 4,
-    "outputMp4": "quran_v2_minshawi_1795902778903_output.mp4",
-    "completedAt": "2026-11-28T22:02:19.413Z"
+    "surahRange": "2:52 -> 2:55",
+    "duration": 73.7,
+    "category": "gardens_and_parks",
+    "imageDuration": 15.14,
+    "imageCount": 5,
+    "outputMp4": "quran_v2_minshawi_1795903353292_output.mp4",
+    "completedAt": "2026-11-28T22:14:15.594Z"
   },
   "history": [
     {
@@ -149,6 +149,14 @@
       "category": "autumn_and_seasonal_nature",
       "outputFile": "quran_v2_minshawi_1795902778903_output.mp4",
       "timestamp": "2026-11-28T22:02:19.413Z"
+    },
+    {
+      "start": "2:52",
+      "end": "2:55",
+      "duration": "73.70",
+      "category": "gardens_and_parks",
+      "outputFile": "quran_v2_minshawi_1795903353292_output.mp4",
+      "timestamp": "2026-11-28T22:14:15.594Z"
     }
   ]
 }
