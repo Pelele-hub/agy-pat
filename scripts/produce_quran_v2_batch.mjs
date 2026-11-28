@@ -726,15 +726,20 @@ export async function produceQuranV2Video({
   fs.writeFileSync(QUEUE_FILE, JSON.stringify(cloudQueue, null, 2), 'utf-8');
 
   // --- Step 9: Update State Tracker ---
-  let state = { currentSurah: 2, nextAyah: 1, reciter: 'Sheikh Muhammad Siddiq Al-Minshawi', reciterId: 9, history: [] };
+  let state = { currentSurah: 2, nextAyah: 1, nextWord: 1, reciter: 'Sheikh Muhammad Siddiq Al-Minshawi', reciterId: 9, history: [] };
   if (fs.existsSync(STATE_FILE)) {
     try { state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8')); } catch {}
   }
+  const computedNextAyah = endWord ? endAyah : endAyah + 1;
+  const computedNextWord = endWord ? endWord + 1 : 1;
   state.currentSurah = surah;
-  state.nextAyah = Math.max(state.nextAyah || 1, endAyah + 1);
+  state.nextAyah = computedNextAyah;
+  state.nextWord = computedNextWord;
   state.lastRunAt = new Date().toISOString();
   state.lastBatch = {
     surahRange: `${surah}:${startAyah} -> ${surah}:${endAyah}`,
+    startWord,
+    endWord,
     duration: totalDuration,
     category: resolvedCategory,
     imageDuration: sceneDur,
@@ -744,8 +749,8 @@ export async function produceQuranV2Video({
   };
   const existingHistoryIdx = state.history.findIndex(h => h.outputFile === path.basename(outputMp4));
   const historyEntry = {
-    start: `${surah}:${startAyah}`,
-    end: `${surah}:${endAyah}`,
+    start: `${surah}:${startAyah}${startWord > 1 ? `w${startWord}` : ''}`,
+    end: `${surah}:${endAyah}${endWord ? `w${endWord}` : ''}`,
     duration: totalDuration.toFixed(2),
     category: resolvedCategory,
     outputFile: path.basename(outputMp4),
@@ -757,7 +762,7 @@ export async function produceQuranV2Video({
     state.history.push(historyEntry);
   }
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), 'utf-8');
-  console.log(`[State Tracker] Progress updated! Next Ayah is: 2:${state.nextAyah}`);
+  console.log(`[State Tracker] Progress updated! Next pointer is: ${surah}:${state.nextAyah} (word ${state.nextWord})`);
 
   // --- Step 10: Git Commit & Push ---
   console.log(`[Git Sync] Syncing updated queue & state to origin/main...`);
@@ -789,7 +794,8 @@ export async function produceQuranV2Video({
     downloadUrl,
     totalDuration,
     renderSecs,
-    nextAyah: endAyah + 1,
+    nextAyah: computedNextAyah,
+    nextWord: computedNextWord,
     surahRange: `${surah}:${startAyah} -> ${surah}:${endAyah}`
   };
 }
