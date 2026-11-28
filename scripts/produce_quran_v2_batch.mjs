@@ -741,9 +741,13 @@ export async function produceQuranV2Video({
     try {
       execSync(`git push origin main`, { cwd: ROOT_DIR });
     } catch {
-      // If origin/main advanced during render, pull --rebase only on clean repo or merge queue/state cleanly
       execSync(`git fetch origin main`, { cwd: ROOT_DIR });
-      execSync(`git rebase --autostash origin/main`, { cwd: ROOT_DIR });
+      try {
+        execSync(`git rebase --autostash origin/main`, { cwd: ROOT_DIR });
+      } catch (rebaseErr) {
+        try { execSync(`git rebase --abort`, { cwd: ROOT_DIR }); } catch {}
+        throw rebaseErr;
+      }
       execSync(`git push origin main`, { cwd: ROOT_DIR });
     }
     console.log(`[Git Sync] ✓ Committed and pushed to GitHub!`);
