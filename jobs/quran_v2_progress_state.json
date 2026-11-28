@@ -1,19 +1,19 @@
 {
   "currentSurah": 2,
-  "nextAyah": 61,
+  "nextAyah": 62,
   "reciter": "Sheikh Muhammad Siddiq Al-Minshawi",
   "reciterId": 9,
-  "lastRunAt": "2026-11-28T23:19:00.149Z",
+  "lastRunAt": "2026-11-28T23:31:45.475Z",
   "lastBatch": {
-    "surahRange": "2:59 -> 2:61",
-    "startWord": 1,
-    "endWord": 8,
-    "duration": 64.502,
-    "category": "islamic_lifestyle_and_objects",
-    "imageDuration": 16.5005,
-    "imageCount": 4,
-    "outputMp4": "quran_v2_minshawi_1795905686045_p1_output.mp4",
-    "completedAt": "2026-11-28T23:19:00.149Z"
+    "surahRange": "2:61 -> 2:61",
+    "startWord": 9,
+    "endWord": null,
+    "duration": 68.248,
+    "category": "night_and_moonlight_landscapes",
+    "imageDuration": 14.049600000000002,
+    "imageCount": 5,
+    "outputMp4": "quran_v2_minshawi_1795907956191_output.mp4",
+    "completedAt": "2026-11-28T23:31:45.475Z"
   },
   "history": [
     {
@@ -175,7 +175,15 @@
       "category": "islamic_lifestyle_and_objects",
       "outputFile": "quran_v2_minshawi_1795905686045_p1_output.mp4",
       "timestamp": "2026-11-28T23:19:00.150Z"
+    },
+    {
+      "start": "2:61w9",
+      "end": "2:61",
+      "duration": "68.25",
+      "category": "night_and_moonlight_landscapes",
+      "outputFile": "quran_v2_minshawi_1795907956191_output.mp4",
+      "timestamp": "2026-11-28T23:31:45.475Z"
     }
   ],
-  "nextWord": 9
+  "nextWord": 1
 }
