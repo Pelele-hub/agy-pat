@@ -119,6 +119,72 @@ async function uploadFile(uploadUrlTemplate, filePath, filename) {
   }
 }
 
+/**
+ * Build chronological spoken subtitle runs from Quran.com word segments.
+ * Handles reciter phrase repeats (when seg[0] <= prevWordNum) and merged/skipped
+ * word indices so subtitles never drift out of sync with the audio.
+ */
+function buildVerseSpokenRuns(allWords, allSegs, tsItem, minWord = 1, maxWord = null) {
+  const validMax = maxWord || allWords.length;
+  const sortedSegs = [...(allSegs || [])]
+    .filter(s => Array.isArray(s) && s.length >= 3 && s[0] >= 1 && s[0] <= allWords.length && s[2] > s[1])
+    .sort((a, b) => a[1] - b[1]);
+
+  if (sortedSegs.length === 0) {
+    const sliced = allWords.slice(minWord - 1, validMax);
+    if (sliced.length === 0) return [];
+    return [sliced.map((w, idx) => ({
+      wordNum: minWord + idx,
+      words: [w],
+      startMs: tsItem.timestamp_from,
+      endMs: tsItem.timestamp_to
+    }))];
+  }
+
+  const runs = [];
+  let currentRun = [];
+  let prevWordNum = 0;
+  let highestWordNum = 0;
+
+  for (const seg of sortedSegs) {
+    const wordNum = seg[0];
+    const startMs = seg[1];
+    const endMs = seg[2];
+
+    if (prevWordNum > 0 && wordNum <= prevWordNum) {
+      if (currentRun.length > 0) runs.push(currentRun);
+      currentRun = [];
+    }
+
+    // Attach any unvisited word(s) skipped by the aligner in a forward step
+    const unitWordNums = [];
+    if (wordNum > prevWordNum + 1) {
+      const gapStart = Math.max(prevWordNum + 1, highestWordNum + 1);
+      for (let g = gapStart; g < wordNum; g++) {
+        unitWordNums.push(g);
+      }
+    }
+    unitWordNums.push(wordNum);
+
+    const inRangeNums = unitWordNums.filter(n => n >= minWord && n <= validMax);
+    if (inRangeNums.length > 0) {
+      currentRun.push({
+        wordNum,
+        wordNums: inRangeNums,
+        words: inRangeNums.map(n => allWords[n - 1]).filter(Boolean),
+        startMs,
+        endMs
+      });
+    }
+
+    prevWordNum = wordNum;
+    if (wordNum > highestWordNum) highestWordNum = wordNum;
+  }
+
+  if (currentRun.length > 0) runs.push(currentRun);
+  return runs;
+}
+
 export async function fetchBatchData(surah, startAyah, endAyah, startWord = 1, endWord = null) {
   console.log(`[Quran API] Fetching recitation timestamps for Surah ${surah} (Sheikh Minshawi)...`);
   let recRes;
@@ -139,20 +205,7 @@ export async function fetchBatchData(surah, startAyah, endAyah, startWord = 1, e
     throw new Error(`Could not find timestamps for ${surah}:${startAyah} or ${surah}:${endAyah}`);
   }
 
-  const batchStartMs = (startWord > 1 && startItem.segments && startItem.segments[startWord - 1])
-    ? startItem.segments[startWord - 1][1]
-    : startItem.timestamp_from;
-
-  const batchEndMs = (endWord && endItem.segments && endItem.segments[endWord - 1])
-    ? endItem.segments[endWord - 1][2]
-    : endItem.timestamp_to;
-
-  const totalDuration = (batchEndMs - batchStartMs) / 1000;
-
-  console.log(`[Quran API] Slicing range: ${batchStartMs}ms -> ${batchEndMs}ms (${totalDuration.toFixed(2)}s)`);
-
-  const chunks = [];
-
+  const verseRunsMap = new Map();
   for (let a = startAyah; a <= endAyah; a++) {
     const verseKey = `${surah}:${a}`;
     const tsItem = timestamps.find(t => t.verse_key === verseKey);
@@ -168,41 +221,60 @@ export async function fetchBatchData(surah, startAyah, endAyah, startWord = 1, e
       }
     }
     const allWords = vRes.verse.words.filter(w => w.char_type_name === 'word');
-    const allSegs = tsItem.segments || [];
+    const minW = (a === startAyah && startWord > 1) ? startWord : 1;
+    const maxW = (a === endAyah && endWord) ? endWord : allWords.length;
+    const runs = buildVerseSpokenRuns(allWords, tsItem.segments || [], tsItem, minW, maxW);
+    if (runs.length > 1) {
+      console.log(`[Quran API] Detected ${runs.length - 1} reciter repeat(s) in ${verseKey} — syncing spoken runs chronologically.`);
+    }
+    verseRunsMap.set(a, { tsItem, runs });
+  }
 
-    const startIdx = (a === startAyah && startWord > 1) ? startWord - 1 : 0;
-    const endIdx = (a === endAyah && endWord) ? endWord : allWords.length;
+  const firstRuns = verseRunsMap.get(startAyah)?.runs || [];
+  const lastRuns = verseRunsMap.get(endAyah)?.runs || [];
+  const firstUnit = firstRuns[0]?.[0];
+  const lastRun = lastRuns[lastRuns.length - 1] || [];
+  const lastUnit = lastRun[lastRun.length - 1];
 
-    const words = allWords.slice(startIdx, endIdx);
-    const segs = allSegs.slice(startIdx, endIdx);
+  const batchStartMs = (startWord > 1 && firstUnit) ? firstUnit.startMs : startItem.timestamp_from;
+  const batchEndMs = (endWord && lastUnit) ? lastUnit.endMs : endItem.timestamp_to;
+  const totalDuration = (batchEndMs - batchStartMs) / 1000;
 
-    let i = 0;
-    while (i < words.length) {
-      let take = 3;
-      const rem = words.length - i;
-      if (rem === 4) take = 2;
-      else if (rem <= 3) take = rem;
+  console.log(`[Quran API] Slicing range: ${batchStartMs}ms -> ${batchEndMs}ms (${totalDuration.toFixed(2)}s)`);
 
-      const chunkWords = words.slice(i, i + take);
-      const segStart = segs[i] ? segs[i][1] : tsItem.timestamp_from;
-      const lastSegIdx = Math.min(i + take - 1, segs.length - 1);
-      const segEnd = segs[lastSegIdx] ? segs[lastSegIdx][2] : tsItem.timestamp_to;
+  const chunks = [];
 
-      const arabic = chunkWords.map(w => w.text_uthmani).join(' ');
-      const english = chunkWords.map(w => w.translation ? w.translation.text : '').join(' ')
-        .replace(/\s+/g, ' ').trim();
+  for (let a = startAyah; a <= endAyah; a++) {
+    const { runs } = verseRunsMap.get(a);
+    for (const run of runs) {
+      let i = 0;
+      while (i < run.length) {
+        let take = 3;
+        const rem = run.length - i;
+        if (rem === 4) take = 2;
+        else if (rem <= 3) take = rem;
 
-      chunks.push({
-        id: `chunk_${chunks.length + 1}`,
-        surah,
-        ayah: a,
-        arabic,
-        english,
-        start: (segStart - batchStartMs) / 1000,
-        end: (segEnd - batchStartMs) / 1000
-      });
+        const sliceUnits = run.slice(i, i + take);
+        const chunkWords = sliceUnits.flatMap(u => u.words);
+        const segStart = sliceUnits[0].startMs;
+        const segEnd = sliceUnits[sliceUnits.length - 1].endMs;
 
-      i += take;
+        const arabic = chunkWords.map(w => w.text_uthmani).join(' ');
+        const english = chunkWords.map(w => w.translation ? w.translation.text : '').join(' ')
+          .replace(/\s+/g, ' ').trim();
+
+        chunks.push({
+          id: `chunk_${chunks.length + 1}`,
+          surah,
+          ayah: a,
+          arabic,
+          english,
+          start: Math.max(0, (segStart - batchStartMs) / 1000),
+          end: Math.max(0, (segEnd - batchStartMs) / 1000)
+        });
+
+        i += take;
+      }
     }
   }
 
