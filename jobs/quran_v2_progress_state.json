@@ -1,17 +1,17 @@
 {
   "currentSurah": 2,
-  "nextAyah": 59,
+  "nextAyah": 62,
   "reciter": "Sheikh Muhammad Siddiq Al-Minshawi",
   "reciterId": 9,
-  "lastRunAt": "2026-11-28T22:22:50.057Z",
+  "lastRunAt": "2026-11-28T23:10:47.754Z",
   "lastBatch": {
-    "surahRange": "2:56 -> 2:58",
-    "duration": 60.25,
-    "category": "light_and_atmospheric_effects",
-    "imageDuration": 15.4375,
-    "imageCount": 4,
-    "outputMp4": "quran_v2_minshawi_1795904066165_output.mp4",
-    "completedAt": "2026-11-28T22:22:50.057Z"
+    "surahRange": "2:59 -> 2:61",
+    "duration": 132.75,
+    "category": "islamic_lifestyle_and_objects",
+    "imageDuration": 15.194444444444445,
+    "imageCount": 9,
+    "outputMp4": "quran_v2_minshawi_1795905686045_output.mp4",
+    "completedAt": "2026-11-28T23:10:47.754Z"
   },
   "history": [
     {
@@ -165,6 +165,14 @@
       "category": "light_and_atmospheric_effects",
       "outputFile": "quran_v2_minshawi_1795904066165_output.mp4",
       "timestamp": "2026-11-28T22:22:50.058Z"
+    },
+    {
+      "start": "2:59",
+      "end": "2:61",
+      "duration": "132.75",
+      "category": "islamic_lifestyle_and_objects",
+      "outputFile": "quran_v2_minshawi_1795905686045_output.mp4",
+      "timestamp": "2026-11-28T23:10:47.754Z"
     }
   ]
 }
