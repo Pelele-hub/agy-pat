@@ -1077,70 +1077,85 @@
       ]
     },
     {
-      "id": "quran_v2_1795903339410_psmc94",
-      "jobId": "quran_v2_minshawi_1795902778903_output",
-      "title": "Surah Al-Baqarah (2:49 - 2:51)",
-      "caption": "سورة البقرة الآيات (49 - 51)\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:49 - 2:51) recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2",
-      "videoFilename": "quran_v2_minshawi_1795902778903_output.mp4",
-      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795902778903_output.mp4",
-      "surah": 2,
-      "engine": "quran_v2_minshawi",
-      "status": "pending",
-      "createdAt": "2026-11-28T22:02:19.410Z",
-      "publishedAt": null
+      "id": "quran_v2_shalabi_1795977425584_5ykxr5",
+      "jobId": "al_shalabi_fatiha_latest",
+      "title": "Surah Al-Fatihah (1:1 - 1:7)",
+      "caption": "سورة الفاتحة الآيات (1 - 7)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Fatihah (1:1 - 1:7) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_الفاتحة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "al_shalabi_fatiha_latest.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/al_shalabi_fatiha_latest.mp4",
+      "surah": 1,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "scheduled",
+      "createdAt": "2026-11-29T18:37:05.589Z",
+      "publishedAt": null,
+      "scheduledAt": "2026-11-29T18:38:23.178Z",
+      "scheduledSlot": "2026-11-30T18:00:00.000Z",
+      "scheduledDueAt": "2026-11-30T18:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b0c711bf3fb62025658d417",
+          "dueAt": "2026-11-30T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b0c711c29c771e720c8f2dc",
+          "dueAt": "2026-11-30T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b0c711d3e3c740122d78a4a",
+          "dueAt": "2026-11-30T18:00:00.000Z",
+          "status": "scheduled"
+        }
+      ]
     },
     {
-      "id": "quran_v2_1795904055592_bwtchn",
-      "jobId": "quran_v2_minshawi_1795903353292_output",
-      "title": "Surah Al-Baqarah (2:52 - 2:55)",
-      "caption": "سورة البقرة الآيات (52 - 55)\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:52 - 2:55) recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2",
-      "videoFilename": "quran_v2_minshawi_1795903353292_output.mp4",
-      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795903353292_output.mp4",
+      "id": "quran_v2_shalabi_1795977438988_67zqu7",
+      "jobId": "al_shalabi_baqarah_2_1_5",
+      "title": "Surah Al-Baqarah (2:1 - 2:5)",
+      "caption": "سورة البقرة الآيات (1 - 5)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:1 - 2:5) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "al_shalabi_baqarah_2_1_5.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/al_shalabi_baqarah_2_1_5.mp4",
       "surah": 2,
-      "engine": "quran_v2_minshawi",
-      "status": "pending",
-      "createdAt": "2026-11-28T22:14:15.592Z",
-      "publishedAt": null
-    },
-    {
-      "id": "quran_v2_1795904570054_dugi3i",
-      "jobId": "quran_v2_minshawi_1795904066165_output",
-      "title": "Surah Al-Baqarah (2:56 - 2:58)",
-      "caption": "سورة البقرة الآيات (56 - 58)\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:56 - 2:58) recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2",
-      "videoFilename": "quran_v2_minshawi_1795904066165_output.mp4",
-      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795904066165_output.mp4",
-      "surah": 2,
-      "engine": "quran_v2_minshawi",
-      "status": "pending",
-      "createdAt": "2026-11-28T22:22:50.054Z",
-      "publishedAt": null
-    },
-    {
-      "id": "quran_v2_1795907940146_o5umsb",
-      "jobId": "quran_v2_minshawi_1795905686045_p1_output",
-      "title": "Surah Al-Baqarah (2:59 - 2:61)",
-      "caption": "سورة البقرة الآيات (59 - 61)\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:59 - 2:61) recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2",
-      "videoFilename": "quran_v2_minshawi_1795905686045_p1_output.mp4",
-      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795905686045_p1_output.mp4",
-      "surah": 2,
-      "engine": "quran_v2_minshawi",
-      "status": "pending",
-      "createdAt": "2026-11-28T23:19:00.146Z",
-      "publishedAt": null
-    },
-    {
-      "id": "quran_v2_1795908705472_1y17j8",
-      "jobId": "quran_v2_minshawi_1795907956191_output",
-      "title": "Surah Al-Baqarah (2:61)",
-      "caption": "سورة البقرة الآيات (61 - 61)\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:61) recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2",
-      "videoFilename": "quran_v2_minshawi_1795907956191_output.mp4",
-      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_minshawi_1795907956191_output.mp4",
-      "surah": 2,
-      "engine": "quran_v2_minshawi",
-      "status": "pending",
-      "createdAt": "2026-11-28T23:31:45.472Z",
-      "publishedAt": null
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "scheduled",
+      "createdAt": "2026-11-29T18:37:18.988Z",
+      "publishedAt": null,
+      "scheduledAt": "2026-11-29T18:38:25.413Z",
+      "scheduledSlot": "2026-12-01T06:00:00.000Z",
+      "scheduledDueAt": "2026-12-01T06:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b0c711e7409e3e862a08ad8",
+          "dueAt": "2026-12-01T06:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b0c711fccd88670281d2370",
+          "dueAt": "2026-12-01T06:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b0c711f3e3c740122d78b02",
+          "dueAt": "2026-12-01T06:00:00.000Z",
+          "status": "scheduled"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-11-29T07:43:58.637Z"
+  "updatedAt": "2026-11-29T18:38:25.413Z"
 }
