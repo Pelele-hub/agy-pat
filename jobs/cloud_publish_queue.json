@@ -1183,7 +1183,21 @@
       "status": "pending",
       "createdAt": "2026-11-29T21:59:18.128Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1795990537986_p13rr4",
+      "jobId": "quran_v2_shalabi_1795989893434_output",
+      "title": "Surah Al-Baqarah (2:14 - 2:17)",
+      "caption": "سورة البقرة الآيات (14 - 17)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:14 - 2:17) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1795989893434_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1795989893434_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-11-29T22:15:37.986Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-11-29T21:59:18.128Z"
+  "updatedAt": "2026-11-29T22:15:37.987Z"
 }

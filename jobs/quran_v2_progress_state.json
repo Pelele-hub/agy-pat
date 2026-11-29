@@ -1,24 +1,24 @@
 {
   "currentSurah": 2,
-  "nextAyah": 14,
+  "nextAyah": 18,
   "nextWord": 1,
-  "nextAudioOffsetSec": 194,
+  "nextAudioOffsetSec": 264.505,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-11-29T21:59:18.129Z",
+  "lastRunAt": "2026-11-29T22:15:37.989Z",
   "lastBatch": {
-    "surahRange": "2:10 -> 2:13",
+    "surahRange": "2:14 -> 2:17",
     "startWord": 1,
     "endWord": null,
-    "duration": 68.605,
-    "category": "mountains_and_valleys",
-    "imageDuration": 14.121,
+    "duration": 70.545,
+    "category": "forests_and_trees",
+    "imageDuration": 14.509,
     "imageCount": 5,
-    "absStartSec": 125.435,
-    "absEndSec": 194.04,
-    "outputMp4": "quran_v2_shalabi_1795988882205_output.mp4",
-    "completedAt": "2026-11-29T21:59:18.129Z"
+    "absStartSec": 194,
+    "absEndSec": 264.545,
+    "outputMp4": "quran_v2_shalabi_1795989893434_output.mp4",
+    "completedAt": "2026-11-29T22:15:37.989Z"
   },
   "history": [
     {
@@ -52,6 +52,14 @@
       "category": "mountains_and_valleys",
       "outputFile": "quran_v2_shalabi_1795988882205_output.mp4",
       "timestamp": "2026-11-29T21:59:18.130Z"
+    },
+    {
+      "start": "2:14",
+      "end": "2:17",
+      "duration": "70.55",
+      "category": "forests_and_trees",
+      "outputFile": "quran_v2_shalabi_1795989893434_output.mp4",
+      "timestamp": "2026-11-29T22:15:37.989Z"
     }
   ]
 }
