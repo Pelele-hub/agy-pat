@@ -1,4 +1,4 @@
-// scripts/produce_quran_v2_batch.mjs - Production Workhorse for Quran V2 Minshawi Series
+// scripts/produce_quran_v2_batch.mjs - Production Workhorse for Quran V2 Al Shalabi Series (Way2Quran)
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -48,6 +48,7 @@ function getSurahNames(surahId) {
 }
 
 import { THEMATIC_CATEGORIES, resolveCategoryKey } from './quran_v2_categories.mjs';
+import { prepareNextShalabiBatch, ensureShalabiSurahMp3, loadState } from './quran_v2_engine.mjs';
 
 export { THEMATIC_CATEGORIES };
 
@@ -119,173 +120,6 @@ async function uploadFile(uploadUrlTemplate, filePath, filename) {
   }
 }
 
-/**
- * Build chronological spoken subtitle runs from Quran.com word segments.
- * Handles reciter phrase repeats (when seg[0] <= prevWordNum) and merged/skipped
- * word indices so subtitles never drift out of sync with the audio.
- */
-function buildVerseSpokenRuns(allWords, allSegs, tsItem, minWord = 1, maxWord = null) {
-  const validMax = maxWord || allWords.length;
-  const sortedSegs = [...(allSegs || [])]
-    .filter(s => Array.isArray(s) && s.length >= 3 && s[0] >= 1 && s[0] <= allWords.length && s[2] > s[1])
-    .sort((a, b) => a[1] - b[1]);
-
-  if (sortedSegs.length === 0) {
-    const sliced = allWords.slice(minWord - 1, validMax);
-    if (sliced.length === 0) return [];
-    return [sliced.map((w, idx) => ({
-      wordNum: minWord + idx,
-      words: [w],
-      startMs: tsItem.timestamp_from,
-      endMs: tsItem.timestamp_to
-    }))];
-  }
-
-  const runs = [];
-  let currentRun = [];
-  let prevWordNum = 0;
-  let highestWordNum = 0;
-
-  for (const seg of sortedSegs) {
-    const wordNum = seg[0];
-    const startMs = seg[1];
-    const endMs = seg[2];
-
-    if (prevWordNum > 0 && wordNum <= prevWordNum) {
-      if (currentRun.length > 0) runs.push(currentRun);
-      currentRun = [];
-    }
-
-    // Attach any unvisited word(s) skipped by the aligner in a forward step
-    const unitWordNums = [];
-    if (wordNum > prevWordNum + 1) {
-      const gapStart = Math.max(prevWordNum + 1, highestWordNum + 1);
-      for (let g = gapStart; g < wordNum; g++) {
-        unitWordNums.push(g);
-      }
-    }
-    unitWordNums.push(wordNum);
-
-    const inRangeNums = unitWordNums.filter(n => n >= minWord && n <= validMax);
-    if (inRangeNums.length > 0) {
-      currentRun.push({
-        wordNum,
-        wordNums: inRangeNums,
-        words: inRangeNums.map(n => allWords[n - 1]).filter(Boolean),
-        startMs,
-        endMs
-      });
-    }
-
-    prevWordNum = wordNum;
-    if (wordNum > highestWordNum) highestWordNum = wordNum;
-  }
-
-  if (currentRun.length > 0) runs.push(currentRun);
-  return runs;
-}
-
-export async function fetchBatchData(surah, startAyah, endAyah, startWord = 1, endWord = null) {
-  console.log(`[Quran API] Fetching recitation timestamps for Surah ${surah} (Sheikh Minshawi)...`);
-  let recRes;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      recRes = await fetch(`https://api.quran.com/api/v4/chapter_recitations/9/${surah}?segments=true`).then(r => r.json());
-      if (recRes && recRes.audio_file) break;
-    } catch (err) {
-      if (attempt === 3) throw err;
-      await sleep(2000);
-    }
-  }
-  const timestamps = recRes.audio_file.timestamps;
-
-  const startItem = timestamps.find(t => t.verse_key === `${surah}:${startAyah}`);
-  const endItem = timestamps.find(t => t.verse_key === `${surah}:${endAyah}`);
-  if (!startItem || !endItem) {
-    throw new Error(`Could not find timestamps for ${surah}:${startAyah} or ${surah}:${endAyah}`);
-  }
-
-  const verseRunsMap = new Map();
-  for (let a = startAyah; a <= endAyah; a++) {
-    const verseKey = `${surah}:${a}`;
-    const tsItem = timestamps.find(t => t.verse_key === verseKey);
-    const vUrl = `https://api.quran.com/api/v4/verses/by_key/${verseKey}?words=true&translations=131&word_fields=text_uthmani`;
-    let vRes;
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      try {
-        vRes = await fetch(vUrl).then(r => r.json());
-        if (vRes && vRes.verse) break;
-      } catch (err) {
-        if (attempt === 3) throw err;
-        await sleep(1500);
-      }
-    }
-    const allWords = vRes.verse.words.filter(w => w.char_type_name === 'word');
-    const minW = (a === startAyah && startWord > 1) ? startWord : 1;
-    const maxW = (a === endAyah && endWord) ? endWord : allWords.length;
-    const runs = buildVerseSpokenRuns(allWords, tsItem.segments || [], tsItem, minW, maxW);
-    if (runs.length > 1) {
-      console.log(`[Quran API] Detected ${runs.length - 1} reciter repeat(s) in ${verseKey} — syncing spoken runs chronologically.`);
-    }
-    verseRunsMap.set(a, { tsItem, runs });
-  }
-
-  const firstRuns = verseRunsMap.get(startAyah)?.runs || [];
-  const lastRuns = verseRunsMap.get(endAyah)?.runs || [];
-  const firstUnit = firstRuns[0]?.[0];
-  const lastRun = lastRuns[lastRuns.length - 1] || [];
-  const lastUnit = lastRun[lastRun.length - 1];
-
-  const batchStartMs = (startWord > 1 && firstUnit) ? firstUnit.startMs : startItem.timestamp_from;
-  const batchEndMs = (endWord && lastUnit) ? lastUnit.endMs : endItem.timestamp_to;
-  const totalDuration = (batchEndMs - batchStartMs) / 1000;
-
-  console.log(`[Quran API] Slicing range: ${batchStartMs}ms -> ${batchEndMs}ms (${totalDuration.toFixed(2)}s)`);
-
-  const chunks = [];
-
-  for (let a = startAyah; a <= endAyah; a++) {
-    const { runs } = verseRunsMap.get(a);
-    for (const run of runs) {
-      let i = 0;
-      while (i < run.length) {
-        let take = 3;
-        const rem = run.length - i;
-        if (rem === 4) take = 2;
-        else if (rem <= 3) take = rem;
-
-        const sliceUnits = run.slice(i, i + take);
-        const chunkWords = sliceUnits.flatMap(u => u.words);
-        const segStart = sliceUnits[0].startMs;
-        const segEnd = sliceUnits[sliceUnits.length - 1].endMs;
-
-        const arabic = chunkWords.map(w => w.text_uthmani).join(' ');
-        const english = chunkWords.map(w => w.translation ? w.translation.text : '').join(' ')
-          .replace(/\s+/g, ' ').trim();
-
-        chunks.push({
-          id: `chunk_${chunks.length + 1}`,
-          surah,
-          ayah: a,
-          arabic,
-          english,
-          start: Math.max(0, (segStart - batchStartMs) / 1000),
-          end: Math.max(0, (segEnd - batchStartMs) / 1000)
-        });
-
-        i += take;
-      }
-    }
-  }
-
-  return {
-    batchStartMs,
-    batchEndMs,
-    totalDuration,
-    chunks
-  };
-}
-
 export async function produceQuranV2Video({
   surah = 2,
   startAyah,
@@ -296,24 +130,47 @@ export async function produceQuranV2Video({
   seriesNumber,
   jobId: customJobId = null,
   renderOnly = false,
-  outputPath: customOutputPath = null
+  outputPath: customOutputPath = null,
+  prealignedBatch = null
 }) {
   const timestamp = Date.now();
-  const jobId = customJobId || `quran_v2_minshawi_${timestamp}`;
+  const jobId = customJobId || `quran_v2_shalabi_${timestamp}`;
   const jobDir = path.join(JOBS_DIR, jobId);
   fs.mkdirSync(jobDir, { recursive: true });
   const resolvedCategory = resolveCategoryKey(category);
 
+  // --- Step 1: Align Way2Quran Audio & Fetch Quran.com Uthmani + English ---
+  let batch = prealignedBatch;
+  if (!batch) {
+    const state = loadState();
+    const startOffset = state.nextAudioOffsetSec ?? 0;
+    batch = await prepareNextShalabiBatch({
+      surah,
+      startAyah: startAyah || state.nextAyah || 1,
+      startWord: startWord || state.nextWord || 1,
+      startOffsetSec: startOffset,
+      minSec: 60.0,
+      maxSec: 75.0,
+      workDir: jobDir
+    });
+  }
+
+  const resolvedStartAyah = batch.startAyah;
+  const resolvedEndAyah = batch.endAyah;
+  const resolvedStartWord = batch.startWord;
+  const resolvedEndWord = batch.endWord;
+  const totalDuration = batch.duration;
+  const chunks = batch.chunks;
+  const absStartSec = batch.absStartSec;
+  const absEndSec = batch.absEndSec;
+
   console.log(`\n======================================================`);
   console.log(`[Quran Studio V2] BATCH PRODUCTION (Series #${seriesNumber})`);
   console.log(`Job ID: ${jobId}`);
-  console.log(`Reciter: Sheikh Muhammad Siddiq Al-Minshawi (الشيخ محمد صديق المنشاوي)`);
-  console.log(`Passage: Surah ${surah}:${startAyah} (word ${startWord}) - ${surah}:${endAyah} (word ${endWord || 'end'})`);
+  console.log(`Reciter: Sheikh Ahmad Al Shalabi (الشيخ أحمد الشلبي) [Way2Quran]`);
+  console.log(`Passage: Surah ${surah}:${resolvedStartAyah} (word ${resolvedStartWord}) - ${surah}:${resolvedEndAyah} (word ${resolvedEndWord || 'end'})`);
   console.log(`Category: "${resolvedCategory}"${renderOnly ? ' [RENDER-ONLY TEST MODE]' : ''}`);
   console.log(`======================================================\n`);
-
-  // --- Step 1: Fetch Quran Data & Timings ---
-  const { batchStartMs, batchEndMs, totalDuration, chunks } = await fetchBatchData(surah, startAyah, endAyah, startWord, endWord);
 
   const TARGET_SCENE_SECONDS = 15.0;
   const imageCount = Math.max(3, Math.round(totalDuration / TARGET_SCENE_SECONDS));
@@ -324,18 +181,21 @@ export async function produceQuranV2Video({
   console.log(`[Planning] Scene Count: ${imageCount} scenes (~${sceneDur.toFixed(2)}s per image, ${transitionDur * 1000}ms xfade)`);
   console.log(`[Planning] Subtitle Phrase Cards: ${chunks.length} cards\n`);
 
-  // --- Step 3: Slice Master Audio ---
-  console.log(`[Audio Engine] Slicing Surah ${surah} from ${(batchStartMs/1000).toFixed(3)}s to ${(batchEndMs/1000).toFixed(3)}s...`);
-  const sMp3 = path.join(CHAPTERS_DIR, `surah_${surah}_reciter_9.mp3`);
+  // --- Step 3: Slice Master Audio from Way2Quran Surah MP3 ---
+  console.log(`[Audio Engine] Slicing Surah ${surah} (Al Shalabi) from ${absStartSec.toFixed(3)}s to ${absEndSec.toFixed(3)}s...`);
+  const sMp3 = batch.mp3Path || await ensureShalabiSurahMp3(surah);
   if (!fs.existsSync(sMp3)) throw new Error(`Missing audio file: ${sMp3}`);
 
   const masterAudio = path.join(jobDir, 'continuous_master_audio.wav');
+  const fadeOutStart = Math.max(0.1, totalDuration - 0.18).toFixed(3);
   const sliceArgs = [
     '-y',
-    '-ss', (batchStartMs / 1000).toFixed(3),
-    '-to', (batchEndMs / 1000).toFixed(3),
+    '-ss', absStartSec.toFixed(3),
+    '-to', absEndSec.toFixed(3),
     '-i', sMp3,
-    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+    '-af', `afade=t=in:st=0:d=0.04,afade=t=out:st=${fadeOutStart}:d=0.18,loudnorm=I=-16:TP=-1.5:LRA=11`,
+    '-ar', '44100',
+    '-ac', '2',
     masterAudio
   ];
   await execFileAsync('ffmpeg', sliceArgs);
@@ -664,8 +524,8 @@ export async function produceQuranV2Video({
       imageCount,
       category: resolvedCategory,
       renderSecs,
-      nextAyah: endAyah + 1,
-      surahRange: `${surah}:${startAyah} -> ${surah}:${endAyah}`
+      nextAyah: batch.nextAyah,
+      surahRange: `${surah}:${resolvedStartAyah} -> ${surah}:${resolvedEndAyah}`
     };
   }
 
@@ -699,20 +559,21 @@ export async function produceQuranV2Video({
   }
   if (!cloudQueue.items) cloudQueue.items = [];
   const { nameSimple, nameArabic } = getSurahNames(surah);
-  const ayahRangeLabel = startAyah === endAyah ? `${surah}:${startAyah}` : `${surah}:${startAyah} - ${surah}:${endAyah}`;
+  const ayahRangeLabel = resolvedStartAyah === resolvedEndAyah ? `${surah}:${resolvedStartAyah}` : `${surah}:${resolvedStartAyah} - ${surah}:${resolvedEndAyah}`;
   const reelTitle = `Surah ${nameSimple} (${ayahRangeLabel})`;
-  const reelCaption = `سورة ${nameArabic} الآيات (${startAyah} - ${endAyah})\nبصوت الشيخ محمد صديق المنشاوي تلاوة خاشعة تريح القلوب.\n\n${reelTitle} recited with deep serenity by Sheikh Muhammad Siddiq Al-Minshawi.\n\n#قرآن #المنشاوي #سورة_${nameArabic.replace(/\s+/g, '_')} #تلاوة_خاشعة #Quran #Islam #Minshawi #Recitation #QuranV2`;
+  const reelCaption = `سورة ${nameArabic} الآيات (${resolvedStartAyah} - ${resolvedEndAyah})\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\n${reelTitle} recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_${nameArabic.replace(/\s+/g, '_')} #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2`;
 
   const existingQueueIdx = cloudQueue.items.findIndex(i => i.videoFilename === path.basename(outputMp4));
   const queueEntry = {
-    id: existingQueueIdx >= 0 ? cloudQueue.items[existingQueueIdx].id : `quran_v2_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+    id: existingQueueIdx >= 0 ? cloudQueue.items[existingQueueIdx].id : `quran_v2_shalabi_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
     jobId: path.basename(outputMp4, '.mp4'),
     title: reelTitle,
     caption: reelCaption,
     videoFilename: path.basename(outputMp4),
     cloudVideoUrl: downloadUrl,
     surah,
-    engine: 'quran_v2_minshawi',
+    reciter: 'Sheikh Ahmad Al Shalabi',
+    engine: 'quran_v2_shalabi',
     status: 'pending',
     createdAt: existingQueueIdx >= 0 ? cloudQueue.items[existingQueueIdx].createdAt : new Date().toISOString(),
     publishedAt: null
@@ -726,31 +587,48 @@ export async function produceQuranV2Video({
   fs.writeFileSync(QUEUE_FILE, JSON.stringify(cloudQueue, null, 2), 'utf-8');
 
   // --- Step 9: Update State Tracker ---
-  let state = { currentSurah: 2, nextAyah: 1, nextWord: 1, reciter: 'Sheikh Muhammad Siddiq Al-Minshawi', reciterId: 9, history: [] };
+  let state = {
+    currentSurah: surah,
+    nextAyah: 6,
+    nextWord: 1,
+    nextAudioOffsetSec: 62.90,
+    reciter: 'Sheikh Ahmad Al Shalabi',
+    reciterArabic: 'الشيخ أحمد الشلبي',
+    source: 'way2quran.com',
+    history: []
+  };
   if (fs.existsSync(STATE_FILE)) {
     try { state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8')); } catch {}
   }
-  const computedNextAyah = endWord ? endAyah : endAyah + 1;
-  const computedNextWord = endWord ? endWord + 1 : 1;
+  const computedNextAyah = batch.nextAyah;
+  const computedNextWord = batch.nextWord;
+  const computedNextOffset = batch.nextAudioOffsetSec;
+  state.reciter = 'Sheikh Ahmad Al Shalabi';
+  state.reciterArabic = 'الشيخ أحمد الشلبي';
+  state.source = 'way2quran.com';
   state.currentSurah = surah;
   state.nextAyah = computedNextAyah;
   state.nextWord = computedNextWord;
+  state.nextAudioOffsetSec = computedNextOffset;
   state.lastRunAt = new Date().toISOString();
   state.lastBatch = {
-    surahRange: `${surah}:${startAyah} -> ${surah}:${endAyah}`,
-    startWord,
-    endWord,
+    surahRange: `${surah}:${resolvedStartAyah} -> ${surah}:${resolvedEndAyah}`,
+    startWord: resolvedStartWord,
+    endWord: resolvedEndWord,
     duration: totalDuration,
     category: resolvedCategory,
     imageDuration: sceneDur,
     imageCount,
+    absStartSec,
+    absEndSec,
     outputMp4: path.basename(outputMp4),
     completedAt: new Date().toISOString()
   };
+  if (!Array.isArray(state.history)) state.history = [];
   const existingHistoryIdx = state.history.findIndex(h => h.outputFile === path.basename(outputMp4));
   const historyEntry = {
-    start: `${surah}:${startAyah}${startWord > 1 ? `w${startWord}` : ''}`,
-    end: `${surah}:${endAyah}${endWord ? `w${endWord}` : ''}`,
+    start: `${surah}:${resolvedStartAyah}${resolvedStartWord > 1 ? `w${resolvedStartWord}` : ''}`,
+    end: `${surah}:${resolvedEndAyah}${resolvedEndWord ? `w${resolvedEndWord}` : ''}`,
     duration: totalDuration.toFixed(2),
     category: resolvedCategory,
     outputFile: path.basename(outputMp4),
@@ -762,13 +640,13 @@ export async function produceQuranV2Video({
     state.history.push(historyEntry);
   }
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), 'utf-8');
-  console.log(`[State Tracker] Progress updated! Next pointer is: ${surah}:${state.nextAyah} (word ${state.nextWord})`);
+  console.log(`[State Tracker] Progress updated! Next pointer is: ${surah}:${state.nextAyah} (word ${state.nextWord}, offset ${state.nextAudioOffsetSec}s)`);
 
   // --- Step 10: Git Commit & Push ---
   console.log(`[Git Sync] Syncing updated queue & state to origin/main...`);
   try {
     execSync(`git add jobs/cloud_publish_queue.json jobs/quran_v2_progress_state.json`, { cwd: ROOT_DIR });
-    execSync(`git commit -m "feat: produce and queue Quran V2 Minshawi Video #${seriesNumber} (${reelTitle}) [skip ci]" -- jobs/cloud_publish_queue.json jobs/quran_v2_progress_state.json`, { cwd: ROOT_DIR });
+    execSync(`git commit -m "feat: produce and queue Quran V2 Al Shalabi Video #${seriesNumber} (${reelTitle}) [skip ci]" -- jobs/cloud_publish_queue.json jobs/quran_v2_progress_state.json`, { cwd: ROOT_DIR });
     try {
       execSync(`git push origin main`, { cwd: ROOT_DIR });
     } catch {
@@ -796,6 +674,7 @@ export async function produceQuranV2Video({
     renderSecs,
     nextAyah: computedNextAyah,
     nextWord: computedNextWord,
-    surahRange: `${surah}:${startAyah} -> ${surah}:${endAyah}`
+    nextAudioOffsetSec: computedNextOffset,
+    surahRange: `${surah}:${resolvedStartAyah} -> ${surah}:${resolvedEndAyah}`
   };
 }
