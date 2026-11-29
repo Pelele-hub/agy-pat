@@ -1169,7 +1169,21 @@
       "status": "pending",
       "createdAt": "2026-11-29T19:08:23.678Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1795989558128_101cd5",
+      "jobId": "quran_v2_shalabi_1795988882205_output",
+      "title": "Surah Al-Baqarah (2:10 - 2:13)",
+      "caption": "سورة البقرة الآيات (10 - 13)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:10 - 2:13) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1795988882205_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1795988882205_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-11-29T21:59:18.128Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-11-29T20:31:18.312Z"
+  "updatedAt": "2026-11-29T21:59:18.128Z"
 }
