@@ -1,189 +1,49 @@
 {
   "currentSurah": 2,
-  "nextAyah": 62,
-  "reciter": "Sheikh Muhammad Siddiq Al-Minshawi",
-  "reciterId": 9,
-  "lastRunAt": "2026-11-28T23:31:45.475Z",
+  "nextAyah": 10,
+  "nextWord": 1,
+  "nextAudioOffsetSec": 126.095,
+  "reciter": "Sheikh Ahmad Al Shalabi",
+  "reciterArabic": "الشيخ أحمد الشلبي",
+  "source": "way2quran.com",
+  "lastRunAt": "2026-11-29T19:08:23.679Z",
   "lastBatch": {
-    "surahRange": "2:61 -> 2:61",
-    "startWord": 9,
+    "surahRange": "2:6 -> 2:9",
+    "startWord": 1,
     "endWord": null,
-    "duration": 68.248,
-    "category": "night_and_moonlight_landscapes",
-    "imageDuration": 14.049600000000002,
-    "imageCount": 5,
-    "outputMp4": "quran_v2_minshawi_1795907956191_output.mp4",
-    "completedAt": "2026-11-28T23:31:45.475Z"
+    "duration": 63.245,
+    "category": "water_and_rivers",
+    "imageDuration": 16.18625,
+    "imageCount": 4,
+    "absStartSec": 62.9,
+    "absEndSec": 126.145,
+    "outputMp4": "quran_v2_shalabi_1795978603671_output.mp4",
+    "completedAt": "2026-11-29T19:08:23.679Z"
   },
   "history": [
     {
       "start": "1:1",
-      "end": "2:3",
-      "duration": "73.08",
-      "category": "cascading_waterfalls_rivers",
-      "outputFile": "quran_v2_minshawi_1795203069602_output.mp4",
-      "timestamp": "2026-11-20T19:54:23.337Z"
+      "end": "1:7",
+      "duration": "50.50",
+      "category": "ocean_and_seas",
+      "outputFile": "al_shalabi_fatiha_latest.mp4",
+      "timestamp": "2026-11-24T16:41:50.000Z"
     },
     {
-      "start": "2:4",
-      "end": "2:7",
-      "duration": "63.49",
-      "category": "misty_forests_big_trees",
-      "outputFile": "quran_v2_minshawi_1795207161573_output.mp4",
-      "timestamp": "2026-11-20T20:50:25.784Z"
+      "start": "2:1",
+      "end": "2:5",
+      "duration": "62.80",
+      "category": "ocean_and_seas",
+      "outputFile": "al_shalabi_baqarah_2_1_5.mp4",
+      "timestamp": "2026-11-24T17:48:18.262Z"
     },
     {
-      "start": "2:8",
-      "end": "2:12",
-      "duration": "68.21",
-      "category": "grand_mosques",
-      "outputFile": "quran_v2_minshawi_1795279185954_output.mp4",
-      "timestamp": "2026-11-21T16:53:00.026Z"
-    },
-    {
-      "start": "2:13",
-      "end": "2:15",
-      "duration": "65.94",
-      "category": "al_madinah",
-      "outputFile": "quran_v2_minshawi_1795280414004_output.mp4",
-      "timestamp": "2026-11-21T17:12:46.925Z"
-    },
-    {
-      "start": "2:16",
-      "end": "2:19",
-      "duration": "64.76",
-      "category": "majestic_mountains_skies",
-      "outputFile": "quran_v2_minshawi_1795283146714_output.mp4",
-      "timestamp": "2026-11-21T20:36:35.566Z"
-    },
-    {
-      "start": "2:19",
-      "end": "2:21",
-      "duration": "68.71",
-      "category": "cascading_waterfalls_rivers",
-      "outputFile": "quran_v2_minshawi_1795284034662_output.mp4",
-      "timestamp": "2026-11-21T20:39:46.917Z"
-    },
-    {
-      "start": "2:22",
-      "end": "2:23",
-      "duration": "54.46",
-      "category": "misty_forests_big_trees",
-      "outputFile": "quran_v2_minshawi_1795284959354_output.mp4",
-      "timestamp": "2026-11-21T20:41:39.956Z"
-    },
-    {
-      "start": "2:23",
-      "end": "2:25",
-      "duration": "76.11",
-      "category": "grand_mosques",
-      "outputFile": "quran_v2_minshawi_1795287674552_output.mp4",
-      "timestamp": "2026-11-21T20:44:57.619Z"
-    },
-    {
-      "start": "2:25",
-      "end": "2:27",
-      "duration": "66.56",
-      "category": "al_madinah",
-      "outputFile": "quran_v2_minshawi_1795288768844_output.mp4",
-      "timestamp": "2026-11-21T20:47:34.488Z"
-    },
-    {
-      "start": "2:27",
-      "end": "2:29",
-      "duration": "61.78",
-      "category": "majestic_mountains_skies",
-      "outputFile": "quran_v2_minshawi_1795289562897_output.mp4",
-      "timestamp": "2026-11-21T20:50:06.056Z"
-    },
-    {
-      "start": "2:30",
-      "end": "2:31",
-      "duration": "68.58",
-      "category": "cascading_waterfalls_rivers",
-      "outputFile": "quran_v2_minshawi_1795290345817_output.mp4",
-      "timestamp": "2026-11-21T20:52:39.747Z"
-    },
-    {
-      "start": "2:32",
-      "end": "2:34",
-      "duration": "73.46",
-      "category": "misty_forests_big_trees",
-      "outputFile": "quran_v2_minshawi_1795291127658_output.mp4",
-      "timestamp": "2026-11-21T20:55:30.946Z"
-    },
-    {
-      "start": "2:35",
-      "end": "2:37",
-      "duration": "68.94",
-      "category": "grand_mosques",
-      "outputFile": "quran_v2_minshawi_1795466785640_output.mp4",
-      "timestamp": "2026-11-23T21:01:32.462Z"
-    },
-    {
-      "start": "2:38",
-      "end": "2:40",
-      "duration": "71.34",
-      "category": "countryside_and_rural_life",
-      "outputFile": "quran_v2_minshawi_1795877884299_output.mp4",
-      "timestamp": "2026-11-28T15:08:01.030Z"
-    },
-    {
-      "start": "2:41",
-      "end": "2:44",
-      "duration": "62.87",
-      "category": "aerial_and_drone_views",
-      "outputFile": "quran_v2_minshawi_1795901656603_output.mp4",
-      "timestamp": "2026-11-28T21:43:35.808Z"
-    },
-    {
-      "start": "2:45",
-      "end": "2:48",
-      "duration": "62.09",
-      "category": "snow_and_winter",
-      "outputFile": "quran_v2_minshawi_1795902230152_output.mp4",
-      "timestamp": "2026-11-28T21:52:44.628Z"
-    },
-    {
-      "start": "2:49",
-      "end": "2:51",
-      "duration": "67.31",
-      "category": "autumn_and_seasonal_nature",
-      "outputFile": "quran_v2_minshawi_1795902778903_output.mp4",
-      "timestamp": "2026-11-28T22:02:19.413Z"
-    },
-    {
-      "start": "2:52",
-      "end": "2:55",
-      "duration": "73.70",
-      "category": "gardens_and_parks",
-      "outputFile": "quran_v2_minshawi_1795903353292_output.mp4",
-      "timestamp": "2026-11-28T22:14:15.594Z"
-    },
-    {
-      "start": "2:56",
-      "end": "2:58",
-      "duration": "60.25",
-      "category": "light_and_atmospheric_effects",
-      "outputFile": "quran_v2_minshawi_1795904066165_output.mp4",
-      "timestamp": "2026-11-28T22:22:50.058Z"
-    },
-    {
-      "start": "2:59",
-      "end": "2:61w8",
-      "duration": "64.50",
-      "category": "islamic_lifestyle_and_objects",
-      "outputFile": "quran_v2_minshawi_1795905686045_p1_output.mp4",
-      "timestamp": "2026-11-28T23:19:00.150Z"
-    },
-    {
-      "start": "2:61w9",
-      "end": "2:61",
-      "duration": "68.25",
-      "category": "night_and_moonlight_landscapes",
-      "outputFile": "quran_v2_minshawi_1795907956191_output.mp4",
-      "timestamp": "2026-11-28T23:31:45.475Z"
+      "start": "2:6",
+      "end": "2:9",
+      "duration": "63.24",
+      "category": "water_and_rivers",
+      "outputFile": "quran_v2_shalabi_1795978603671_output.mp4",
+      "timestamp": "2026-11-29T19:08:23.679Z"
     }
-  ],
-  "nextWord": 1
+  ]
 }

@@ -1155,7 +1155,21 @@
           "status": "scheduled"
         }
       ]
+    },
+    {
+      "id": "quran_v2_shalabi_1795979303677_m12917",
+      "jobId": "quran_v2_shalabi_1795978603671_output",
+      "title": "Surah Al-Baqarah (2:6 - 2:9)",
+      "caption": "سورة البقرة الآيات (6 - 9)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:6 - 2:9) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1795978603671_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1795978603671_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-11-29T19:08:23.678Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-11-29T18:38:25.413Z"
+  "updatedAt": "2026-11-29T19:08:23.678Z"
 }
