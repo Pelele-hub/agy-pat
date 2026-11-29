@@ -464,10 +464,12 @@ export async function produceQuranV2Video({
     const layerName = i === chunks.length - 1 ? 'v_final' : `layer_${i}`;
     const cardLabel = `card_fade_${i}`;
 
-    const fadeInStart = Math.max(0, chunk.start - 0.05).toFixed(3);
-    const fadeOutStart = Math.max(0, chunk.end - 0.20).toFixed(3);
+    const fadeInDur = Math.min(0.10, Math.max(0.04, (chunk.end - chunk.start) * 0.25));
+    const fadeOutDur = Math.min(0.12, Math.max(0.04, (chunk.end - chunk.start) * 0.25));
+    const fadeInStart = Math.max(0, chunk.start).toFixed(3);
+    const fadeOutStart = Math.max(chunk.start, chunk.end - fadeOutDur).toFixed(3);
 
-    f += `[${cardIdx}:v]format=rgba,fade=t=in:st=${fadeInStart}:d=0.20:alpha=1,fade=t=out:st=${fadeOutStart}:d=0.20:alpha=1[${cardLabel}];`;
+    f += `[${cardIdx}:v]format=rgba,fade=t=in:st=${fadeInStart}:d=${fadeInDur.toFixed(3)}:alpha=1,fade=t=out:st=${fadeOutStart}:d=${fadeOutDur.toFixed(3)}:alpha=1[${cardLabel}];`;
     f += `[${prevLayer}][${cardLabel}]overlay=0:${cardY}:enable='between(t,${chunk.start.toFixed(3)},${chunk.end.toFixed(3)})'[${layerName}];`;
     prevLayer = layerName;
   }
