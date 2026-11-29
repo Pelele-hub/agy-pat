@@ -1197,7 +1197,21 @@
       "status": "pending",
       "createdAt": "2026-11-29T22:15:37.986Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1795991271808_x4t0gj",
+      "jobId": "quran_v2_shalabi_1795990663028_output",
+      "title": "Surah Al-Baqarah (2:18 - 2:20)",
+      "caption": "سورة البقرة الآيات (18 - 20)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:18 - 2:20) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1795990663028_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1795990663028_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-11-29T22:27:51.808Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-11-29T22:15:37.987Z"
+  "updatedAt": "2026-11-29T22:27:51.808Z"
 }
