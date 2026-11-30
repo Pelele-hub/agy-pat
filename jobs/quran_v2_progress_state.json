@@ -1,24 +1,24 @@
 {
   "currentSurah": 2,
-  "nextAyah": 26,
+  "nextAyah": 28,
   "nextWord": 1,
-  "nextAudioOffsetSec": 465.265,
+  "nextAudioOffsetSec": 539.245,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-11-30T20:13:42.464Z",
+  "lastRunAt": "2026-11-30T20:30:41.856Z",
   "lastBatch": {
-    "surahRange": "2:23 -> 2:25",
-    "startWord": 13,
+    "surahRange": "2:26 -> 2:27",
+    "startWord": 1,
     "endWord": null,
-    "duration": 68.16,
-    "category": "sky_and_clouds",
-    "imageDuration": 14.112,
+    "duration": 73.98,
+    "category": "sunrise_and_sunset",
+    "imageDuration": 15.276000000000002,
     "imageCount": 5,
-    "absStartSec": 397.145,
-    "absEndSec": 465.305,
-    "outputMp4": "quran_v2_shalabi_1796068990307_output.mp4",
-    "completedAt": "2026-11-30T20:13:42.464Z"
+    "absStartSec": 465.285,
+    "absEndSec": 539.265,
+    "outputMp4": "quran_v2_shalabi_1796069913391_output.mp4",
+    "completedAt": "2026-11-30T20:30:41.856Z"
   },
   "history": [
     {
@@ -84,6 +84,14 @@
       "category": "sky_and_clouds",
       "outputFile": "quran_v2_shalabi_1796068990307_output.mp4",
       "timestamp": "2026-11-30T20:13:42.464Z"
+    },
+    {
+      "start": "2:26",
+      "end": "2:27",
+      "duration": "73.98",
+      "category": "sunrise_and_sunset",
+      "outputFile": "quran_v2_shalabi_1796069913391_output.mp4",
+      "timestamp": "2026-11-30T20:30:41.856Z"
     }
   ]
 }
