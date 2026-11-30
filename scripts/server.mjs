@@ -9,6 +9,7 @@ import { produceWorkflow1 } from './produce_workflow_1.mjs';
 import { produceWorkflow2, getSurahTitle } from './produce_workflow_2.mjs';
 import { produceWorkflow3 } from './produce_workflow_3.mjs';
 import { produceShalabiQuranReel } from './produce_quran_al_shalabi.mjs';
+import { runNextSequentialVideo } from './quran_v2_engine.mjs';
 import { getNextPassage } from './passage_catalogue.mjs';
 import { loadQueue, saveQueue, addToQueue, checkBufferLimits, dispatchNext, CHANNELS } from './publish_queue_manager.mjs';
 
@@ -147,7 +148,7 @@ const server = http.createServer(async (req, res) => {
       status: 'ok',
       studio: 'Quran Video Studio',
       port: PORT,
-      workflows: ['Workflow 1 (Curated B-Roll)', 'Workflow 2 (Meta AI)', 'Workflow 3 (Google Veo)'],
+      workflows: ['Quran V2 Al Shalabi (Way2Quran + CTC)', 'Workflow 1 (Curated B-Roll)', 'Workflow 2 (Meta AI)', 'Workflow 3 (Google Veo)'],
       bridgePending: !!pendingJob,
       veoFilesReady: [1, 2, 3, 4].filter(i => fs.existsSync(path.join(VEO_DIR, `veo_scene_${i}.mp4`))).length
     }));
@@ -326,33 +327,50 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // Generate Reel Endpoint (Workflow 1, Workflow 2, Workflow 3 & Al Shalabi)
-  if (req.method === 'POST' && url.pathname === '/generate-quran-reel-shalabi') {
+  // Generate Reel Endpoint (Final Quran V2 Al Shalabi Master Pipeline)
+  if (req.method === 'POST' && (url.pathname === '/generate-quran-reel-v2-shalabi' || url.pathname === '/generate-quran-reel-shalabi')) {
     let body = '';
     req.on('data', chunk => { body += chunk; });
     req.on('end', async () => {
+      if (globalThis._activeV2ShalabiJob) {
+        res.writeHead(409, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ success: false, error: 'A Quran V2 Al Shalabi production job is already running.' }));
+      }
+      globalThis._activeV2ShalabiJob = true;
       try {
         let params = {};
         if (body.trim()) {
           try { params = JSON.parse(body); } catch (e) {}
         }
-        console.log('[API Shalabi] Producing Al Shalabi Quran Reel with 9 synchronized phrases (including Isti\'adhah)...');
-        const result = await produceShalabiQuranReel(params);
+        const categoryOverride = params.category || null;
+        console.log(`[API Shalabi V2] Starting sequential Al Shalabi V2 pipeline (category=${categoryOverride || 'auto-rotate'})...`);
+        const result = await runNextSequentialVideo(categoryOverride);
+        const videoFilename = path.basename(result.outputMp4);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({
           success: true,
-          workflow: 'al_shalabi_quran',
+          workflow: 'quran_v2_shalabi',
           reciter: 'Sheikh Ahmad Al Shalabi',
-          surah: 1,
           jobId: result.jobId,
-          duration: result.duration,
-          videoPath: result.videoPath,
-          streamUrl: `http://localhost:${PORT}/stream/${path.basename(result.videoPath)}`
+          title: result.title,
+          surahRange: result.surahRange,
+          duration_seconds: result.totalDuration,
+          render_time_seconds: parseFloat(result.renderSecs || '0'),
+          nextAyah: result.nextAyah,
+          nextWord: result.nextWord,
+          nextAudioOffsetSec: result.nextAudioOffsetSec,
+          downloadUrl: result.downloadUrl,
+          local_file_path: result.outputMp4,
+          streamUrl: `http://localhost:${PORT}/stream/${videoFilename}`,
+          docker_stream_url: `http://host.docker.internal:${PORT}/stream/${videoFilename}`,
+          public_stream_url: publicBaseUrl ? `${publicBaseUrl}/stream/${videoFilename}` : null
         }));
       } catch (err) {
-        console.error('[API Shalabi Error]:', err);
+        console.error('[API Shalabi V2 Error]:', err);
         res.writeHead(500, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ success: false, error: err.message }));
+      } finally {
+        globalThis._activeV2ShalabiJob = false;
       }
     });
     return;
@@ -466,7 +484,7 @@ const server = http.createServer(async (req, res) => {
   res.end(JSON.stringify({ error: 'Endpoint not found' }));
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, () => {
   console.log(`Quran Studio API Microservice listening on http://localhost:${PORT}`);
   console.log(`Accessible from inside Docker n8n at http://host.docker.internal:${PORT}`);
 });

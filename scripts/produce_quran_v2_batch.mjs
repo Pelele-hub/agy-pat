@@ -49,6 +49,7 @@ function getSurahNames(surahId) {
 
 import { THEMATIC_CATEGORIES, resolveCategoryKey } from './quran_v2_categories.mjs';
 import { prepareNextShalabiBatch, ensureShalabiSurahMp3, loadState } from './quran_v2_engine.mjs';
+import { generateFacebookAssetsForBatch, loadFbQueue, saveFbQueue } from './render_facebook_cards.mjs';
 
 export { THEMATIC_CATEGORIES };
 
@@ -86,18 +87,18 @@ async function ghFetch(url, options = {}) {
   return fetch(url, { ...options, headers });
 }
 
-async function uploadFile(uploadUrlTemplate, filePath, filename) {
+async function uploadFile(uploadUrlTemplate, filePath, filename, contentType = 'video/mp4') {
   const uploadUrl = uploadUrlTemplate.replace(/\{.*\}/, `?name=${encodeURIComponent(filename)}`);
   const stats = fs.statSync(filePath);
 
-  console.log(`[Upload] Uploading ${filename} (${(stats.size / 1024 / 1024).toFixed(1)} MB)...`);
+  console.log(`[Upload] Uploading ${filename} (${(stats.size / 1024 / 1024).toFixed(2)} MB)...`);
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       const stream = fs.createReadStream(filePath);
       const res = await ghFetch(uploadUrl, {
         method: 'POST',
         headers: {
-          'Content-Type': 'video/mp4',
+          'Content-Type': contentType,
           'Content-Length': stats.size.toString()
         },
         body: stream,
@@ -118,6 +119,24 @@ async function uploadFile(uploadUrlTemplate, filePath, filename) {
       await sleep(3000);
     }
   }
+}
+
+export async function fetchStockRelease() {
+  const relRes = await ghFetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/tags/${RELEASE_TAG}`);
+  if (!relRes.ok) {
+    throw new Error(`Failed to fetch release ${RELEASE_TAG}: ${relRes.status}`);
+  }
+  return relRes.json();
+}
+
+export async function uploadOrReplaceReleaseAsset(release, filePath, filename, contentType = 'video/mp4') {
+  const existingAsset = (release.assets || []).find(a => a.name === filename);
+  if (existingAsset) {
+    console.log(`[Upload] Deleting existing release asset ${filename} (id: ${existingAsset.id})...`);
+    await ghFetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/assets/${existingAsset.id}`, { method: 'DELETE' });
+    await sleep(1500);
+  }
+  return uploadFile(release.upload_url, filePath, filename, contentType);
 }
 
 export async function produceQuranV2Video({
@@ -174,7 +193,7 @@ export async function produceQuranV2Video({
 
   const TARGET_SCENE_SECONDS = 15.0;
   const imageCount = Math.max(3, Math.round(totalDuration / TARGET_SCENE_SECONDS));
-  const transitionDur = 0.500; // 500ms seamless dissolve with zero dip-to-black
+  const transitionDur = 0.600; // 600ms seamless silky dissolve with zero dip-to-black
   const sceneDur = (totalDuration + (imageCount - 1) * transitionDur) / imageCount;
 
   console.log(`\n[Planning] Total Duration: ${totalDuration.toFixed(2)}s`);
@@ -211,8 +230,8 @@ export async function produceQuranV2Video({
     const chunk = chunks[i];
     const cardPath = path.join(jobDir, `card_${String(i).padStart(2, '0')}.png`);
     const arabicWords = chunk.arabic.split(/\s+/).length;
-    const arFontSize = arabicWords <= 3 ? 56 : 48;
-    const enFontSize = 24;
+    const arFontSize = arabicWords <= 3 ? 56 : (arabicWords === 4 ? 48 : 42);
+    const enFontSize = arabicWords <= 3 ? 24 : 22;
 
     const cardHtml = `
 <!DOCTYPE html>
@@ -408,15 +427,46 @@ export async function produceQuranV2Video({
 
   const dFrames = Math.ceil(sceneDur * 30);
   const progressNorm = `on/${Math.max(1, dFrames - 1)}`;
-  // Alternating slow cinematic Ken Burns motions (~15s per scene):
-  // 0: Zoom In | 1: Pan Left -> Right | 2: Zoom Out | 3: Pan Right -> Left | 4: Tilt Bottom -> Top | 5: Tilt Top -> Bottom
+  // Smooth cosine ease-in-out (0 -> 1) so camera motion glides naturally like a cinema gimbal
+  const ease = `(0.5*(1-cos(PI*(${progressNorm}))))`;
+  // Deeper alternating cinematic Ken Burns motions (~15s per scene) at 4K supersampling:
   const cameraProfiles = [
-    { name: 'zoom_in', zoom: `1.00+0.16*(${progressNorm})`, x: 'iw/2-(iw/zoom/2)', y: 'ih/2-(ih/zoom/2)' },
-    { name: 'pan_left_to_right', zoom: '1.14', x: `(iw-iw/zoom)*(${progressNorm})`, y: 'ih/2-(ih/zoom/2)' },
-    { name: 'zoom_out', zoom: `1.16-0.16*(${progressNorm})`, x: 'iw/2-(iw/zoom/2)', y: 'ih/2-(ih/zoom/2)' },
-    { name: 'pan_right_to_left', zoom: '1.14', x: `(iw-iw/zoom)*(1-(${progressNorm}))`, y: 'ih/2-(ih/zoom/2)' },
-    { name: 'tilt_bottom_to_top', zoom: '1.14', x: 'iw/2-(iw/zoom/2)', y: `(ih-ih/zoom)*(1-(${progressNorm}))` },
-    { name: 'tilt_top_to_bottom', zoom: '1.14', x: 'iw/2-(iw/zoom/2)', y: `(ih-ih/zoom)*(${progressNorm})` }
+    {
+      name: 'deep_zoom_in_rise',
+      zoom: `1.00+0.28*(${ease})`,
+      x: `iw/2-(iw/zoom/2)+(iw*0.015)*(${ease})`,
+      y: `ih/2-(ih/zoom/2)-(ih*0.020)*(${ease})`
+    },
+    {
+      name: 'pan_left_to_right_push',
+      zoom: `1.18+0.12*(${ease})`,
+      x: `(iw-iw/zoom)*(${ease})`,
+      y: `ih/2-(ih/zoom/2)`
+    },
+    {
+      name: 'grand_zoom_out_reveal',
+      zoom: `1.30-0.28*(${ease})`,
+      x: `iw/2-(iw/zoom/2)`,
+      y: `ih/2-(ih/zoom/2)+(ih*0.015)*(1-(${ease}))`
+    },
+    {
+      name: 'pan_right_to_left_push',
+      zoom: `1.28-0.10*(${ease})`,
+      x: `(iw-iw/zoom)*(1-(${ease}))`,
+      y: `ih/2-(ih/zoom/2)`
+    },
+    {
+      name: 'crane_bottom_to_top',
+      zoom: `1.24+0.04*(${ease})`,
+      x: `iw/2-(iw/zoom/2)`,
+      y: `(ih-ih/zoom)*(1-(${ease}))`
+    },
+    {
+      name: 'crane_top_to_bottom',
+      zoom: `1.22+0.06*(${ease})`,
+      x: `iw/2-(iw/zoom/2)`,
+      y: `(ih-ih/zoom)*(${ease})`
+    }
   ];
 
   const inputArgs = [];
@@ -435,11 +485,11 @@ export async function produceQuranV2Video({
   const audioIdx = imageCount + 1 + chunks.length;
 
   let f = '';
-  // 1. Zoompan for each scene (Scene 0 starts IMMEDIATELY at full opacity - zero black pitch)
+  // 1. Zoompan for each scene (2.5x 2700x4800 supersampling gives >2076x3692 headroom at 1.30x zoom with fast CPU throughput)
   for (let i = 0; i < imageCount; i++) {
     const p = cameraProfiles[i % cameraProfiles.length];
     console.log(`  [Camera] Scene ${i + 1}: ${p.name}`);
-    f += `[${i}:v]scale=4320:7680:flags=lanczos,zoompan=z='${p.zoom}':d=${dFrames}:x='${p.x}':y='${p.y}':s=1080x1920:fps=30,setsar=1,trim=duration=${sceneDur.toFixed(3)},setpts=PTS-STARTPTS[sc${i}];`;
+    f += `[${i}:v]scale=2700:4800:flags=lanczos,zoompan=z='${p.zoom}':d=${dFrames}:x='${p.x}':y='${p.y}':s=1080x1920:fps=30,setsar=1,trim=duration=${sceneDur.toFixed(3)},setpts=PTS-STARTPTS[sc${i}];`;
   }
 
   // 2. Cascade xfade transitions (True 300ms soft dissolve with zero black dip)
@@ -452,7 +502,7 @@ export async function produceQuranV2Video({
     curOffset += sceneDur - transitionDur;
   }
 
-  f += `[bg_concat]noise=alls=5:allf=t+u,eq=contrast=1.04:brightness=-0.01:saturation=0.97[bg_graded];`;
+  f += `[bg_concat]unsharp=5:5:0.40:5:5:0.0,noise=alls=6:allf=t+u,eq=contrast=1.07:brightness=-0.015:saturation=1.05,vignette=PI/4.8[bg_graded];`;
   f += `[bg_graded][${maskIdx}:v]overlay=0:0[bg_bezeled];`;
 
   const cardY = 760;
@@ -464,8 +514,11 @@ export async function produceQuranV2Video({
     const layerName = i === chunks.length - 1 ? 'v_final' : `layer_${i}`;
     const cardLabel = `card_fade_${i}`;
 
-    const fadeInDur = Math.min(0.10, Math.max(0.04, (chunk.end - chunk.start) * 0.25));
-    const fadeOutDur = Math.min(0.12, Math.max(0.04, (chunk.end - chunk.start) * 0.25));
+    const dur = Math.max(0.25, chunk.end - chunk.start);
+    const inTarget = chunk.has_pause_before === false ? 0.06 : 0.14;
+    const outTarget = chunk.has_pause_after === false ? 0.06 : 0.16;
+    const fadeInDur = Math.min(inTarget, dur * 0.28);
+    const fadeOutDur = Math.min(outTarget, dur * 0.28);
     const fadeInStart = Math.max(0, chunk.start).toFixed(3);
     const fadeOutStart = Math.max(chunk.start, chunk.end - fadeOutDur).toFixed(3);
 
@@ -474,16 +527,10 @@ export async function produceQuranV2Video({
     prevLayer = layerName;
   }
 
-  let vcodec = 'libx264';
-  let codecExtra = ['-preset', 'fast', '-crf', '18'];
-  try {
-    execSync('ffmpeg -f lavfi -i nullsrc=s=1080x1920 -t 0.1 -c:v h264_mf -f null NUL 2>NUL', { stdio: 'ignore' });
-    vcodec = 'h264_mf';
-    codecExtra = ['-b:v', '6500k'];
-    console.log('[Encoder] Using Media Foundation hardware encoder (h264_mf)');
-  } catch {
-    console.log('[Encoder] Using software encoder (libx264)');
-  }
+  // Use libx264 directly (h264_mf MFT can deadlock on EOS flush with multi-input overlays)
+  const vcodec = 'libx264';
+  const codecExtra = ['-preset', 'fast', '-crf', '18'];
+  console.log('[Encoder] Using deterministic software encoder (libx264 -preset fast -crf 18)');
 
   const ffmpegArgs = [
     '-y',
@@ -496,7 +543,7 @@ export async function produceQuranV2Video({
     '-pix_fmt', 'yuv420p',
     '-c:a', 'aac',
     '-b:a', '192k',
-    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+    '-movflags', '+faststart',
     '-t', totalDuration.toFixed(2),
     outputMp4
   ];
@@ -533,23 +580,20 @@ export async function produceQuranV2Video({
 
   // --- Step 7: Upload to GitHub Releases Vault ---
   console.log(`\n[GitHub Vault] Fetching release metadata for tag: "${RELEASE_TAG}"...`);
-  const relRes = await ghFetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/tags/${RELEASE_TAG}`);
-  const release = await relRes.json();
-  const existingAsset = (release.assets || []).find(a => a.name === path.basename(outputMp4));
-  if (existingAsset) {
-    console.log(`[Upload] Deleting existing release asset ${path.basename(outputMp4)} (id: ${existingAsset.id})...`);
-    await ghFetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/assets/${existingAsset.id}`, { method: 'DELETE' });
-    await sleep(2000);
-  }
-  const downloadUrl = await uploadFile(release.upload_url, outputMp4, path.basename(outputMp4));
+  const release = await fetchStockRelease();
+  const downloadUrl = await uploadOrReplaceReleaseAsset(release, outputMp4, path.basename(outputMp4), 'video/mp4');
 
   // --- Step 8: Update Cloud Publish Queue ---
   console.log(`[Cloud Queue] Syncing latest cloud queue from origin/main...`);
   try {
     execSync(`git fetch origin main`, { cwd: ROOT_DIR, stdio: 'ignore' });
-    const dirtyQueue = execSync(`git status --porcelain jobs/cloud_publish_queue.json`, { cwd: ROOT_DIR }).toString().trim();
-    if (!dirtyQueue) {
-      execSync(`git checkout origin/main -- jobs/cloud_publish_queue.json`, { cwd: ROOT_DIR, stdio: 'ignore' });
+    for (const qFile of ['jobs/cloud_publish_queue.json', 'jobs/cloud_fb_posts_queue.json']) {
+      try {
+        const dirtyQueue = execSync(`git status --porcelain ${qFile}`, { cwd: ROOT_DIR }).toString().trim();
+        if (!dirtyQueue) {
+          execSync(`git checkout origin/main -- ${qFile}`, { cwd: ROOT_DIR, stdio: 'ignore' });
+        }
+      } catch {}
     }
   } catch (syncErr) {
     console.warn(`[Cloud Queue] Could not refresh queue from origin/main:`, syncErr.message);
@@ -587,6 +631,30 @@ export async function produceQuranV2Video({
   }
   cloudQueue.updatedAt = new Date().toISOString();
   fs.writeFileSync(QUEUE_FILE, JSON.stringify(cloudQueue, null, 2), 'utf-8');
+
+  // --- Step 8b: Generate & Queue Facebook 4:5 Dua Photo Post, 9:16 Ayah Story & Evening Dua Text Post ---
+  let fbAssets = null;
+  try {
+    console.log(`[Facebook Cards] Generating 4:5 Dua Photo Post, 9:16 Ayah Story & Night Dua Text Post...`);
+    fbAssets = await generateFacebookAssetsForBatch({
+      jobId,
+      surah,
+      startAyah: resolvedStartAyah,
+      endAyah: resolvedEndAyah,
+      uploadToRelease: true,
+      releaseUploadFn: (fp, fn, ct) => uploadOrReplaceReleaseAsset(release, fp, fn, ct)
+    });
+    const fbQueue = loadFbQueue();
+    for (const newEntry of [fbAssets.storyEntry, fbAssets.photoEntry, fbAssets.textEntry]) {
+      const idx = fbQueue.items.findIndex(i => i.id === newEntry.id);
+      if (idx >= 0) fbQueue.items[idx] = newEntry;
+      else fbQueue.items.push(newEntry);
+    }
+    saveFbQueue(fbQueue);
+    console.log(`[Facebook Cards] ✓ Queued Story (${fbAssets.storyEntry.ayah}), Photo Dua (${fbAssets.photoEntry.duaId}), Text Dua (${fbAssets.textEntry.duaId})`);
+  } catch (fbErr) {
+    console.warn(`[Facebook Cards Warning] Card generation failed (video reel remains valid):`, fbErr.message);
+  }
 
   // --- Step 9: Update State Tracker ---
   let state = {
@@ -647,8 +715,12 @@ export async function produceQuranV2Video({
   // --- Step 10: Git Commit & Push ---
   console.log(`[Git Sync] Syncing updated queue & state to origin/main...`);
   try {
-    execSync(`git add jobs/cloud_publish_queue.json jobs/quran_v2_progress_state.json`, { cwd: ROOT_DIR });
-    execSync(`git commit -m "feat: produce and queue Quran V2 Al Shalabi Video #${seriesNumber} (${reelTitle}) [skip ci]" -- jobs/cloud_publish_queue.json jobs/quran_v2_progress_state.json`, { cwd: ROOT_DIR });
+    const syncFiles = ['jobs/cloud_publish_queue.json', 'jobs/quran_v2_progress_state.json'];
+    if (fs.existsSync(path.join(JOBS_DIR, 'cloud_fb_posts_queue.json'))) {
+      syncFiles.push('jobs/cloud_fb_posts_queue.json');
+    }
+    execSync(`git add ${syncFiles.join(' ')}`, { cwd: ROOT_DIR });
+    execSync(`git commit -m "feat: produce and queue Quran V2 Al Shalabi Video #${seriesNumber} (${reelTitle}) [skip ci]" -- ${syncFiles.join(' ')}`, { cwd: ROOT_DIR });
     try {
       execSync(`git push origin main`, { cwd: ROOT_DIR });
     } catch {

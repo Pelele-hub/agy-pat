@@ -1,0 +1,185 @@
+{
+  "name": "Quran Studio V2 - Al Shalabi Master Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "node-manual-trigger-shalabi-v2",
+      "name": "When clicking 'Execute Workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "generate-quran-v2-shalabi",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger-shalabi-v2",
+      "name": "Webhook Trigger (Al Shalabi V2)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        440
+      ],
+      "webhookId": "quran-studio-webhook-shalabi-v2"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-trigger-shalabi-v2",
+      "name": "Daily Al Shalabi V2 Generation (Schedule)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.item.json || {};\nconst body = input.body || input;\n\nreturn {\n  json: {\n    engine: 'quran_v2_shalabi',\n    reciter: 'Sheikh Ahmad Al Shalabi (الشيخ أحمد الشلبي)',\n    category: body.category || null,\n    timestamp: new Date().toISOString()\n  }\n};"
+      },
+      "id": "node-configure-params-shalabi-v2",
+      "name": "Configure Al Shalabi V2 Parameters",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5056/generate-quran-reel-v2-shalabi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"engine\": \"quran_v2_shalabi\",\n  \"category\": {{ $json.category ? JSON.stringify($json.category) : 'null' }}\n}",
+        "options": {
+          "timeout": 1200000
+        }
+      },
+      "id": "node-render-engine-shalabi-v2",
+      "name": "Produce Next Al Shalabi Video (V2 + CTC)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.item.json || {};\nreturn {\n  json: {\n    success: !!res.success,\n    reciter: res.reciter || 'Sheikh Ahmad Al Shalabi',\n    title: res.title,\n    surahRange: res.surahRange,\n    jobId: res.jobId,\n    duration_seconds: res.duration_seconds,\n    render_time_seconds: res.render_time_seconds,\n    downloadUrl: res.downloadUrl,\n    streamUrl: res.streamUrl,\n    nextAyah: res.nextAyah,\n    nextWord: res.nextWord,\n    nextAudioOffsetSec: res.nextAudioOffsetSec\n  }\n};"
+      },
+      "id": "node-format-social-shalabi-v2",
+      "name": "Format Production Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "node-respond-webhook-shalabi-v2",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1300,
+        440
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute Workflow'": {
+      "main": [
+        [
+          {
+            "node": "Configure Al Shalabi V2 Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Trigger (Al Shalabi V2)": {
+      "main": [
+        [
+          {
+            "node": "Configure Al Shalabi V2 Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Al Shalabi V2 Generation (Schedule)": {
+      "main": [
+        [
+          {
+            "node": "Configure Al Shalabi V2 Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Al Shalabi V2 Parameters": {
+      "main": [
+        [
+          {
+            "node": "Produce Next Al Shalabi Video (V2 + CTC)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Produce Next Al Shalabi Video (V2 + CTC)": {
+      "main": [
+        [
+          {
+            "node": "Format Production Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Production Summary": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
