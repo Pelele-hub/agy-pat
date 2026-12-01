@@ -1320,7 +1320,21 @@
       "status": "pending",
       "createdAt": "2026-12-01T16:23:30.770Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1796143409643_g6nsdf",
+      "jobId": "quran_v2_shalabi_1796142690804_output",
+      "title": "Surah Al-Baqarah (2:33 - 2:36)",
+      "caption": "سورة البقرة الآيات (33 - 36)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:33 - 2:36) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1796142690804_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796142690804_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-12-01T16:43:29.643Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-01T16:23:30.771Z"
+  "updatedAt": "2026-12-01T16:43:29.643Z"
 }
