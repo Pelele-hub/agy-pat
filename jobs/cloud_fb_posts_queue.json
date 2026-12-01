@@ -63,9 +63,12 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1795989893434_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1795989893434_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:38.138Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-01T16:20:04.806Z",
+      "scheduledDueAt": "2026-12-02T09:00:00.000Z",
+      "postId": "6b0ef3b426548dda8f2fb87b"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1795989893434",
@@ -77,9 +80,12 @@
       "caption": "🤲 رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًۭا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ\n\n\"Our Lord, pour upon us patience and plant firmly our feet and give us victory over the disbelieving people.\"\n— سورة البقرة: 250 (Surah Al-Baqarah 2:250)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1795989893434_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1795989893434_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:38.138Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-01T16:20:05.513Z",
+      "scheduledDueAt": "2026-12-02T12:00:00.000Z",
+      "postId": "6b0ef3b57123d0e666aa9770"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1795989893434",
@@ -311,5 +317,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-11-30T22:21:36.700Z"
+  "updatedAt": "2026-12-01T16:20:05.514Z"
 }
