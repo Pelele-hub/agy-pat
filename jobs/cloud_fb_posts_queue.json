@@ -401,7 +401,50 @@
       "status": "pending",
       "createdAt": "2026-12-01T16:43:33.646Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796143690207",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796143690207",
+      "surah": 2,
+      "ayah": 38,
+      "title": "Surah Al-Baqarah (2:38) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796143690207_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796143690207_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:00:30.505Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796143690207",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796143690207",
+      "duaId": "quran_3_194",
+      "title": "Dua • Surah Ali Imran 3:194",
+      "caption": "🤲 رَبَّنَا وَءَاتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ ٱلْقِيَـٰمَةِ ۗ إِنَّكَ لَا تُخْلِفُ ٱلْمِيعَادَ\n\n\"Our Lord, grant us what You promised us through Your messengers and do not disgrace us on the Day of Resurrection. Indeed, You do not fail in Your promise.\"\n— سورة آل عمران: 194 (Surah Ali Imran 3:194)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796143690207_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796143690207_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:00:30.505Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796143690207",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796143690207",
+      "duaId": "hisn_123",
+      "title": "Evening Dua • Hisn Al-Muslim • Seeking Mercy",
+      "caption": "🌙 دعاء المساء:\n\nاللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لاَ إِلَهَ إِلاَّ أَنْتَ\n\n\"O Allah, it is Your mercy that I hope for, so do not leave me in charge of my affairs even for a blink of an eye and rectify for me all of my affairs. None has the right to be worshipped except You.\"\n— حصن المسلم • دعاء الكرب (Hisn Al-Muslim • Seeking Mercy)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-01T17:00:30.505Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-01T16:43:33.648Z"
+  "updatedAt": "2026-12-01T17:00:30.507Z"
 }
