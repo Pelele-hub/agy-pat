@@ -16,6 +16,57 @@ MODEL_PATH = (
 DIACRITICS_RE = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
 NON_ARABIC_RE = re.compile(r"[^\u0621-\u064A]")
 
+# Multi-word YouTube/outro phrases Whisper commonly hallucinates during sustained Tajweed Madds
+BOILERPLATE_SEQUENCES = (
+    ("اشتركوا", "في", "القناه"),
+    ("اشترك", "في", "القناه"),
+    ("اشتركوا", "بالقناه"),
+    ("اشترك", "بالقناه"),
+    ("لا", "تنسوا", "الاشتراك"),
+    ("تنسوا", "الاشتراك", "في", "القناه"),
+    ("فعلوا", "الجرس"),
+    ("تفعيل", "الجرس"),
+    ("شكرا", "علي", "المشاهده"),
+    ("شكرا", "للمشاهده"),
+    ("شكرا", "لكم"),
+)
+BOILERPLATE_SOLO_TOKENS = {
+    "اشتركوا",
+    "القناه",
+    "بالقناه",
+    "للقناه",
+    "للمشاهده",
+    "المشاهده",
+    "سبسكرايب",
+    "لايك",
+    "الاشتراك",
+}
+
+
+def strip_boilerplate_tokens(words, canon_window=None):
+    """Remove known non-Quranic YouTube Whisper hallucinations unless they match the local canonical window."""
+    if not words:
+        return words
+    canon_norms = {norm_ar(c.get("imlaei") or c.get("uthmani") or "") for c in (canon_window or [])}
+    norms = [norm_ar(w["word"]) for w in words]
+    drop = [False] * len(words)
+
+    for seq in BOILERPLATE_SEQUENCES:
+        k = len(seq)
+        for idx in range(len(norms) - k + 1):
+            if tuple(norms[idx : idx + k]) == seq:
+                # Only strip if none of the matched tokens look like an exact/near-exact canonical word
+                if not any(any(word_sim(norms[idx + t], cn) >= 0.88 for cn in canon_norms if cn) for t in range(k)):
+                    for t in range(k):
+                        drop[idx + t] = True
+
+    for idx, nw in enumerate(norms):
+        if nw in BOILERPLATE_SOLO_TOKENS:
+            if not any(word_sim(nw, cn) >= 0.88 for cn in canon_norms if cn):
+                drop[idx] = True
+
+    return [w for idx, w in enumerate(words) if not drop[idx]]
+
 
 def norm_ar(text: str) -> str:
     if not text:
@@ -278,7 +329,8 @@ def align_utterance_to_window(canon_slice, utt_words):
         cw = canon_slice[i - 1]["imlaei"]
         for j in range(1, m + 1):
             sim = word_sim(cw, utt_words[j - 1]["word"])
-            match_score = dp[i - 1][j - 1] + (sim * 2.4 - 0.45)
+            # Reject low-similarity tokens (<0.48) so Whisper Madd hallucinations become skip_w instead of consuming upcoming ayahs
+            match_score = dp[i - 1][j - 1] + (sim * 2.4 - 0.45 if sim >= 0.48 else -1.85)
             skip_c = dp[i - 1][j] - 0.85
             skip_w = dp[i][j - 1] - 0.55
             best = max(match_score, skip_c, skip_w)
@@ -302,8 +354,6 @@ def align_utterance_to_window(canon_slice, utt_words):
 
     mapping = [None] * best_i
     i, j = best_i, m
-    matched_count = 0
-    sim_sum = 0.0
     while i > 0 or j > 0:
         move = bt[i][j]
         if move == "match":
@@ -315,9 +365,6 @@ def align_utterance_to_window(canon_slice, utt_words):
                 "whisper_word": w["word"],
                 "sim": round(sim, 3),
             }
-            if sim >= 0.45:
-                matched_count += 1
-            sim_sum += sim
             i -= 1
             j -= 1
         elif move == "skip_c":
@@ -327,6 +374,18 @@ def align_utterance_to_window(canon_slice, utt_words):
         else:
             break
 
+    # Trim trailing unmatched canonical gaps or weak (<0.56) hallucinated tail matches in multi-word phrases
+    while mapping and (
+        mapping[-1] is None or (len(mapping) >= 2 and mapping[-1]["sim"] < 0.56)
+    ):
+        mapping.pop()
+
+    if not mapping:
+        return None
+
+    best_i = len(mapping)
+    matched_count = sum(1 for entry in mapping if entry is not None and entry["sim"] >= 0.48)
+    sim_sum = sum(entry["sim"] for entry in mapping if entry is not None)
     avg_sim = sim_sum / max(1, best_i)
     coverage = matched_count / max(1, m)
     # If Whisper split a compound canonical word (e.g. "يا" + "أيها" -> "يَـٰٓأَيُّهَا") at utt[0],
@@ -522,6 +581,7 @@ def transcribe_by_breath_phrases(model, pcm, sr, scan_end, canon_words, rhythm):
             w for w in p_words
             if (b0 - 0.03) <= 0.5 * (w["start"] + w["end"]) <= (b1 + 0.03)
         ]
+        p_words = strip_boilerplate_tokens(p_words, canon_words[p_lo:p_hi])
 
         active_gaps = find_uncovered_active_spans(b0, b1, p_words, times_arr, rms_fine, vocal_thresh)
         max_word_dur = max((w["end"] - w["start"] for w in p_words), default=0.0)
@@ -575,6 +635,7 @@ def transcribe_by_breath_phrases(model, pcm, sr, scan_end, canon_words, rhythm):
                     if (g0 - 0.05) <= 0.5 * (sw["start"] + sw["end"]) <= (g1 + 0.05)
                     and not any(er0 - 0.05 <= 0.5 * (sw["start"] + sw["end"]) <= er1 + 0.05 for er0, er1 in existing_ranges)
                 ]
+                cand_words = strip_boilerplate_tokens(cand_words, canon_words[p_lo:p_hi])
                 if cand_words:
                     # Gate: only accept probed words if they align cleanly to canonical words (reject Madd hallucinations)
                     m_probe = match_utterance_at_cursor(canon_words, cursor, cand_words)
@@ -585,14 +646,10 @@ def transcribe_by_breath_phrases(model, pcm, sr, scan_end, canon_words, rhythm):
         if not p_words:
             continue
 
-        # Clamp all word timestamps strictly within [b0, b1], and extend final Madd tail if active to b1
+        # Clamp all word timestamps strictly within [b0, b1]
         for w in p_words:
             w["start"] = max(b0, round(w["start"], 3))
             w["end"] = min(b1, max(w["start"] + 0.08, round(w["end"], 3)))
-        if 0.08 < (b1 - p_words[-1]["end"]) < 2.40:
-            mask_tail = (times_arr >= p_words[-1]["end"]) & (times_arr <= b1)
-            if np.any(mask_tail) and float(np.mean(rms_fine[mask_tail] >= vocal_thresh)) >= 0.45:
-                p_words[-1]["end"] = round(b1, 3)
 
         prev_end_t = utterances[-1][-1]["end"] if utterances else None
         sub_utts = split_intra_breath_repeats(
@@ -604,8 +661,18 @@ def transcribe_by_breath_phrases(model, pcm, sr, scan_end, canon_words, rhythm):
                 canon_words, cursor, su, prev_end_t=su_prev_end, silences=rhythm["silences"]
             )
             if m_su and m_su["res"] and m_su["res"]["avg_sim"] >= 0.40:
+                # Drop trailing skipped hallucinated tokens so the real final word extends its Madd tail to b1
+                matched_ends = [e["end"] for e in m_su["res"]["mapping"] if e is not None]
+                if matched_ends and su[-1]["end"] > max(matched_ends) + 0.05:
+                    max_m_end = max(matched_ends)
+                    su = [w for w in su if w["end"] <= max_m_end + 0.05]
                 cursor = max(cursor, m_su["start_idx"] + m_su["res"]["consumed"])
-            utterances.append(su)
+            if su and su_idx == len(sub_utts) - 1 and 0.08 < (b1 - su[-1]["end"]) < 2.40:
+                mask_tail = (times_arr >= su[-1]["end"]) & (times_arr <= b1)
+                if np.any(mask_tail) and float(np.mean(rms_fine[mask_tail] >= vocal_thresh)) >= 0.45:
+                    su[-1]["end"] = round(b1, 3)
+            if su:
+                utterances.append(su)
 
     return utterances
 
