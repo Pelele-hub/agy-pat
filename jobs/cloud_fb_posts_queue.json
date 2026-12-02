@@ -496,7 +496,50 @@
       "status": "pending",
       "createdAt": "2026-12-01T20:25:29.668Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796234249638",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796234249638",
+      "surah": 2,
+      "ayah": 48,
+      "title": "Surah Al-Baqarah (2:48) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796234249638_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796234249638_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-02T18:23:33.078Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796234249638",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796234249638",
+      "duaId": "quran_7_47",
+      "title": "Dua • Surah Al-Araf 7:47",
+      "caption": "🤲 رَبَّنَا لَا تَجْعَلْنَا مَعَ ٱلْقَوْمِ ٱلظَّـٰلِمِينَ\n\n\"Our Lord, do not place us with the wrongdoing people.\"\n— سورة الأعراف: 47 (Surah Al-Araf 7:47)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796234249638_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796234249638_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-02T18:23:33.078Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796234249638",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796234249638",
+      "duaId": "hisn_139",
+      "title": "Evening Dua • Hisn Al-Muslim • Asking for Ease",
+      "caption": "🌙 دعاء المساء:\n\nاللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً\n\n\"O Allah, there is no ease except in that which You have made easy, and You make the difficulty, if You wish, easy.\"\n— حصن المسلم • دعاء تيسير الأمور (Hisn Al-Muslim • Asking for Ease)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-02T18:23:33.078Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-02T15:13:12.421Z"
+  "updatedAt": "2026-12-02T18:27:29.428Z"
 }

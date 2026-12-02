@@ -1,24 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 46,
+  "nextAyah": 49,
   "nextWord": 1,
-  "nextAudioOffsetSec": 899.762,
+  "nextAudioOffsetSec": 955.122,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-01T20:25:29.672Z",
+  "lastRunAt": "2026-12-02T18:23:33.082Z",
   "lastBatch": {
-    "surahRange": "2:41 -> 2:45",
+    "surahRange": "2:46 -> 2:48",
     "startWord": 1,
     "endWord": null,
-    "duration": 72.92,
-    "category": "countryside_and_rural_life",
-    "imageDuration": 15.064000000000002,
-    "imageCount": 5,
-    "absStartSec": 826.872,
-    "absEndSec": 899.792,
-    "outputMp4": "quran_v2_shalabi_1796156072463_output.mp4",
-    "completedAt": "2026-12-01T20:25:29.672Z"
+    "duration": 61.85,
+    "audioDuration": 55.37,
+    "category": "aerial_and_drone_views",
+    "imageDuration": 15.9125,
+    "imageCount": 4,
+    "absStartSec": 899.792,
+    "absEndSec": 955.162,
+    "outputMp4": "quran_v2_shalabi_1796234249638_output.mp4",
+    "completedAt": "2026-12-02T18:23:33.082Z"
   },
   "history": [
     {
@@ -132,6 +133,14 @@
       "category": "countryside_and_rural_life",
       "outputFile": "quran_v2_shalabi_1796156072463_output.mp4",
       "timestamp": "2026-12-01T20:25:29.672Z"
+    },
+    {
+      "start": "2:46",
+      "end": "2:48",
+      "duration": "61.85",
+      "category": "aerial_and_drone_views",
+      "outputFile": "quran_v2_shalabi_1796234249638_output.mp4",
+      "timestamp": "2026-12-02T18:23:33.082Z"
     }
   ]
 }

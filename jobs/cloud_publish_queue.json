@@ -1414,7 +1414,21 @@
       "status": "pending",
       "createdAt": "2026-12-01T20:25:25.574Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1796235805750_3hdshy",
+      "jobId": "quran_v2_shalabi_1796234249638_output",
+      "title": "Surah Al-Baqarah (2:46 - 2:48)",
+      "caption": "سورة البقرة الآيات (46 - 48)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:46 - 2:48) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1796234249638_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796234249638_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-12-02T18:23:25.750Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-02T15:13:11.188Z"
+  "updatedAt": "2026-12-02T18:27:29.427Z"
 }
