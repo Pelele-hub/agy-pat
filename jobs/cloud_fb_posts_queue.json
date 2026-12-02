@@ -97,9 +97,12 @@
       "caption": "🌙 دعاء المساء:\n\nيَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ\n\n\"O Ever Living, O Self-Subsisting and Supporter of all, by Your mercy I seek assistance, rectify for me all of my affairs and do not leave me to myself, even for the blink of an eye.\"\n— حصن المسلم • أذكار الصباح والمساء (Hisn Al-Muslim • Supplication)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:38.138Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-02T15:13:12.421Z",
+      "scheduledDueAt": "2026-12-02T21:00:00.000Z",
+      "postId": "6b1035884162fbf51d09249c"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1795990663028",
@@ -112,9 +115,12 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1795990663028_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1795990663028_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:41.307Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-02T15:13:11.737Z",
+      "scheduledDueAt": "2026-12-03T09:00:00.000Z",
+      "postId": "6b10358757338ac70adce44d"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1795990663028",
@@ -126,9 +132,12 @@
       "caption": "🤲 رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا\n\n\"Our Lord, do not impose blame upon us if we have forgotten or erred.\"\n— سورة البقرة: 286 (Surah Al-Baqarah 2:286)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1795990663028_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1795990663028_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:41.307Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-02T15:13:12.241Z",
+      "scheduledDueAt": "2026-12-03T12:00:00.000Z",
+      "postId": "6b1035884a5b2d7f9f82d5ba"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1795990663028",
@@ -489,5 +498,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-01T20:25:29.670Z"
+  "updatedAt": "2026-12-02T15:13:12.421Z"
 }
