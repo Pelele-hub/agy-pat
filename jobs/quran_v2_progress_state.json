@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 52,
+  "nextAyah": 55,
   "nextWord": 1,
-  "nextAudioOffsetSec": 1012.072,
+  "nextAudioOffsetSec": 1065.352,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-03T20:26:54.446Z",
+  "lastRunAt": "2026-12-03T20:48:43.984Z",
   "lastBatch": {
-    "surahRange": "2:49 -> 2:51",
+    "surahRange": "2:52 -> 2:54",
     "startWord": 1,
     "endWord": null,
     "duration": 63,
-    "audioDuration": 56.97,
-    "category": "snow_and_winter",
+    "audioDuration": 53.28,
+    "category": "autumn_and_seasonal_nature",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 955.142,
-    "absEndSec": 1012.112,
-    "outputMp4": "quran_v2_shalabi_1796329086600_output.mp4",
-    "completedAt": "2026-12-03T20:26:54.446Z"
+    "absStartSec": 1012.112,
+    "absEndSec": 1065.392,
+    "outputMp4": "quran_v2_shalabi_1796330201100_output.mp4",
+    "completedAt": "2026-12-03T20:48:43.984Z"
   },
   "history": [
     {
@@ -149,6 +149,14 @@
       "category": "snow_and_winter",
       "outputFile": "quran_v2_shalabi_1796329086600_output.mp4",
       "timestamp": "2026-12-03T20:26:54.446Z"
+    },
+    {
+      "start": "2:52",
+      "end": "2:54",
+      "duration": "63.00",
+      "category": "autumn_and_seasonal_nature",
+      "outputFile": "quran_v2_shalabi_1796330201100_output.mp4",
+      "timestamp": "2026-12-03T20:48:43.984Z"
     }
   ]
 }
