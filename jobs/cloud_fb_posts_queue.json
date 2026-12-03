@@ -548,7 +548,50 @@
       "status": "pending",
       "createdAt": "2026-12-02T18:23:33.078Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796329086600",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796329086600",
+      "surah": 2,
+      "ayah": 49,
+      "title": "Surah Al-Baqarah (2:49) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796329086600_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796329086600_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-03T20:26:54.443Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796329086600",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796329086600",
+      "duaId": "quran_7_126",
+      "title": "Dua • Surah Al-Araf 7:126",
+      "caption": "🤲 رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًۭا وَتَوَفَّنَا مُسْلِمِينَ\n\n\"Our Lord, pour upon us patience and let us die as Muslims in submission to You.\"\n— سورة الأعراف: 126 (Surah Al-Araf 7:126)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796329086600_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796329086600_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-03T20:26:54.443Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796329086600",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796329086600",
+      "duaId": "quran_2_286",
+      "title": "Evening Dua • Surah Al-Baqarah 2:286",
+      "caption": "🌙 دعاء المساء:\n\nرَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا\n\n\"Our Lord, do not impose blame upon us if we have forgotten or erred.\"\n— سورة البقرة: 286 (Surah Al-Baqarah 2:286)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-03T20:26:54.443Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-03T19:45:53.103Z"
+  "updatedAt": "2026-12-03T20:26:54.445Z"
 }

@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 49,
+  "nextAyah": 52,
   "nextWord": 1,
-  "nextAudioOffsetSec": 955.122,
+  "nextAudioOffsetSec": 1012.072,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-02T18:23:33.082Z",
+  "lastRunAt": "2026-12-03T20:26:54.446Z",
   "lastBatch": {
-    "surahRange": "2:46 -> 2:48",
+    "surahRange": "2:49 -> 2:51",
     "startWord": 1,
     "endWord": null,
-    "duration": 61.85,
-    "audioDuration": 55.37,
-    "category": "aerial_and_drone_views",
-    "imageDuration": 15.9125,
+    "duration": 63,
+    "audioDuration": 56.97,
+    "category": "snow_and_winter",
+    "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 899.792,
-    "absEndSec": 955.162,
-    "outputMp4": "quran_v2_shalabi_1796234249638_output.mp4",
-    "completedAt": "2026-12-02T18:23:33.082Z"
+    "absStartSec": 955.142,
+    "absEndSec": 1012.112,
+    "outputMp4": "quran_v2_shalabi_1796329086600_output.mp4",
+    "completedAt": "2026-12-03T20:26:54.446Z"
   },
   "history": [
     {
@@ -141,6 +141,14 @@
       "category": "aerial_and_drone_views",
       "outputFile": "quran_v2_shalabi_1796234249638_output.mp4",
       "timestamp": "2026-12-02T18:23:33.082Z"
+    },
+    {
+      "start": "2:49",
+      "end": "2:51",
+      "duration": "63.00",
+      "category": "snow_and_winter",
+      "outputFile": "quran_v2_shalabi_1796329086600_output.mp4",
+      "timestamp": "2026-12-03T20:26:54.446Z"
     }
   ]
 }
