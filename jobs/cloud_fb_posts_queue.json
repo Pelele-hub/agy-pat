@@ -236,9 +236,12 @@
       "caption": "🤲 رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ\n\n\"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower.\"\n— سورة آل عمران: 8 (Surah Ali Imran 3:8)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796068990307_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796068990307_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:47.180Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-04T21:02:07.961Z",
+      "scheduledDueAt": "2026-12-05T12:00:00.000Z",
+      "postId": "6b132a4feeb274c85c0be373"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796068990307",
@@ -250,9 +253,12 @@
       "caption": "🌙 دعاء المساء:\n\nبِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ\n\n\"In Your name my Lord, I lie down and in Your name I rise, so if You should take my soul then have mercy upon it, and if You should return my soul then protect it in the manner You do so with Your righteous servants.\"\n— حصن المسلم • أذكار النوم (Hisn Al-Muslim • Before Sleep)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:47.180Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-04T21:02:08.148Z",
+      "scheduledDueAt": "2026-12-05T21:00:00.000Z",
+      "postId": "6b132a501925655da3c5796e"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796069913391",
@@ -642,5 +648,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-04T10:42:42.264Z"
+  "updatedAt": "2026-12-04T21:02:08.148Z"
 }
