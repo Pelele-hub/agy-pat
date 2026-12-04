@@ -201,9 +201,12 @@
       "caption": "🌙 دعاء المساء:\n\nأَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ\n\n\"I seek refuge in the perfect words of Allah from the evil of that which He created.\"\n— حصن المسلم • أذكار المساء (Hisn Al-Muslim • Evening Protection)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:44.125Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-04T10:42:42.264Z",
+      "scheduledDueAt": "2026-12-04T21:00:00.000Z",
+      "postId": "6b1299226e4a4454e3af68a6"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796068990307",
@@ -216,9 +219,12 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796068990307_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796068990307_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:47.180Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-04T10:42:41.984Z",
+      "scheduledDueAt": "2026-12-05T09:00:00.000Z",
+      "postId": "6b129921d2344030d8cdd7ef"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796068990307",
@@ -636,5 +642,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-03T20:48:43.390Z"
+  "updatedAt": "2026-12-04T10:42:42.264Z"
 }
