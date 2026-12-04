@@ -689,7 +689,50 @@
       "status": "pending",
       "createdAt": "2026-12-04T21:49:13.396Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796421190840",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796421190840",
+      "surah": 2,
+      "ayah": 59,
+      "title": "Surah Al-Baqarah (2:59) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796421190840_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796421190840_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-04T22:01:31.217Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796421190840",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796421190840",
+      "duaId": "quran_14_41",
+      "title": "Dua • Surah Ibrahim 14:41",
+      "caption": "🤲 رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ\n\n\"Our Lord, forgive me and my parents and the believers the Day the account is established.\"\n— سورة إبراهيم: 41 (Surah Ibrahim 14:41)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796421190840_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796421190840_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-04T22:01:31.217Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796421190840",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796421190840",
+      "duaId": "quran_7_23",
+      "title": "Evening Dua • Surah Al-Araf 7:23",
+      "caption": "🌙 دعاء المساء:\n\nرَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَـٰسِرِينَ\n\n\"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\"\n— سورة الأعراف: 23 (Surah Al-Araf 7:23)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-04T22:01:31.217Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-04T21:49:13.587Z"
+  "updatedAt": "2026-12-04T22:01:31.219Z"
 }
