@@ -646,7 +646,50 @@
       "status": "pending",
       "createdAt": "2026-12-03T20:48:43.370Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796420317627",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796420317627",
+      "surah": 2,
+      "ayah": 57,
+      "title": "Surah Al-Baqarah (2:57) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796420317627_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796420317627_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-04T21:49:13.396Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796420317627",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796420317627",
+      "duaId": "quran_14_40",
+      "title": "Dua • Surah Ibrahim 14:40",
+      "caption": "🤲 رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ\n\n\"My Lord, make me an establisher of prayer, and from my descendants. Our Lord, and accept my supplication.\"\n— سورة إبراهيم: 40 (Surah Ibrahim 14:40)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796420317627_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796420317627_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-04T21:49:13.396Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796420317627",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796420317627",
+      "duaId": "quran_3_193",
+      "title": "Evening Dua • Surah Ali Imran 3:193",
+      "caption": "🌙 دعاء المساء:\n\nرَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ\n\n\"Our Lord, so forgive us our sins and remove from us our misdeeds and cause us to die among the righteous.\"\n— سورة آل عمران: 193 (Surah Ali Imran 3:193)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-04T21:49:13.396Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-04T21:02:08.148Z"
+  "updatedAt": "2026-12-04T21:49:13.587Z"
 }

@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 55,
+  "nextAyah": 58,
   "nextWord": 1,
-  "nextAudioOffsetSec": 1065.352,
+  "nextAudioOffsetSec": 1116.242,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-03T20:48:43.984Z",
+  "lastRunAt": "2026-12-04T21:49:13.960Z",
   "lastBatch": {
-    "surahRange": "2:52 -> 2:54",
+    "surahRange": "2:55 -> 2:57",
     "startWord": 1,
     "endWord": null,
     "duration": 63,
-    "audioDuration": 53.28,
-    "category": "autumn_and_seasonal_nature",
+    "audioDuration": 50.86,
+    "category": "gardens_and_parks",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1012.112,
-    "absEndSec": 1065.392,
-    "outputMp4": "quran_v2_shalabi_1796330201100_output.mp4",
-    "completedAt": "2026-12-03T20:48:43.984Z"
+    "absStartSec": 1065.422,
+    "absEndSec": 1116.282,
+    "outputMp4": "quran_v2_shalabi_1796420317627_output.mp4",
+    "completedAt": "2026-12-04T21:49:13.960Z"
   },
   "history": [
     {
@@ -157,6 +157,14 @@
       "category": "autumn_and_seasonal_nature",
       "outputFile": "quran_v2_shalabi_1796330201100_output.mp4",
       "timestamp": "2026-12-03T20:48:43.984Z"
+    },
+    {
+      "start": "2:55",
+      "end": "2:57",
+      "duration": "63.00",
+      "category": "gardens_and_parks",
+      "outputFile": "quran_v2_shalabi_1796420317627_output.mp4",
+      "timestamp": "2026-12-04T21:49:13.961Z"
     }
   ]
 }
