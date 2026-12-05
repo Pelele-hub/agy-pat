@@ -271,9 +271,12 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796069913391_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796069913391_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:49.616Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-05T15:48:48.438Z",
+      "scheduledDueAt": "2026-12-06T09:00:00.000Z",
+      "postId": "6b14326013cbf2249900ef3b"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796069913391",
@@ -285,9 +288,12 @@
       "caption": "🤲 رَبَّنَآ إِنَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ ٱلنَّارِ\n\n\"Our Lord, indeed we have believed, so forgive us our sins and protect us from the punishment of the Fire.\"\n— سورة آل عمران: 16 (Surah Ali Imran 3:16)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796069913391_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796069913391_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:49.616Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-05T15:48:48.829Z",
+      "scheduledDueAt": "2026-12-06T12:00:00.000Z",
+      "postId": "6b143260d6128a66acba9dad"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796069913391",
@@ -734,5 +740,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-04T22:01:31.219Z"
+  "updatedAt": "2026-12-05T15:48:48.829Z"
 }
