@@ -305,9 +305,12 @@
       "caption": "🌙 دعاء المساء:\n\nاللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْياهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا. اللَّهُمَّ إِنِّي أَسْأَلُكَ العَافِيَةَ\n\n\"O Allah, verily You have created my soul and You shall take its life, to You belongs its life and death. If You should keep my soul alive then protect it, and if You should take its life then forgive it. O Allah, I ask You to grant me good health.\"\n— حصن المسلم • أذكار النوم (Hisn Al-Muslim • Before Sleep)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-11-30T22:20:49.616Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-06T00:19:40.368Z",
+      "scheduledDueAt": "2026-12-06T21:00:00.000Z",
+      "postId": "6b14aa1c8f3fff7d72a1fae0"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796070939662",
@@ -740,5 +743,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-05T15:48:48.829Z"
+  "updatedAt": "2026-12-06T00:19:40.368Z"
 }

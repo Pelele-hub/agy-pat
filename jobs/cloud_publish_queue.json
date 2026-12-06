@@ -1527,9 +1527,35 @@
       "surah": 2,
       "reciter": "Sheikh Ahmad Al Shalabi",
       "engine": "quran_v2_shalabi",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T17:00:26.581Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-06T00:19:40.179Z",
+      "scheduledSlot": "2026-12-06T18:00:00.000Z",
+      "scheduledDueAt": "2026-12-06T18:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b14aa1b917a597feb70e689",
+          "dueAt": "2026-12-06T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b14aa1b1835e1e9e9fd6b83",
+          "dueAt": "2026-12-06T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b14aa1c8f3fff7d72a1fab7",
+          "dueAt": "2026-12-06T18:00:00.000Z",
+          "status": "scheduled"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1796156725574_vgrjm3",
@@ -1616,5 +1642,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-05T15:48:48.042Z"
+  "updatedAt": "2026-12-06T00:19:40.179Z"
 }
