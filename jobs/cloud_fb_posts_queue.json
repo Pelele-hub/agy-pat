@@ -928,7 +928,50 @@
       "status": "pending",
       "createdAt": "2026-12-07T22:32:35.124Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796682966992",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796682966992",
+      "surah": 2,
+      "ayah": 69,
+      "title": "Surah Al-Baqarah (2:69) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796682966992_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682966992_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-07T22:45:22.224Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796682966992",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796682966992",
+      "duaId": "quran_21_89",
+      "title": "Dua • Surah Al-Anbiya 21:89",
+      "caption": "🤲 رَبِّ لَا تَذَرْنِى فَرْدًۭا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ\n\n\"My Lord, do not leave me alone without an heir, while You are the best of inheritors.\"\n— سورة الأنبياء: 89 (Surah Al-Anbiya 21:89)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796682966992_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682966992_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-07T22:45:22.224Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796682966992",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796682966992",
+      "duaId": "quran_60_4",
+      "title": "Evening Dua • Surah Al-Mumtahanah 60:4",
+      "caption": "🌙 دعاء المساء:\n\nرَّبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ ٱلْمَصِيرُ\n\n\"Our Lord, upon You we have relied, and to You we have returned, and to You is the destination.\"\n— سورة الممتحنة: 4 (Surah Al-Mumtahanah 60:4)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-07T22:45:22.224Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-07T22:32:35.127Z"
+  "updatedAt": "2026-12-07T22:45:22.226Z"
 }

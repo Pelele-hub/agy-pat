@@ -1800,7 +1800,21 @@
       "status": "pending",
       "createdAt": "2026-12-07T22:32:32.034Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1796683518871_4b5ot8",
+      "jobId": "quran_v2_shalabi_1796682966992_output",
+      "title": "Surah Al-Baqarah (2:69 - 2:71)",
+      "caption": "سورة البقرة الآيات (69 - 71)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:69 - 2:71) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1796682966992_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682966992_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-12-07T22:45:18.871Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-07T22:32:32.034Z"
+  "updatedAt": "2026-12-07T22:45:18.871Z"
 }
