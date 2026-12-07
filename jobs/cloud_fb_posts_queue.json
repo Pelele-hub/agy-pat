@@ -842,7 +842,50 @@
       "status": "pending",
       "createdAt": "2026-12-07T22:08:11.572Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796681534958",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796681534958",
+      "surah": 2,
+      "ayah": 63,
+      "title": "Surah Al-Baqarah (2:63) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796681534958_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796681534958_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-07T22:19:52.755Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796681534958",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796681534958",
+      "duaId": "quran_20_114",
+      "title": "Dua • Surah Taha 20:114",
+      "caption": "🤲 رَّبِّ زِدْنِى عِلْمًۭا\n\n\"My Lord, increase me in knowledge.\"\n— سورة طه: 114 (Surah Taha 20:114)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796681534958_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796681534958_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-07T22:19:52.755Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796681534958",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796681534958",
+      "duaId": "quran_25_65",
+      "title": "Evening Dua • Surah Al-Furqan 25:65",
+      "caption": "🌙 دعاء المساء:\n\nرَبَّنَا ٱصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا\n\n\"Our Lord, avert from us the punishment of Hell. Indeed, its punishment is ever adhering.\"\n— سورة الفرقان: 65 (Surah Al-Furqan 25:65)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-07T22:19:52.755Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-07T22:08:11.574Z"
+  "updatedAt": "2026-12-07T22:19:52.757Z"
 }

@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 63,
+  "nextAyah": 66,
   "nextWord": 1,
-  "nextAudioOffsetSec": 1289.912,
+  "nextAudioOffsetSec": 1340.552,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-07T22:08:11.577Z",
+  "lastRunAt": "2026-12-07T22:19:52.759Z",
   "lastBatch": {
-    "surahRange": "2:61 -> 2:62",
-    "startWord": 37,
+    "surahRange": "2:63 -> 2:65",
+    "startWord": 1,
     "endWord": null,
     "duration": 63,
-    "audioDuration": 59.11,
-    "category": "night_and_moonlight_landscapes",
+    "audioDuration": 50.68,
+    "category": "rocks_and_natural_formations",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1230.842,
-    "absEndSec": 1289.952,
-    "outputMp4": "quran_v2_shalabi_1796680762770_output.mp4",
-    "completedAt": "2026-12-07T22:08:11.577Z"
+    "absStartSec": 1289.912,
+    "absEndSec": 1340.592,
+    "outputMp4": "quran_v2_shalabi_1796681534958_output.mp4",
+    "completedAt": "2026-12-07T22:19:52.759Z"
   },
   "history": [
     {
@@ -189,6 +189,14 @@
       "category": "night_and_moonlight_landscapes",
       "outputFile": "quran_v2_shalabi_1796680762770_output.mp4",
       "timestamp": "2026-12-07T22:08:11.577Z"
+    },
+    {
+      "start": "2:63",
+      "end": "2:65",
+      "duration": "63.00",
+      "category": "rocks_and_natural_formations",
+      "outputFile": "quran_v2_shalabi_1796681534958_output.mp4",
+      "timestamp": "2026-12-07T22:19:52.759Z"
     }
   ]
 }
