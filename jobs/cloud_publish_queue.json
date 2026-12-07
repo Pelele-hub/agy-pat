@@ -1744,7 +1744,21 @@
       "status": "pending",
       "createdAt": "2026-12-04T22:01:28.155Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1796680508680_8ogznw",
+      "jobId": "quran_v2_shalabi_1796679911832_output",
+      "title": "Surah Al-Baqarah (2:60 - 2:61)",
+      "caption": "سورة البقرة الآيات (60 - 61)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:60 - 2:61) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1796679911832_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796679911832_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-12-07T21:55:08.680Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-07T19:58:16.136Z"
+  "updatedAt": "2026-12-07T21:55:08.681Z"
 }

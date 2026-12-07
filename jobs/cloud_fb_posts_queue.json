@@ -756,7 +756,50 @@
       "status": "pending",
       "createdAt": "2026-12-04T22:01:31.217Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796679911832",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796679911832",
+      "surah": 2,
+      "ayah": 60,
+      "title": "Surah Al-Baqarah (2:60) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796679911832_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796679911832_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-07T21:55:23.795Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796679911832",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796679911832",
+      "duaId": "quran_18_10",
+      "title": "Dua • Surah Al-Kahf 18:10",
+      "caption": "🤲 رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا\n\n\"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\"\n— سورة الكهف: 10 (Surah Al-Kahf 18:10)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796679911832_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796679911832_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-07T21:55:23.795Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796679911832",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796679911832",
+      "duaId": "quran_21_87",
+      "title": "Evening Dua • Surah Al-Anbiya 21:87",
+      "caption": "🌙 دعاء المساء:\n\nلَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ\n\n\"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\"\n— سورة الأنبياء: 87 (Surah Al-Anbiya 21:87)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-07T21:55:23.795Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-07T19:58:17.193Z"
+  "updatedAt": "2026-12-07T21:55:23.797Z"
 }
