@@ -885,7 +885,50 @@
       "status": "pending",
       "createdAt": "2026-12-07T22:19:52.755Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1796682240729",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1796682240729",
+      "surah": 2,
+      "ayah": 67,
+      "title": "Surah Al-Baqarah (2:67) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1796682240729_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682240729_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-07T22:32:35.124Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1796682240729",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796682240729",
+      "duaId": "quran_21_87",
+      "title": "Dua • Surah Al-Anbiya 21:87",
+      "caption": "🤲 لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ\n\n\"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\"\n— سورة الأنبياء: 87 (Surah Al-Anbiya 21:87)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1796682240729_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682240729_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-07T22:32:35.124Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1796682240729",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1796682240729",
+      "duaId": "quran_28_16",
+      "title": "Evening Dua • Surah Al-Qasas 28:16",
+      "caption": "🌙 دعاء المساء:\n\nرَبِّ إِنِّى ظَلَمْتُ نَفْسِى فَٱغْفِرْ لِى\n\n\"My Lord, indeed I have wronged myself, so forgive me.\"\n— سورة القصص: 16 (Surah Al-Qasas 28:16)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-07T22:32:35.124Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-07T22:19:52.757Z"
+  "updatedAt": "2026-12-07T22:32:35.127Z"
 }
