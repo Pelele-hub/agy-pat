@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 61,
-  "nextWord": 37,
-  "nextAudioOffsetSec": 1230.822,
+  "nextAyah": 63,
+  "nextWord": 1,
+  "nextAudioOffsetSec": 1289.912,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-07T21:55:23.799Z",
+  "lastRunAt": "2026-12-07T22:08:11.577Z",
   "lastBatch": {
-    "surahRange": "2:60 -> 2:61",
-    "startWord": 9,
-    "endWord": 36,
+    "surahRange": "2:61 -> 2:62",
+    "startWord": 37,
+    "endWord": null,
     "duration": 63,
-    "audioDuration": 59.04,
-    "category": "islamic_lifestyle_and_objects",
+    "audioDuration": 59.11,
+    "category": "night_and_moonlight_landscapes",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1171.812,
-    "absEndSec": 1230.852,
-    "outputMp4": "quran_v2_shalabi_1796679911832_output.mp4",
-    "completedAt": "2026-12-07T21:55:23.799Z"
+    "absStartSec": 1230.842,
+    "absEndSec": 1289.952,
+    "outputMp4": "quran_v2_shalabi_1796680762770_output.mp4",
+    "completedAt": "2026-12-07T22:08:11.577Z"
   },
   "history": [
     {
@@ -181,6 +181,14 @@
       "category": "islamic_lifestyle_and_objects",
       "outputFile": "quran_v2_shalabi_1796679911832_output.mp4",
       "timestamp": "2026-12-07T21:55:23.799Z"
+    },
+    {
+      "start": "2:61w37",
+      "end": "2:62",
+      "duration": "63.00",
+      "category": "night_and_moonlight_landscapes",
+      "outputFile": "quran_v2_shalabi_1796680762770_output.mp4",
+      "timestamp": "2026-12-07T22:08:11.577Z"
     }
   ]
 }
