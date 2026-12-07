@@ -375,9 +375,12 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796141594502_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796141594502_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T16:23:35.807Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-07T19:58:16.616Z",
+      "scheduledDueAt": "2026-12-08T09:00:00.000Z",
+      "postId": "6b170fd8fc17b7cf80ca08ae"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796141594502",
@@ -389,9 +392,12 @@
       "caption": "🤲 رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا\n\n\"Our Lord, forgive us our sins and the excess in our affairs, and plant firmly our feet.\"\n— سورة آل عمران: 147 (Surah Ali Imran 3:147)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796141594502_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796141594502_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T16:23:35.807Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-07T19:58:17.192Z",
+      "scheduledDueAt": "2026-12-08T12:00:00.000Z",
+      "postId": "6b170fd99349c7f92bdf9d03"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796141594502",
@@ -752,5 +758,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-07T00:26:10.381Z"
+  "updatedAt": "2026-12-07T19:58:17.193Z"
 }
