@@ -427,9 +427,12 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796142690804_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796142690804_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T16:43:33.646Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-08T21:28:32.331Z",
+      "scheduledDueAt": "2026-12-09T09:00:00.000Z",
+      "postId": "6b187680696dd8524cf112d3"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796142690804",
@@ -441,9 +444,12 @@
       "caption": "🤲 رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ\n\n\"Our Lord, so forgive us our sins and remove from us our misdeeds and cause us to die among the righteous.\"\n— سورة آل عمران: 193 (Surah Ali Imran 3:193)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796142690804_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796142690804_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T16:43:33.646Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-08T21:28:32.814Z",
+      "scheduledDueAt": "2026-12-09T12:00:00.000Z",
+      "postId": "6b1876800ab8b19f2613cc15"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796142690804",
@@ -455,9 +461,12 @@
       "caption": "🌙 دعاء المساء:\n\nاللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ\n\n\"O Allah, I take refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debts and from being over powered by men.\"\n— حصن المسلم • دعاء الهم والحزن (Hisn Al-Muslim • Relief from Anxiety)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T16:43:33.646Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-08T21:28:33.042Z",
+      "scheduledDueAt": "2026-12-09T21:00:00.000Z",
+      "postId": "6b187680935b6cbd9328ab2b"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796143690207",
@@ -976,5 +985,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-08T07:10:27.835Z"
+  "updatedAt": "2026-12-08T21:28:33.042Z"
 }
