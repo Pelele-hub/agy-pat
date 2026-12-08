@@ -409,9 +409,12 @@
       "caption": "🌙 دعاء المساء:\n\nالْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ\n\n\"All praise is for Allah, Who fed us and gave us drink, and Who is sufficient for us and has sheltered us, for how many have none to suffice them or shelter them.\"\n— حصن المسلم • أذكار النوم (Hisn Al-Muslim • Gratitude Before Sleep)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T16:23:35.807Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-08T07:10:27.835Z",
+      "scheduledDueAt": "2026-12-08T21:00:00.000Z",
+      "postId": "6b17ad637206e7ff6213acf8"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796142690804",
@@ -973,5 +976,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-07T22:45:22.226Z"
+  "updatedAt": "2026-12-08T07:10:27.835Z"
 }
