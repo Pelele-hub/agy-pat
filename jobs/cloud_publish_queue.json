@@ -1887,9 +1887,35 @@
       "surah": 2,
       "reciter": "Sheikh Ahmad Al Shalabi",
       "engine": "quran_v2_shalabi",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-07T22:19:49.323Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-10T23:13:55.668Z",
+      "scheduledSlot": "2026-12-11T06:00:00.000Z",
+      "scheduledDueAt": "2026-12-11T06:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b1b3232530e41ba4fe0ae2a",
+          "dueAt": "2026-12-11T06:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b1b3232530e41ba4fe0ae33",
+          "dueAt": "2026-12-11T06:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b1b3233ffb008d7258874e8",
+          "dueAt": "2026-12-11T06:00:00.000Z",
+          "status": "scheduled"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1796682752034_9uwzi2",
@@ -1901,9 +1927,35 @@
       "surah": 2,
       "reciter": "Sheikh Ahmad Al Shalabi",
       "engine": "quran_v2_shalabi",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-07T22:32:32.034Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-10T23:13:57.822Z",
+      "scheduledSlot": "2026-12-11T18:00:00.000Z",
+      "scheduledDueAt": "2026-12-11T18:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b1b3234ffb008d7258874e9",
+          "dueAt": "2026-12-11T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b1b32351f13833596b818f4",
+          "dueAt": "2026-12-11T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b1b3235fb84a69829f0524b",
+          "dueAt": "2026-12-11T18:00:00.000Z",
+          "status": "scheduled"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1796683518871_4b5ot8",
@@ -1920,5 +1972,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-10T03:24:06.564Z"
+  "updatedAt": "2026-12-10T23:13:57.822Z"
 }

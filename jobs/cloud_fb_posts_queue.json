@@ -531,9 +531,12 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796156072463_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796156072463_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T20:25:29.668Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-10T23:13:58.323Z",
+      "scheduledDueAt": "2026-12-11T09:00:00.000Z",
+      "postId": "6b1b32361f13833596b81b0a"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796156072463",
@@ -545,9 +548,12 @@
       "caption": "🤲 رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَـٰسِرِينَ\n\n\"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\"\n— سورة الأعراف: 23 (Surah Al-Araf 7:23)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796156072463_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796156072463_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T20:25:29.668Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-10T23:13:58.886Z",
+      "scheduledDueAt": "2026-12-11T12:00:00.000Z",
+      "postId": "6b1b323603cb1d9c11a58d1d"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796156072463",
@@ -559,9 +565,12 @@
       "caption": "🌙 دعاء المساء:\n\nحَسْبُنا اللَّهُ وَنِعْمَ الْوَكِيلُ\n\n\"Allah is sufficient for us, and how fine a trustee (He is).\"\n— حصن المسلم (Hisn Al-Muslim)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-01T20:25:29.668Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-10T23:13:59.122Z",
+      "scheduledDueAt": "2026-12-11T21:00:00.000Z",
+      "postId": "6b1b3237fb84a69829f0524e"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796234249638",
@@ -994,5 +1003,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-10T03:24:07.212Z"
+  "updatedAt": "2026-12-10T23:13:59.122Z"
 }
