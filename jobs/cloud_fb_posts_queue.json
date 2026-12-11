@@ -583,9 +583,12 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796234249638_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796234249638_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-02T18:23:33.078Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-11T15:28:43.197Z",
+      "scheduledDueAt": "2026-12-12T09:00:00.000Z",
+      "postId": "6b1c16ab412261e96064a65a"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796234249638",
@@ -597,9 +600,12 @@
       "caption": "🤲 رَبَّنَا لَا تَجْعَلْنَا مَعَ ٱلْقَوْمِ ٱلظَّـٰلِمِينَ\n\n\"Our Lord, do not place us with the wrongdoing people.\"\n— سورة الأعراف: 47 (Surah Al-Araf 7:47)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796234249638_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796234249638_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-02T18:23:33.078Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-11T15:28:43.615Z",
+      "scheduledDueAt": "2026-12-12T12:00:00.000Z",
+      "postId": "6b1c16ab13cdc940ebc2d763"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796234249638",
@@ -1003,5 +1009,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-10T23:13:59.122Z"
+  "updatedAt": "2026-12-11T15:28:43.616Z"
 }
