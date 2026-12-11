@@ -1093,7 +1093,50 @@
       "status": "pending",
       "createdAt": "2026-12-11T18:25:41.493Z",
       "publishedAt": null
+    },
+    {
+      "id": "fb_story_quran_v2_shalabi_1797013743939",
+      "kind": "ayah_story",
+      "facebookType": "story",
+      "sourceVideoJobId": "quran_v2_shalabi_1797013743939",
+      "surah": 2,
+      "ayah": 76,
+      "title": "Surah Al-Baqarah (2:76) Story",
+      "caption": "",
+      "imageFilename": "quran_v2_shalabi_1797013743939_fb_ayah_story.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797013743939_fb_ayah_story.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-11T18:36:57.866Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_photo_quran_v2_shalabi_1797013743939",
+      "kind": "photo_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1797013743939",
+      "duaId": "quran_25_65",
+      "title": "Dua • Surah Al-Furqan 25:65",
+      "caption": "🤲 رَبَّنَا ٱصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا\n\n\"Our Lord, avert from us the punishment of Hell. Indeed, its punishment is ever adhering.\"\n— سورة الفرقان: 65 (Surah Al-Furqan 25:65)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
+      "imageFilename": "quran_v2_shalabi_1797013743939_fb_dua_post.jpg",
+      "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797013743939_fb_dua_post.jpg",
+      "status": "pending",
+      "createdAt": "2026-12-11T18:36:57.866Z",
+      "publishedAt": null
+    },
+    {
+      "id": "fb_text_quran_v2_shalabi_1797013743939",
+      "kind": "text_post",
+      "facebookType": "post",
+      "sourceVideoJobId": "quran_v2_shalabi_1797013743939",
+      "duaId": "hisn_88",
+      "title": "Evening Dua • Hisn Al-Muslim • Supplication",
+      "caption": "🌙 دعاء المساء:\n\nيَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ\n\n\"O Ever Living, O Self-Subsisting and Supporter of all, by Your mercy I seek assistance, rectify for me all of my affairs and do not leave me to myself, even for the blink of an eye.\"\n— حصن المسلم • أذكار الصباح والمساء (Hisn Al-Muslim • Supplication)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
+      "imageFilename": null,
+      "cloudImageUrl": null,
+      "status": "pending",
+      "createdAt": "2026-12-11T18:36:57.866Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-11T18:25:41.495Z"
+  "updatedAt": "2026-12-11T18:36:57.868Z"
 }

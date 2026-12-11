@@ -2024,7 +2024,21 @@
       "status": "pending",
       "createdAt": "2026-12-11T18:25:38.035Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797014214291_6nhtmp",
+      "jobId": "quran_v2_shalabi_1797013743939_output",
+      "title": "Surah Al-Baqarah (2:76 - 2:79)",
+      "caption": "سورة البقرة الآيات (76 - 79)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:76 - 2:79) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1797013743939_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797013743939_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "status": "pending",
+      "createdAt": "2026-12-11T18:36:54.291Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-11T18:25:38.035Z"
+  "updatedAt": "2026-12-11T18:36:54.291Z"
 }

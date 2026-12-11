@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 76,
-  "nextWord": 13,
-  "nextAudioOffsetSec": 1568.595,
+  "nextAyah": 79,
+  "nextWord": 16,
+  "nextAudioOffsetSec": 1623.375,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-11T18:25:41.497Z",
+  "lastRunAt": "2026-12-11T18:36:57.870Z",
   "lastBatch": {
-    "surahRange": "2:74 -> 2:76",
-    "startWord": 26,
-    "endWord": 12,
+    "surahRange": "2:76 -> 2:79",
+    "startWord": 13,
+    "endWord": 15,
     "duration": 63,
-    "audioDuration": 57.923,
-    "category": "islamic_architecture",
+    "audioDuration": 54.76,
+    "category": "ocean_and_seas",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1510.712,
-    "absEndSec": 1568.635,
-    "outputMp4": "quran_v2_shalabi_1797013045346_output.mp4",
-    "completedAt": "2026-12-11T18:25:41.498Z"
+    "absStartSec": 1568.635,
+    "absEndSec": 1623.395,
+    "outputMp4": "quran_v2_shalabi_1797013743939_output.mp4",
+    "completedAt": "2026-12-11T18:36:57.870Z"
   },
   "history": [
     {
@@ -229,6 +229,14 @@
       "category": "islamic_architecture",
       "outputFile": "quran_v2_shalabi_1797013045346_output.mp4",
       "timestamp": "2026-12-11T18:25:41.498Z"
+    },
+    {
+      "start": "2:76w13",
+      "end": "2:79w15",
+      "duration": "63.00",
+      "category": "ocean_and_seas",
+      "outputFile": "quran_v2_shalabi_1797013743939_output.mp4",
+      "timestamp": "2026-12-11T18:36:57.870Z"
     }
   ]
 }
