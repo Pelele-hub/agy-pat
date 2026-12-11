@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 71,
-  "nextWord": 21,
-  "nextAudioOffsetSec": 1454.172,
+  "nextAyah": 74,
+  "nextWord": 26,
+  "nextAudioOffsetSec": 1510.702,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-07T22:45:22.228Z",
+  "lastRunAt": "2026-12-11T18:12:58.675Z",
   "lastBatch": {
-    "surahRange": "2:69 -> 2:71",
-    "startWord": 1,
-    "endWord": 20,
+    "surahRange": "2:71 -> 2:74",
+    "startWord": 21,
+    "endWord": 25,
     "duration": 63,
-    "audioDuration": 58.79,
-    "category": "islands_and_tropical_nature",
+    "audioDuration": 56.41,
+    "category": "abstract_and_minimalist_backgrounds",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1395.422,
-    "absEndSec": 1454.212,
-    "outputMp4": "quran_v2_shalabi_1796682966992_output.mp4",
-    "completedAt": "2026-12-07T22:45:22.228Z"
+    "absStartSec": 1454.302,
+    "absEndSec": 1510.712,
+    "outputMp4": "quran_v2_shalabi_1797012179125_output.mp4",
+    "completedAt": "2026-12-11T18:12:58.675Z"
   },
   "history": [
     {
@@ -213,6 +213,14 @@
       "category": "islands_and_tropical_nature",
       "outputFile": "quran_v2_shalabi_1796682966992_output.mp4",
       "timestamp": "2026-12-07T22:45:22.228Z"
+    },
+    {
+      "start": "2:71w21",
+      "end": "2:74w25",
+      "duration": "63.00",
+      "category": "abstract_and_minimalist_backgrounds",
+      "outputFile": "quran_v2_shalabi_1797012179125_output.mp4",
+      "timestamp": "2026-12-11T18:12:58.675Z"
     }
   ]
 }
