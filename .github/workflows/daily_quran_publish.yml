@@ -2,8 +2,8 @@ name: Quran 6AM & 6PM Buffer Scheduler
 
 on:
   schedule:
-    # Run right after 06:00, 09:00, 12:00, 18:00, 21:00 Casablanca slots (+ overnight backup)
-    - cron: '23 0,6,9,12,18,21 * * *'
+    # Run right after 06:00 & 18:00 Casablanca Reel slots (+ 00:23 overnight backup)
+    - cron: '23 0,6,18 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub Actions tab anytime
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Schedule Upcoming Posts in Buffer (Reels + FB Stories/Photo/Text)
+      - name: Schedule Upcoming Reels in Buffer
         env:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
         run: |
@@ -32,5 +32,5 @@ jobs:
         run: |
           git config --global user.name "Quran Studio Bot"
           git config --global user.email "bot@quranstudio.local"
-          git add jobs/cloud_publish_queue.json jobs/cloud_fb_posts_queue.json
+          git add jobs/cloud_publish_queue.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-scheduled Quran posts in Buffer [skip ci]" && git push)

@@ -49,7 +49,6 @@ function getSurahNames(surahId) {
 
 import { THEMATIC_CATEGORIES, resolveCategoryKey } from './quran_v2_categories.mjs';
 import { prepareNextShalabiBatch, ensureShalabiSurahMp3, loadState } from './quran_v2_engine.mjs';
-import { generateFacebookAssetsForBatch, loadFbQueue, saveFbQueue } from './render_facebook_cards.mjs';
 
 export { THEMATIC_CATEGORIES };
 
@@ -168,8 +167,9 @@ export async function produceQuranV2Video({
       startAyah: startAyah || state.nextAyah || 1,
       startWord: startWord || state.nextWord || 1,
       startOffsetSec: startOffset,
-      minSec: 60.0,
-      maxSec: 75.0,
+      minSec: 50.0,
+      maxSec: 59.5,
+      targetSec: 58.0,
       workDir: jobDir
     });
   }
@@ -178,7 +178,15 @@ export async function produceQuranV2Video({
   const resolvedEndAyah = batch.endAyah;
   const resolvedStartWord = batch.startWord;
   const resolvedEndWord = batch.endWord;
-  const totalDuration = batch.duration;
+  const audioDuration = batch.duration;
+  const MIN_VIDEO_DURATION = 63.0;
+  const MAX_VIDEO_DURATION = 63.2;
+  const TAIL_PAD_SECONDS = 3.6;
+  // Keep recitation audio <= 59.5s while clamping final video container duration to 63.0s - 63.2s
+  const totalDuration = Number(
+    Math.min(MAX_VIDEO_DURATION, Math.max(MIN_VIDEO_DURATION, audioDuration + TAIL_PAD_SECONDS)).toFixed(3)
+  );
+  const silentTailSeconds = Number(Math.max(0, totalDuration - audioDuration).toFixed(3));
   const chunks = batch.chunks;
   const absStartSec = batch.absStartSec;
   const absEndSec = batch.absEndSec;
@@ -196,23 +204,25 @@ export async function produceQuranV2Video({
   const transitionDur = 0.600; // 600ms seamless silky dissolve with zero dip-to-black
   const sceneDur = (totalDuration + (imageCount - 1) * transitionDur) / imageCount;
 
-  console.log(`\n[Planning] Total Duration: ${totalDuration.toFixed(2)}s`);
+  console.log(`\n[Planning] Audio Duration: ${audioDuration.toFixed(2)}s | Video Duration: ${totalDuration.toFixed(2)}s (silent visual tail: ${silentTailSeconds.toFixed(2)}s)`);
   console.log(`[Planning] Scene Count: ${imageCount} scenes (~${sceneDur.toFixed(2)}s per image, ${transitionDur * 1000}ms xfade)`);
   console.log(`[Planning] Subtitle Phrase Cards: ${chunks.length} cards\n`);
 
-  // --- Step 3: Slice Master Audio from Way2Quran Surah MP3 ---
-  console.log(`[Audio Engine] Slicing Surah ${surah} (Al Shalabi) from ${absStartSec.toFixed(3)}s to ${absEndSec.toFixed(3)}s...`);
+  // --- Step 3: Slice Master Audio from Way2Quran Surah MP3 & Pad Silence Tail ---
+  console.log(`[Audio Engine] Slicing Surah ${surah} (Al Shalabi) from ${absStartSec.toFixed(3)}s to ${absEndSec.toFixed(3)}s (padded to ${totalDuration.toFixed(3)}s)...`);
   const sMp3 = batch.mp3Path || await ensureShalabiSurahMp3(surah);
   if (!fs.existsSync(sMp3)) throw new Error(`Missing audio file: ${sMp3}`);
 
   const masterAudio = path.join(jobDir, 'continuous_master_audio.wav');
-  const fadeOutStart = Math.max(0.1, totalDuration - 0.18).toFixed(3);
+  const fadeOutDur = Math.min(0.45, Math.max(0.20, audioDuration * 0.015));
+  const fadeOutStart = Math.max(0.1, audioDuration - fadeOutDur).toFixed(3);
   const sliceArgs = [
     '-y',
     '-ss', absStartSec.toFixed(3),
     '-to', absEndSec.toFixed(3),
     '-i', sMp3,
-    '-af', `afade=t=in:st=0:d=0.04,afade=t=out:st=${fadeOutStart}:d=0.18,loudnorm=I=-16:TP=-1.5:LRA=11`,
+    '-af', `afade=t=in:st=0:d=0.04,afade=t=out:st=${fadeOutStart}:d=${fadeOutDur.toFixed(3)},loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${totalDuration.toFixed(3)}`,
+    '-t', totalDuration.toFixed(3),
     '-ar', '44100',
     '-ac', '2',
     masterAudio
@@ -476,7 +486,7 @@ export async function produceQuranV2Video({
   }
   inputArgs.push('-i', phoneFrame);
   for (let i = 0; i < chunks.length; i++) {
-    inputArgs.push('-loop', '1', '-t', totalDuration.toFixed(2), '-i', cardFiles[i]);
+    inputArgs.push('-loop', '1', '-t', totalDuration.toFixed(3), '-i', cardFiles[i]);
   }
   inputArgs.push('-i', masterAudio);
 
@@ -544,7 +554,7 @@ export async function produceQuranV2Video({
     '-c:a', 'aac',
     '-b:a', '192k',
     '-movflags', '+faststart',
-    '-t', totalDuration.toFixed(2),
+    '-t', totalDuration.toFixed(3),
     outputMp4
   ];
 
@@ -587,14 +597,13 @@ export async function produceQuranV2Video({
   console.log(`[Cloud Queue] Syncing latest cloud queue from origin/main...`);
   try {
     execSync(`git fetch origin main`, { cwd: ROOT_DIR, stdio: 'ignore' });
-    for (const qFile of ['jobs/cloud_publish_queue.json', 'jobs/cloud_fb_posts_queue.json']) {
-      try {
-        const dirtyQueue = execSync(`git status --porcelain ${qFile}`, { cwd: ROOT_DIR }).toString().trim();
-        if (!dirtyQueue) {
-          execSync(`git checkout origin/main -- ${qFile}`, { cwd: ROOT_DIR, stdio: 'ignore' });
-        }
-      } catch {}
-    }
+    const qFile = 'jobs/cloud_publish_queue.json';
+    try {
+      const dirtyQueue = execSync(`git status --porcelain ${qFile}`, { cwd: ROOT_DIR }).toString().trim();
+      if (!dirtyQueue) {
+        execSync(`git checkout origin/main -- ${qFile}`, { cwd: ROOT_DIR, stdio: 'ignore' });
+      }
+    } catch {}
   } catch (syncErr) {
     console.warn(`[Cloud Queue] Could not refresh queue from origin/main:`, syncErr.message);
   }
@@ -632,30 +641,6 @@ export async function produceQuranV2Video({
   cloudQueue.updatedAt = new Date().toISOString();
   fs.writeFileSync(QUEUE_FILE, JSON.stringify(cloudQueue, null, 2), 'utf-8');
 
-  // --- Step 8b: Generate & Queue Facebook 4:5 Dua Photo Post, 9:16 Ayah Story & Evening Dua Text Post ---
-  let fbAssets = null;
-  try {
-    console.log(`[Facebook Cards] Generating 4:5 Dua Photo Post, 9:16 Ayah Story & Night Dua Text Post...`);
-    fbAssets = await generateFacebookAssetsForBatch({
-      jobId,
-      surah,
-      startAyah: resolvedStartAyah,
-      endAyah: resolvedEndAyah,
-      uploadToRelease: true,
-      releaseUploadFn: (fp, fn, ct) => uploadOrReplaceReleaseAsset(release, fp, fn, ct)
-    });
-    const fbQueue = loadFbQueue();
-    for (const newEntry of [fbAssets.storyEntry, fbAssets.photoEntry, fbAssets.textEntry]) {
-      const idx = fbQueue.items.findIndex(i => i.id === newEntry.id);
-      if (idx >= 0) fbQueue.items[idx] = newEntry;
-      else fbQueue.items.push(newEntry);
-    }
-    saveFbQueue(fbQueue);
-    console.log(`[Facebook Cards] ✓ Queued Story (${fbAssets.storyEntry.ayah}), Photo Dua (${fbAssets.photoEntry.duaId}), Text Dua (${fbAssets.textEntry.duaId})`);
-  } catch (fbErr) {
-    console.warn(`[Facebook Cards Warning] Card generation failed (video reel remains valid):`, fbErr.message);
-  }
-
   // --- Step 9: Update State Tracker ---
   let state = {
     currentSurah: surah,
@@ -686,6 +671,7 @@ export async function produceQuranV2Video({
     startWord: resolvedStartWord,
     endWord: resolvedEndWord,
     duration: totalDuration,
+    audioDuration,
     category: resolvedCategory,
     imageDuration: sceneDur,
     imageCount,
@@ -716,9 +702,6 @@ export async function produceQuranV2Video({
   console.log(`[Git Sync] Syncing updated queue & state to origin/main...`);
   try {
     const syncFiles = ['jobs/cloud_publish_queue.json', 'jobs/quran_v2_progress_state.json'];
-    if (fs.existsSync(path.join(JOBS_DIR, 'cloud_fb_posts_queue.json'))) {
-      syncFiles.push('jobs/cloud_fb_posts_queue.json');
-    }
     execSync(`git add ${syncFiles.join(' ')}`, { cwd: ROOT_DIR });
     execSync(`git commit -m "feat: produce and queue Quran V2 Al Shalabi Video #${seriesNumber} (${reelTitle}) [skip ci]" -- ${syncFiles.join(' ')}`, { cwd: ROOT_DIR });
     try {
@@ -745,6 +728,7 @@ export async function produceQuranV2Video({
     outputMp4,
     downloadUrl,
     totalDuration,
+    audioDuration,
     renderSecs,
     nextAyah: computedNextAyah,
     nextWord: computedNextWord,

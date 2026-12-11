@@ -565,12 +565,13 @@
       "caption": "🌙 دعاء المساء:\n\nحَسْبُنا اللَّهُ وَنِعْمَ الْوَكِيلُ\n\n\"Allah is sufficient for us, and how fine a trustee (He is).\"\n— حصن المسلم (Hisn Al-Muslim)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "scheduled",
+      "status": "cancelled",
       "createdAt": "2026-12-01T20:25:29.668Z",
       "publishedAt": null,
       "scheduledAt": "2026-12-10T23:13:59.122Z",
       "scheduledDueAt": "2026-12-11T21:00:00.000Z",
-      "postId": "6b1b3237fb84a69829f0524e"
+      "postId": "6b1b3237fb84a69829f0524e",
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796234249638",
@@ -583,12 +584,13 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796234249638_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796234249638_fb_ayah_story.jpg",
-      "status": "scheduled",
+      "status": "cancelled",
       "createdAt": "2026-12-02T18:23:33.078Z",
       "publishedAt": null,
       "scheduledAt": "2026-12-11T15:28:43.197Z",
       "scheduledDueAt": "2026-12-12T09:00:00.000Z",
-      "postId": "6b1c16ab412261e96064a65a"
+      "postId": "6b1c16ab412261e96064a65a",
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796234249638",
@@ -600,12 +602,13 @@
       "caption": "🤲 رَبَّنَا لَا تَجْعَلْنَا مَعَ ٱلْقَوْمِ ٱلظَّـٰلِمِينَ\n\n\"Our Lord, do not place us with the wrongdoing people.\"\n— سورة الأعراف: 47 (Surah Al-Araf 7:47)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796234249638_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796234249638_fb_dua_post.jpg",
-      "status": "scheduled",
+      "status": "cancelled",
       "createdAt": "2026-12-02T18:23:33.078Z",
       "publishedAt": null,
       "scheduledAt": "2026-12-11T15:28:43.615Z",
       "scheduledDueAt": "2026-12-12T12:00:00.000Z",
-      "postId": "6b1c16ab13cdc940ebc2d763"
+      "postId": "6b1c16ab13cdc940ebc2d763",
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796234249638",
@@ -617,9 +620,10 @@
       "caption": "🌙 دعاء المساء:\n\nاللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً\n\n\"O Allah, there is no ease except in that which You have made easy, and You make the difficulty, if You wish, easy.\"\n— حصن المسلم • دعاء تيسير الأمور (Hisn Al-Muslim • Asking for Ease)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-02T18:23:33.078Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796329086600",
@@ -632,9 +636,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796329086600_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796329086600_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-03T20:26:54.443Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796329086600",
@@ -646,9 +651,10 @@
       "caption": "🤲 رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًۭا وَتَوَفَّنَا مُسْلِمِينَ\n\n\"Our Lord, pour upon us patience and let us die as Muslims in submission to You.\"\n— سورة الأعراف: 126 (Surah Al-Araf 7:126)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796329086600_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796329086600_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-03T20:26:54.443Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796329086600",
@@ -660,9 +666,10 @@
       "caption": "🌙 دعاء المساء:\n\nرَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا\n\n\"Our Lord, do not impose blame upon us if we have forgotten or erred.\"\n— سورة البقرة: 286 (Surah Al-Baqarah 2:286)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-03T20:26:54.443Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796330201100",
@@ -675,9 +682,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796330201100_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796330201100_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-03T20:48:43.370Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796330201100",
@@ -689,9 +697,10 @@
       "caption": "🤲 عَلَى ٱللَّهِ تَوَكَّلْنَا رَبَّنَا لَا تَجْعَلْنَا فِتْنَةًۭ لِّلْقَوْمِ ٱلظَّـٰلِمِينَ\n\n\"Upon Allah we have relied. Our Lord, make us not a trial for the wrongdoing people.\"\n— سورة يونس: 85 (Surah Yunus 10:85)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796330201100_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796330201100_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-03T20:48:43.370Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796330201100",
@@ -703,9 +712,10 @@
       "caption": "🌙 دعاء المساء:\n\nوَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا\n\n\"And pardon us, and forgive us, and have mercy upon us. You are our Protector.\"\n— سورة البقرة: 286 (Surah Al-Baqarah 2:286)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-03T20:48:43.370Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796420317627",
@@ -718,9 +728,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796420317627_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796420317627_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-04T21:49:13.396Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796420317627",
@@ -732,9 +743,10 @@
       "caption": "🤲 رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ\n\n\"My Lord, make me an establisher of prayer, and from my descendants. Our Lord, and accept my supplication.\"\n— سورة إبراهيم: 40 (Surah Ibrahim 14:40)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796420317627_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796420317627_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-04T21:49:13.396Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796420317627",
@@ -746,9 +758,10 @@
       "caption": "🌙 دعاء المساء:\n\nرَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ\n\n\"Our Lord, so forgive us our sins and remove from us our misdeeds and cause us to die among the righteous.\"\n— سورة آل عمران: 193 (Surah Ali Imran 3:193)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-04T21:49:13.396Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796421190840",
@@ -761,9 +774,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796421190840_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796421190840_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-04T22:01:31.217Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796421190840",
@@ -775,9 +789,10 @@
       "caption": "🤲 رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ\n\n\"Our Lord, forgive me and my parents and the believers the Day the account is established.\"\n— سورة إبراهيم: 41 (Surah Ibrahim 14:41)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796421190840_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796421190840_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-04T22:01:31.217Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796421190840",
@@ -789,9 +804,10 @@
       "caption": "🌙 دعاء المساء:\n\nرَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَـٰسِرِينَ\n\n\"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\"\n— سورة الأعراف: 23 (Surah Al-Araf 7:23)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-04T22:01:31.217Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796679911832",
@@ -804,9 +820,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796679911832_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796679911832_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T21:55:23.795Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796679911832",
@@ -818,9 +835,10 @@
       "caption": "🤲 رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا\n\n\"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\"\n— سورة الكهف: 10 (Surah Al-Kahf 18:10)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796679911832_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796679911832_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T21:55:23.795Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796679911832",
@@ -832,9 +850,10 @@
       "caption": "🌙 دعاء المساء:\n\nلَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ\n\n\"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\"\n— سورة الأنبياء: 87 (Surah Al-Anbiya 21:87)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T21:55:23.795Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796680762770",
@@ -847,9 +866,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796680762770_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796680762770_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:08:11.572Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796680762770",
@@ -861,9 +881,10 @@
       "caption": "🤲 رَبِّ ٱشْرَحْ لِى صَدْرِى\n\n\"My Lord, expand for me my breast with assurance.\"\n— سورة طه: 25 (Surah Taha 20:25)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796680762770_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796680762770_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:08:11.572Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796680762770",
@@ -875,9 +896,10 @@
       "caption": "🌙 دعاء المساء:\n\nرَبَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا وَٱرْحَمْنَا وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ\n\n\"Our Lord, we have believed, so forgive us and have mercy upon us, and You are the best of the merciful.\"\n— سورة المؤمنون: 109 (Surah Al-Muminun 23:109)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:08:11.572Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796681534958",
@@ -890,9 +912,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796681534958_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796681534958_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:19:52.755Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796681534958",
@@ -904,9 +927,10 @@
       "caption": "🤲 رَّبِّ زِدْنِى عِلْمًۭا\n\n\"My Lord, increase me in knowledge.\"\n— سورة طه: 114 (Surah Taha 20:114)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796681534958_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796681534958_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:19:52.755Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796681534958",
@@ -918,9 +942,10 @@
       "caption": "🌙 دعاء المساء:\n\nرَبَّنَا ٱصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا\n\n\"Our Lord, avert from us the punishment of Hell. Indeed, its punishment is ever adhering.\"\n— سورة الفرقان: 65 (Surah Al-Furqan 25:65)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:19:52.755Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796682240729",
@@ -933,9 +958,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796682240729_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682240729_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:32:35.124Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796682240729",
@@ -947,9 +973,10 @@
       "caption": "🤲 لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ\n\n\"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\"\n— سورة الأنبياء: 87 (Surah Al-Anbiya 21:87)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796682240729_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682240729_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:32:35.124Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796682240729",
@@ -961,9 +988,10 @@
       "caption": "🌙 دعاء المساء:\n\nرَبِّ إِنِّى ظَلَمْتُ نَفْسِى فَٱغْفِرْ لِى\n\n\"My Lord, indeed I have wronged myself, so forgive me.\"\n— سورة القصص: 16 (Surah Al-Qasas 28:16)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:32:35.124Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1796682966992",
@@ -976,9 +1004,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1796682966992_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682966992_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:45:22.224Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1796682966992",
@@ -990,9 +1019,10 @@
       "caption": "🤲 رَبِّ لَا تَذَرْنِى فَرْدًۭا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ\n\n\"My Lord, do not leave me alone without an heir, while You are the best of inheritors.\"\n— سورة الأنبياء: 89 (Surah Al-Anbiya 21:89)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1796682966992_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1796682966992_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:45:22.224Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1796682966992",
@@ -1004,9 +1034,10 @@
       "caption": "🌙 دعاء المساء:\n\nرَّبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ ٱلْمَصِيرُ\n\n\"Our Lord, upon You we have relied, and to You we have returned, and to You is the destination.\"\n— سورة الممتحنة: 4 (Surah Al-Mumtahanah 60:4)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-07T22:45:22.224Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1797012179125",
@@ -1019,9 +1050,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1797012179125_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797012179125_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:12:58.671Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1797012179125",
@@ -1033,9 +1065,10 @@
       "caption": "🤲 رَبَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا وَٱرْحَمْنَا وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ\n\n\"Our Lord, we have believed, so forgive us and have mercy upon us, and You are the best of the merciful.\"\n— سورة المؤمنون: 109 (Surah Al-Muminun 23:109)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1797012179125_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797012179125_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:12:58.671Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1797012179125",
@@ -1047,9 +1080,10 @@
       "caption": "🌙 دعاء المساء:\n\nرَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًۭا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ\n\n\"My Lord, forgive me and my parents and whoever enters my house a believer and the believing men and believing women.\"\n— سورة نوح: 28 (Surah Nuh 71:28)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:12:58.671Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1797013045346",
@@ -1062,9 +1096,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1797013045346_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797013045346_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:25:41.493Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1797013045346",
@@ -1076,9 +1111,10 @@
       "caption": "🤲 رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ\n\n\"My Lord, forgive and have mercy, and You are the best of the merciful.\"\n— سورة المؤمنون: 118 (Surah Al-Muminun 23:118)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1797013045346_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797013045346_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:25:41.493Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1797013045346",
@@ -1090,9 +1126,10 @@
       "caption": "🌙 دعاء المساء:\n\nحَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ\n\n\"Allah is sufficient for me, none has the right to be worshipped except Him, upon Him I rely and He is Lord of the Exalted Throne.\"\n— حصن المسلم • أذكار الصباح والمساء (Hisn Al-Muslim • Evening Remembrance)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:25:41.493Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1797013743939",
@@ -1105,9 +1142,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1797013743939_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797013743939_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:36:57.866Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1797013743939",
@@ -1119,9 +1157,10 @@
       "caption": "🤲 رَبَّنَا ٱصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا\n\n\"Our Lord, avert from us the punishment of Hell. Indeed, its punishment is ever adhering.\"\n— سورة الفرقان: 65 (Surah Al-Furqan 25:65)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1797013743939_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797013743939_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:36:57.866Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1797013743939",
@@ -1133,9 +1172,10 @@
       "caption": "🌙 دعاء المساء:\n\nيَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ\n\n\"O Ever Living, O Self-Subsisting and Supporter of all, by Your mercy I seek assistance, rectify for me all of my affairs and do not leave me to myself, even for the blink of an eye.\"\n— حصن المسلم • أذكار الصباح والمساء (Hisn Al-Muslim • Supplication)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:36:57.866Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_story_quran_v2_shalabi_1797014433563",
@@ -1148,9 +1188,10 @@
       "caption": "",
       "imageFilename": "quran_v2_shalabi_1797014433563_fb_ayah_story.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797014433563_fb_ayah_story.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:48:31.722Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_photo_quran_v2_shalabi_1797014433563",
@@ -1162,9 +1203,10 @@
       "caption": "🤲 رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا\n\n\"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.\"\n— سورة الفرقان: 74 (Surah Al-Furqan 25:74)\n\n#دعاء #أدعية #القرآن_الكريم #أنوار_التلاوة #Dua #IslamicReminders #Quran",
       "imageFilename": "quran_v2_shalabi_1797014433563_fb_dua_post.jpg",
       "cloudImageUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797014433563_fb_dua_post.jpg",
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:48:31.722Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     },
     {
       "id": "fb_text_quran_v2_shalabi_1797014433563",
@@ -1176,10 +1218,11 @@
       "caption": "🌙 دعاء المساء:\n\nحَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ\n\n\"Allah is sufficient for me, none has the right to be worshipped except Him, upon Him I rely and He is Lord of the Exalted Throne.\"\n— حصن المسلم • أذكار الصباح والمساء (Hisn Al-Muslim • Evening Remembrance)\n\n#دعاء_المساء #أذكار #دعاء #أنوار_التلاوة #EveningDua #Dua",
       "imageFilename": null,
       "cloudImageUrl": null,
-      "status": "pending",
+      "status": "cancelled",
       "createdAt": "2026-12-11T18:48:31.722Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "cancelledAt": "2026-12-11T19:04:00.421Z"
     }
   ],
-  "updatedAt": "2026-12-11T18:48:31.725Z"
+  "updatedAt": "2026-12-11T19:04:00.421Z"
 }
