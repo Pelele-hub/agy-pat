@@ -29,6 +29,9 @@ const TARGET_BUFFERED_SLOTS = Math.min(Math.max(Number(process.env.QURAN_BUFFERE
 const BUFFER_FREE_MAX_SCHEDULED = 9; // Hard cap safely below Buffer Free's 10-post queue limit
 const MIN_LEAD_MS = 20 * 60 * 1000;
 const YOUTUBE_DAILY_MAX = 2;
+const EXPECTED_SEND_LAG_MS = 6 * 60 * 1000;
+const ROLLING_24H_WINDOW_MS = 24 * 3600 * 1000 + 10 * 60 * 1000;
+const MAX_SLOT_NUDGE_MS = 90 * 60 * 1000;
 
 const CHANNELS = [
   {
@@ -143,15 +146,15 @@ async function fetchDailyLimits() {
   return res.data?.dailyPostingLimits || [];
 }
 
-function getPostTimestampMs(post) {
-  const iso = post.sentAt || post.dueAt;
-  return iso ? new Date(iso).getTime() : NaN;
+export function getPostTimestampMs(post) {
+  if (post?.sentAt) return new Date(post.sentAt).getTime();
+  if (post?.dueAt) return new Date(post.dueAt).getTime() + EXPECTED_SEND_LAG_MS;
+  return NaN;
 }
 
-function isSlotSafe(slotDate, postsByChannel, youtubeChannelId) {
+export function isSlotSafe(slotDate, postsByChannel, youtubeChannelId) {
   const slotMs = slotDate.getTime();
   const slotDayKey = getLocalDateKey(slotDate);
-  const oneDayMs = 24 * 3600 * 1000;
 
   // Avoid double-booking the same window on any channel
   for (const ch of CHANNELS) {
@@ -173,20 +176,20 @@ function isSlotSafe(slotDate, postsByChannel, youtubeChannelId) {
 
   const trailing24hCount = ytPosts.filter(p => {
     const t = getPostTimestampMs(p);
-    return Number.isFinite(t) && t <= slotMs && (slotMs - t) < (oneDayMs - 15 * 60 * 1000);
+    return Number.isFinite(t) && t <= slotMs && (slotMs - t) < ROLLING_24H_WINDOW_MS;
   }).length;
   if (trailing24hCount >= YOUTUBE_DAILY_MAX) return false;
 
   const forward24hCount = ytPosts.filter(p => {
     const t = getPostTimestampMs(p);
-    return Number.isFinite(t) && t >= slotMs && (t - slotMs) < (oneDayMs - 15 * 60 * 1000);
+    return Number.isFinite(t) && t >= slotMs && (t - slotMs) < ROLLING_24H_WINDOW_MS;
   }).length;
   if (forward24hCount >= YOUTUBE_DAILY_MAX) return false;
 
   return true;
 }
 
-function findNextSafeSlot(postsByChannel, youtubeChannelId) {
+export function findNextSafeSlot(postsByChannel, youtubeChannelId) {
   const now = new Date();
   for (let dayOffset = 0; dayOffset < 30; dayOffset++) {
     const baseDate = new Date(now.getTime() + dayOffset * 24 * 3600 * 1000);
@@ -197,6 +200,23 @@ function findNextSafeSlot(postsByChannel, youtubeChannelId) {
       if (slotDate.getTime() <= now.getTime() + MIN_LEAD_MS) continue;
       if (isSlotSafe(slotDate, postsByChannel, youtubeChannelId)) {
         return slotDate;
+      }
+
+      const slotMs = slotDate.getTime();
+      const ytPosts = postsByChannel[youtubeChannelId] || [];
+      const blocking = ytPosts
+        .map(getPostTimestampMs)
+        .filter(t => Number.isFinite(t) && t <= slotMs && (slotMs - t) < ROLLING_24H_WINDOW_MS)
+        .sort((a, b) => a - b);
+      if (blocking.length >= YOUTUBE_DAILY_MAX) {
+        const oldestToClearMs = blocking[blocking.length - YOUTUBE_DAILY_MAX];
+        const nudgedMs = Math.ceil((oldestToClearMs + ROLLING_24H_WINDOW_MS) / 60000) * 60000;
+        if (nudgedMs > slotMs && (nudgedMs - slotMs) <= MAX_SLOT_NUDGE_MS) {
+          const nudgedDate = new Date(nudgedMs);
+          if (isSlotSafe(nudgedDate, postsByChannel, youtubeChannelId)) {
+            return nudgedDate;
+          }
+        }
       }
     }
   }
