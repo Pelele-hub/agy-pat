@@ -4,6 +4,12 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import {
+  hasFacebookDirectConfig,
+  parseBoolEnv,
+  fetchFacebookReels,
+  scheduleFacebookReel
+} from './facebook_reels_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -127,7 +133,8 @@ async function fetchChannelPosts(channelId) {
   return (res.data?.posts?.edges || []).map(e => e.node);
 }
 
-async function fetchDailyLimits() {
+async function fetchDailyLimits(channelIds = CHANNELS.map(c => c.channelId)) {
+  if (channelIds.length === 0) return [];
   const query = `
     query GetDailyLimits($input: DailyPostingLimitsInput!) {
       dailyPostingLimits(input: $input) {
@@ -139,7 +146,7 @@ async function fetchDailyLimits() {
       }
     }
   `;
-  const res = await queryBuffer(query, { input: { channelIds: CHANNELS.map(c => c.channelId) } });
+  const res = await queryBuffer(query, { input: { channelIds } });
   if (res.errors?.length) {
     throw new Error(`Buffer dailyPostingLimits query failed: ${res.errors[0].message}`);
   }
@@ -310,26 +317,53 @@ export async function runDailyPublish({ dryRun = false } = {}) {
     return { ok: true, message: 'Queue empty', scheduledCount: 0 };
   }
 
+  const facebookDirect = hasFacebookDirectConfig();
+  const bufferChannels = facebookDirect
+    ? CHANNELS.filter(c => c.service !== 'facebook')
+    : CHANNELS;
   const youtubeChannelId = CHANNELS.find(c => c.service === 'youtube').channelId;
   const postsByChannel = {};
-  for (const ch of CHANNELS) {
-    postsByChannel[ch.channelId] = await fetchChannelPosts(ch.channelId);
-  }
-  const limits = await fetchDailyLimits();
+  const FIVE_MINUTES_MS = 5 * 60 * 1000;
 
-  // Count how many upcoming Reel slots (06:00 / 18:00) each channel has queued in Buffer
+  for (const ch of CHANNELS) {
+    if (facebookDirect && ch.service === 'facebook') {
+      const [fbReels, bufferFbPosts] = await Promise.all([
+        fetchFacebookReels({
+          pageId: process.env.FB_PAGE_ID,
+          pageToken: process.env.FB_PAGE_ACCESS_TOKEN
+        }),
+        fetchChannelPosts(ch.channelId)
+      ]);
+      const extraBufferScheduled = bufferFbPosts.filter(bp => {
+        if (bp.status !== 'scheduled') return false;
+        const bpMs = bp.dueAt ? new Date(bp.dueAt).getTime() : NaN;
+        if (!Number.isFinite(bpMs)) return true;
+        return !fbReels.some(fp => {
+          const fpMs = fp.dueAt ? new Date(fp.dueAt).getTime() : NaN;
+          return Number.isFinite(fpMs) && Math.abs(fpMs - bpMs) <= FIVE_MINUTES_MS;
+        });
+      });
+      postsByChannel[ch.channelId] = [...fbReels, ...extraBufferScheduled];
+    } else {
+      postsByChannel[ch.channelId] = await fetchChannelPosts(ch.channelId);
+    }
+  }
+  const limits = await fetchDailyLimits(bufferChannels.map(c => c.channelId));
+
+  // Count how many upcoming Reel slots (06:00 / 18:00) each channel has queued
   const existingFutureReelCounts = CHANNELS.map(ch => {
     const futurePosts = postsByChannel[ch.channelId].filter(p => p.status === 'scheduled');
     const lim = limits.find(l => l.channelId === ch.channelId);
     console.log(
       `[Cloud Scheduler] ${ch.channelName}: scheduledReels=${futurePosts.length}` +
+      (facebookDirect && ch.service === 'facebook' ? ' (direct Meta Graph)' : '') +
       (lim ? ` (dailySent=${lim.sent}/${lim.limit ?? '∞'})` : '')
     );
     return Math.max(futurePosts.length, lim?.scheduled || 0);
   });
 
   const maxChannelTotal = Math.max(
-    ...CHANNELS.map(ch => postsByChannel[ch.channelId].filter(p => p.status === 'scheduled').length),
+    ...bufferChannels.map(ch => postsByChannel[ch.channelId].filter(p => p.status === 'scheduled').length),
     0
   );
   const currentMaxScheduled = Math.max(...existingFutureReelCounts, 0);
@@ -371,38 +405,63 @@ export async function runDailyPublish({ dryRun = false } = {}) {
         for (const ch of CHANNELS) {
           console.log(`[Cloud Scheduler] Scheduling Reel on ${ch.channelName} for ${dueAtIso}...`);
           try {
-            const res = await createBufferPost({
-              channelId: ch.channelId,
-              service: ch.service,
-              facebookType: 'reel',
-              text: nextItem.caption,
-              title: nextItem.title,
-              videoUrl: nextItem.cloudVideoUrl,
-              dueAt: dueAtIso
-            });
-
-            const post = res.data?.createPost?.post;
-            if (post && post.id && post.status !== 'error') {
-              console.log(`[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED (Post ID: ${post.id}, Status: ${post.status}, Due: ${post.dueAt})`);
+            if (facebookDirect && ch.service === 'facebook') {
+              const fbRes = await scheduleFacebookReel({
+                pageId: process.env.FB_PAGE_ID,
+                pageToken: process.env.FB_PAGE_ACCESS_TOKEN,
+                videoUrl: nextItem.cloudVideoUrl,
+                description: nextItem.caption || nextItem.title || '',
+                scheduledTimeIso: dueAtIso,
+                isAiGenerated: parseBoolEnv(process.env.FB_IS_AI_GENERATED, true)
+              });
+              console.log(
+                `[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED via Meta Graph ` +
+                `(Post ID: ${fbRes.postId}, Status: ${fbRes.status}, Due: ${fbRes.dueAt}, AI: ${fbRes.isAiGenerated})`
+              );
               dispatched.push({
                 channel: ch.channelName,
                 channelId: ch.channelId,
-                postId: post.id,
-                dueAt: post.dueAt,
-                status: post.status
+                postId: fbRes.postId,
+                dueAt: fbRes.dueAt,
+                status: fbRes.status,
+                transport: 'facebook_direct',
+                isAiGenerated: fbRes.isAiGenerated
               });
-              postsByChannel[ch.channelId].push({ id: post.id, status: post.status, dueAt: post.dueAt || dueAtIso });
+              postsByChannel[ch.channelId].push({ id: fbRes.postId, status: fbRes.status, dueAt: fbRes.dueAt });
             } else {
-              const errMsg = res.data?.createPost?.message || (post?.status === 'error' ? 'Buffer returned error status' : JSON.stringify(res.errors || res));
-              console.error(`[Cloud Scheduler] ✗ ${ch.channelName} FAILED:`, errMsg);
-              dispatched.push({
-                channel: ch.channelName,
+              const res = await createBufferPost({
                 channelId: ch.channelId,
-                ...(post?.id ? { postId: post.id } : {}),
-                error: errMsg,
-                status: 'error'
+                service: ch.service,
+                facebookType: 'reel',
+                text: nextItem.caption,
+                title: nextItem.title,
+                videoUrl: nextItem.cloudVideoUrl,
+                dueAt: dueAtIso
               });
-              allSuccess = false;
+
+              const post = res.data?.createPost?.post;
+              if (post && post.id && post.status !== 'error') {
+                console.log(`[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED (Post ID: ${post.id}, Status: ${post.status}, Due: ${post.dueAt})`);
+                dispatched.push({
+                  channel: ch.channelName,
+                  channelId: ch.channelId,
+                  postId: post.id,
+                  dueAt: post.dueAt,
+                  status: post.status
+                });
+                postsByChannel[ch.channelId].push({ id: post.id, status: post.status, dueAt: post.dueAt || dueAtIso });
+              } else {
+                const errMsg = res.data?.createPost?.message || (post?.status === 'error' ? 'Buffer returned error status' : JSON.stringify(res.errors || res));
+                console.error(`[Cloud Scheduler] ✗ ${ch.channelName} FAILED:`, errMsg);
+                dispatched.push({
+                  channel: ch.channelName,
+                  channelId: ch.channelId,
+                  ...(post?.id ? { postId: post.id } : {}),
+                  error: errMsg,
+                  status: 'error'
+                });
+                allSuccess = false;
+              }
             }
           } catch (err) {
             console.error(`[Cloud Scheduler] ✗ ${ch.channelName} EXCEPTION:`, err.message);

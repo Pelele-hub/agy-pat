@@ -22,9 +22,12 @@ jobs:
         with:
           node-version: 24
 
-      - name: Schedule Upcoming Reels in Buffer
+      - name: Schedule Upcoming Reels (Buffer YT/TT + Direct FB)
         env:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_IS_AI_GENERATED: 'true'
         run: |
           node scripts/cloud_publish_runner.mjs
 
