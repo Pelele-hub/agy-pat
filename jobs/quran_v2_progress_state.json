@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 82,
+  "nextAyah": 84,
   "nextWord": 1,
-  "nextAudioOffsetSec": 1676.265,
+  "nextAudioOffsetSec": 1730.055,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-11T18:48:31.727Z",
+  "lastRunAt": "2026-12-13T20:57:43.792Z",
   "lastBatch": {
-    "surahRange": "2:79 -> 2:81",
-    "startWord": 16,
+    "surahRange": "2:82 -> 2:83",
+    "startWord": 1,
     "endWord": null,
     "duration": 63,
-    "audioDuration": 52.93,
-    "category": "water_and_rivers",
+    "audioDuration": 53.72,
+    "category": "islamic_architecture",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1623.375,
-    "absEndSec": 1676.305,
-    "outputMp4": "quran_v2_shalabi_1797014433563_output.mp4",
-    "completedAt": "2026-12-11T18:48:31.727Z"
+    "absStartSec": 1676.375,
+    "absEndSec": 1730.095,
+    "outputMp4": "quran_v2_shalabi_1797187199016_output.mp4",
+    "completedAt": "2026-12-13T20:57:43.792Z"
   },
   "history": [
     {
@@ -245,6 +245,14 @@
       "category": "water_and_rivers",
       "outputFile": "quran_v2_shalabi_1797014433563_output.mp4",
       "timestamp": "2026-12-11T18:48:31.727Z"
+    },
+    {
+      "start": "2:82",
+      "end": "2:83",
+      "duration": "63.00",
+      "category": "islamic_architecture",
+      "outputFile": "quran_v2_shalabi_1797187199016_output.mp4",
+      "timestamp": "2026-12-13T20:57:43.792Z"
     }
   ]
 }

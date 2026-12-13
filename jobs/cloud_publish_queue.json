@@ -2160,7 +2160,23 @@
           "isAiGenerated": true
         }
       ]
+    },
+    {
+      "id": "quran_v2_shalabi_1797187199016_8ka5uz",
+      "jobId": "quran_v2_shalabi_1797187199016",
+      "title": "Surah Al-Baqarah (2:82 - 2:83)",
+      "caption": "سورة البقرة الآيات (82 - 83)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:82 - 2:83) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1797187199016_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797187199016_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "cloudflare",
+      "isAiGenerated": true,
+      "status": "pending",
+      "createdAt": "2026-12-13T20:57:43.770Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-13T07:38:17.746Z"
+  "updatedAt": "2026-12-13T20:57:43.770Z"
 }
