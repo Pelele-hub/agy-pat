@@ -2087,9 +2087,37 @@
       "surah": 2,
       "reciter": "Sheikh Ahmad Al Shalabi",
       "engine": "quran_v2_shalabi",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-11T18:36:54.291Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-13T07:37:58.491Z",
+      "scheduledSlot": "2026-12-13T18:11:00.000Z",
+      "scheduledDueAt": "2026-12-13T18:11:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b1e4b4457640054286209ef",
+          "dueAt": "2026-12-13T18:11:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b1e4b444e5641fbccaa1f6f",
+          "dueAt": "2026-12-13T18:11:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "1865340084776793",
+          "dueAt": "2026-12-13T18:11:00.000Z",
+          "status": "scheduled",
+          "transport": "facebook_direct",
+          "isAiGenerated": true
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1797014908223_0ygbqc",
@@ -2101,10 +2129,38 @@
       "surah": 2,
       "reciter": "Sheikh Ahmad Al Shalabi",
       "engine": "quran_v2_shalabi",
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-11T18:48:28.223Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-13T07:38:17.746Z",
+      "scheduledSlot": "2026-12-14T06:11:00.000Z",
+      "scheduledDueAt": "2026-12-14T06:11:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b1e4b56bee0e9daaec7e4cb",
+          "dueAt": "2026-12-14T06:11:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b1e4b574e5641fbccaa22ce",
+          "dueAt": "2026-12-14T06:11:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "2271295530435919",
+          "dueAt": "2026-12-14T06:11:00.000Z",
+          "status": "scheduled",
+          "transport": "facebook_direct",
+          "isAiGenerated": true
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-12T14:55:02.340Z"
+  "updatedAt": "2026-12-13T07:38:17.746Z"
 }
