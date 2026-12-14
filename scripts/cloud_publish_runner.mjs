@@ -412,7 +412,9 @@ export async function runDailyPublish({ dryRun = false } = {}) {
                 videoUrl: nextItem.cloudVideoUrl,
                 description: nextItem.caption || nextItem.title || '',
                 scheduledTimeIso: dueAtIso,
-                isAiGenerated: parseBoolEnv(process.env.FB_IS_AI_GENERATED, true)
+                isAiGenerated: typeof nextItem.isAiGenerated === 'boolean'
+                  ? nextItem.isAiGenerated
+                  : parseBoolEnv(process.env.FB_IS_AI_GENERATED, false)
               });
               console.log(
                 `[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED via Meta Graph ` +

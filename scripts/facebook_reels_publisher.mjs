@@ -5,7 +5,7 @@ export const MIN_SCHEDULE_LEAD_SEC = 10 * 60;
 export const MAX_SCHEDULE_LEAD_SEC = 75 * 24 * 3600;
 
 export function hasFacebookDirectConfig(env = process.env) {
-  return Boolean(env?.FB_PAGE_ID && env?.FB_PAGE_ACCESS_TOKEN);
+  return parseBoolEnv(env?.FB_DIRECT_ENABLED, false) && Boolean(env?.FB_PAGE_ID && env?.FB_PAGE_ACCESS_TOKEN);
 }
 
 export function parseBoolEnv(value, defaultValue = true) {
