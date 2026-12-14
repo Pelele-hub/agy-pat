@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 87,
-  "nextWord": 17,
-  "nextAudioOffsetSec": 1842.955,
+  "nextAyah": 90,
+  "nextWord": 1,
+  "nextAudioOffsetSec": 1899.345,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-14T21:34:47.861Z",
+  "lastRunAt": "2026-12-14T21:41:33.434Z",
   "lastBatch": {
-    "surahRange": "2:85 -> 2:87",
-    "startWord": 28,
-    "endWord": 16,
+    "surahRange": "2:87 -> 2:89",
+    "startWord": 17,
+    "endWord": null,
     "duration": 63,
-    "audioDuration": 55.86,
-    "category": "flowers_and_blossoms",
+    "audioDuration": 56.35,
+    "category": "plants_and_greenery",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1787.135,
-    "absEndSec": 1842.995,
-    "outputMp4": "quran_v2_shalabi_1797283872148_output.mp4",
-    "completedAt": "2026-12-14T21:34:47.861Z"
+    "absStartSec": 1843.035,
+    "absEndSec": 1899.385,
+    "outputMp4": "quran_v2_shalabi_1797284289178_output.mp4",
+    "completedAt": "2026-12-14T21:41:33.434Z"
   },
   "history": [
     {
@@ -269,6 +269,14 @@
       "category": "flowers_and_blossoms",
       "outputFile": "quran_v2_shalabi_1797283872148_output.mp4",
       "timestamp": "2026-12-14T21:34:47.861Z"
+    },
+    {
+      "start": "2:87w17",
+      "end": "2:89",
+      "duration": "63.00",
+      "category": "plants_and_greenery",
+      "outputFile": "quran_v2_shalabi_1797284289178_output.mp4",
+      "timestamp": "2026-12-14T21:41:33.434Z"
     }
   ]
 }
