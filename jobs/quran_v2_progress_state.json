@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 84,
-  "nextWord": 1,
-  "nextAudioOffsetSec": 1730.055,
+  "nextAyah": 85,
+  "nextWord": 28,
+  "nextAudioOffsetSec": 1787.135,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-13T20:57:43.792Z",
+  "lastRunAt": "2026-12-14T21:27:53.191Z",
   "lastBatch": {
-    "surahRange": "2:82 -> 2:83",
+    "surahRange": "2:84 -> 2:85",
     "startWord": 1,
-    "endWord": null,
+    "endWord": 27,
     "duration": 63,
-    "audioDuration": 53.72,
-    "category": "islamic_architecture",
+    "audioDuration": 57.06,
+    "category": "forests_and_trees",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1676.375,
-    "absEndSec": 1730.095,
-    "outputMp4": "quran_v2_shalabi_1797187199016_output.mp4",
-    "completedAt": "2026-12-13T20:57:43.792Z"
+    "absStartSec": 1730.095,
+    "absEndSec": 1787.155,
+    "outputMp4": "quran_v2_shalabi_1797283450435_output.mp4",
+    "completedAt": "2026-12-14T21:27:53.191Z"
   },
   "history": [
     {
@@ -253,6 +253,14 @@
       "category": "islamic_architecture",
       "outputFile": "quran_v2_shalabi_1797187199016_output.mp4",
       "timestamp": "2026-12-13T20:57:43.792Z"
+    },
+    {
+      "start": "2:84",
+      "end": "2:85w27",
+      "duration": "63.00",
+      "category": "forests_and_trees",
+      "outputFile": "quran_v2_shalabi_1797283450435_output.mp4",
+      "timestamp": "2026-12-14T21:27:53.191Z"
     }
   ]
 }
