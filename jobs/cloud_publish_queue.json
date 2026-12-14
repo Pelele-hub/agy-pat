@@ -2173,10 +2173,38 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "cloudflare",
       "isAiGenerated": true,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-13T20:57:43.770Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-14T08:02:36.676Z",
+      "scheduledSlot": "2026-12-14T18:22:00.000Z",
+      "scheduledDueAt": "2026-12-14T18:22:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "postId": "6b1fa290409ff95798bda8c8",
+          "dueAt": "2026-12-14T18:22:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b1fa2905764005428ca25bc",
+          "dueAt": "2026-12-14T18:22:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "1544863640789599",
+          "dueAt": "2026-12-14T18:22:00.000Z",
+          "status": "scheduled",
+          "transport": "facebook_direct",
+          "isAiGenerated": true
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-13T20:57:43.770Z"
+  "updatedAt": "2026-12-14T08:02:36.676Z"
 }
