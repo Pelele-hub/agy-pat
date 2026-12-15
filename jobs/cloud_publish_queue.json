@@ -2343,9 +2343,34 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "partially_scheduled",
       "createdAt": "2026-12-15T18:42:14.988Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-15T19:09:39.066Z",
+      "scheduledSlot": "2026-12-16T18:44:00.000Z",
+      "scheduledDueAt": "2026-12-16T18:44:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+          "status": "error"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b219071354c4ab9172ac16a",
+          "dueAt": "2026-12-16T18:44:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b21907293c5b5ab8e48f20e",
+          "dueAt": "2026-12-16T18:44:00.000Z",
+          "status": "scheduled"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1797360510258_zzu9fr",
@@ -2412,5 +2437,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-15T19:09:10.202Z"
+  "updatedAt": "2026-12-15T19:09:39.066Z"
 }
