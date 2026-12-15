@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 93,
-  "nextWord": 26,
-  "nextAudioOffsetSec": 2010.357,
+  "nextAyah": 96,
+  "nextWord": 21,
+  "nextAudioOffsetSec": 2068.014,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-15T18:48:30.260Z",
+  "lastRunAt": "2026-12-15T18:55:27.207Z",
   "lastBatch": {
-    "surahRange": "2:91 -> 2:93",
-    "startWord": 21,
-    "endWord": 25,
-    "duration": 63.052,
-    "audioDuration": 59.452,
-    "category": "sunrise_and_sunset",
-    "imageDuration": 16.213,
+    "surahRange": "2:93 -> 2:96",
+    "startWord": 26,
+    "endWord": 20,
+    "duration": 63,
+    "audioDuration": 57.677,
+    "category": "stars_and_space",
+    "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1950.945,
-    "absEndSec": 2010.397,
-    "outputMp4": "quran_v2_shalabi_1797360296416_output.mp4",
-    "completedAt": "2026-12-15T18:48:30.260Z"
+    "absStartSec": 2010.377,
+    "absEndSec": 2068.054,
+    "outputMp4": "quran_v2_shalabi_1797360715634_output.mp4",
+    "completedAt": "2026-12-15T18:55:27.207Z"
   },
   "history": [
     {
@@ -293,6 +293,14 @@
       "category": "sunrise_and_sunset",
       "outputFile": "quran_v2_shalabi_1797360296416_output.mp4",
       "timestamp": "2026-12-15T18:48:30.260Z"
+    },
+    {
+      "start": "2:93w26",
+      "end": "2:96w20",
+      "duration": "63.00",
+      "category": "stars_and_space",
+      "outputFile": "quran_v2_shalabi_1797360715634_output.mp4",
+      "timestamp": "2026-12-15T18:55:27.207Z"
     }
   ]
 }
