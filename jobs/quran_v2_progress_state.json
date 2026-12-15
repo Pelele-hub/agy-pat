@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 90,
-  "nextWord": 1,
-  "nextAudioOffsetSec": 1899.345,
+  "nextAyah": 91,
+  "nextWord": 21,
+  "nextAudioOffsetSec": 1950.945,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-14T21:41:33.434Z",
+  "lastRunAt": "2026-12-15T18:42:15.120Z",
   "lastBatch": {
-    "surahRange": "2:87 -> 2:89",
-    "startWord": 17,
-    "endWord": null,
+    "surahRange": "2:90 -> 2:91",
+    "startWord": 1,
+    "endWord": 20,
     "duration": 63,
-    "audioDuration": 56.35,
-    "category": "plants_and_greenery",
+    "audioDuration": 51.36,
+    "category": "sky_and_clouds",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 1843.035,
-    "absEndSec": 1899.385,
-    "outputMp4": "quran_v2_shalabi_1797284289178_output.mp4",
-    "completedAt": "2026-12-14T21:41:33.434Z"
+    "absStartSec": 1899.605,
+    "absEndSec": 1950.965,
+    "outputMp4": "quran_v2_shalabi_1797359854414_output.mp4",
+    "completedAt": "2026-12-15T18:42:15.120Z"
   },
   "history": [
     {
@@ -277,6 +277,14 @@
       "category": "plants_and_greenery",
       "outputFile": "quran_v2_shalabi_1797284289178_output.mp4",
       "timestamp": "2026-12-14T21:41:33.434Z"
+    },
+    {
+      "start": "2:90",
+      "end": "2:91w20",
+      "duration": "63.00",
+      "category": "sky_and_clouds",
+      "outputFile": "quran_v2_shalabi_1797359854414_output.mp4",
+      "timestamp": "2026-12-15T18:42:15.120Z"
     }
   ]
 }

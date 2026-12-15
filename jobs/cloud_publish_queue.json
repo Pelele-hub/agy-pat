@@ -2330,7 +2330,23 @@
           "status": "scheduled"
         }
       ]
+    },
+    {
+      "id": "quran_v2_shalabi_1797360134988_clay97",
+      "jobId": "quran_v2_shalabi_1797359854414_output",
+      "title": "Surah Al-Baqarah (2:90 - 2:91)",
+      "caption": "سورة البقرة الآيات (90 - 91)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:90 - 2:91) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1797359854414_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797359854414_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-15T18:42:14.988Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-15T14:08:52.600Z"
+  "updatedAt": "2026-12-15T18:42:14.988Z"
 }
