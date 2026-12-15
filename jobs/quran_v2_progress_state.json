@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 96,
-  "nextWord": 21,
-  "nextAudioOffsetSec": 2068.014,
+  "nextAyah": 100,
+  "nextWord": 1,
+  "nextAudioOffsetSec": 2124.334,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-15T18:55:27.207Z",
+  "lastRunAt": "2026-12-15T19:02:28.521Z",
   "lastBatch": {
-    "surahRange": "2:93 -> 2:96",
-    "startWord": 26,
-    "endWord": 20,
+    "surahRange": "2:96 -> 2:99",
+    "startWord": 21,
+    "endWord": null,
     "duration": 63,
-    "audioDuration": 57.677,
-    "category": "stars_and_space",
+    "audioDuration": 56.35,
+    "category": "weather_and_atmosphere",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 2010.377,
-    "absEndSec": 2068.054,
-    "outputMp4": "quran_v2_shalabi_1797360715634_output.mp4",
-    "completedAt": "2026-12-15T18:55:27.207Z"
+    "absStartSec": 2068.024,
+    "absEndSec": 2124.374,
+    "outputMp4": "quran_v2_shalabi_1797361143416_output.mp4",
+    "completedAt": "2026-12-15T19:02:28.521Z"
   },
   "history": [
     {
@@ -301,6 +301,14 @@
       "category": "stars_and_space",
       "outputFile": "quran_v2_shalabi_1797360715634_output.mp4",
       "timestamp": "2026-12-15T18:55:27.207Z"
+    },
+    {
+      "start": "2:96w21",
+      "end": "2:99",
+      "duration": "63.00",
+      "category": "weather_and_atmosphere",
+      "outputFile": "quran_v2_shalabi_1797361143416_output.mp4",
+      "timestamp": "2026-12-15T19:02:28.521Z"
     }
   ]
 }
