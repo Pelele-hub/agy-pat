@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 100,
-  "nextWord": 1,
-  "nextAudioOffsetSec": 2124.334,
+  "nextAyah": 102,
+  "nextWord": 24,
+  "nextAudioOffsetSec": 2182.834,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-15T19:02:28.521Z",
+  "lastRunAt": "2026-12-15T19:09:10.205Z",
   "lastBatch": {
-    "surahRange": "2:96 -> 2:99",
-    "startWord": 21,
-    "endWord": null,
+    "surahRange": "2:100 -> 2:102",
+    "startWord": 1,
+    "endWord": 23,
     "duration": 63,
-    "audioDuration": 56.35,
-    "category": "weather_and_atmosphere",
+    "audioDuration": 58.45,
+    "category": "deserts_and_sand",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 2068.024,
-    "absEndSec": 2124.374,
-    "outputMp4": "quran_v2_shalabi_1797361143416_output.mp4",
-    "completedAt": "2026-12-15T19:02:28.521Z"
+    "absStartSec": 2124.424,
+    "absEndSec": 2182.874,
+    "outputMp4": "quran_v2_shalabi_1797361532743_output.mp4",
+    "completedAt": "2026-12-15T19:09:10.205Z"
   },
   "history": [
     {
@@ -309,6 +309,14 @@
       "category": "weather_and_atmosphere",
       "outputFile": "quran_v2_shalabi_1797361143416_output.mp4",
       "timestamp": "2026-12-15T19:02:28.521Z"
+    },
+    {
+      "start": "2:100",
+      "end": "2:102w23",
+      "duration": "63.00",
+      "category": "deserts_and_sand",
+      "outputFile": "quran_v2_shalabi_1797361532743_output.mp4",
+      "timestamp": "2026-12-15T19:09:10.205Z"
     }
   ]
 }

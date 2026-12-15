@@ -2394,7 +2394,23 @@
       "status": "pending",
       "createdAt": "2026-12-15T19:02:28.519Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797361750202_rv3ewa",
+      "jobId": "quran_v2_shalabi_1797361532743_output",
+      "title": "Surah Al-Baqarah (2:100 - 2:102)",
+      "caption": "سورة البقرة الآيات (100 - 102)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:100 - 2:102) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#قرآن #أحمد_الشلبي #سورة_البقرة #تلاوة_خاشعة #Quran #Islam #AhmadAlShalabi #Recitation #QuranV2",
+      "videoFilename": "quran_v2_shalabi_1797361532743_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797361532743_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-15T19:09:10.202Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-15T19:02:28.519Z"
+  "updatedAt": "2026-12-15T19:09:10.202Z"
 }
