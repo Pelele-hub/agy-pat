@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 102,
-  "nextWord": 24,
-  "nextAudioOffsetSec": 2182.834,
+  "nextAyah": 112,
+  "nextWord": 10,
+  "nextAudioOffsetSec": 2410.904,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-15T19:09:10.205Z",
+  "lastRunAt": "2026-12-17T22:24:07.108Z",
   "lastBatch": {
-    "surahRange": "2:100 -> 2:102",
-    "startWord": 1,
-    "endWord": 23,
+    "surahRange": "2:109 -> 2:112",
+    "startWord": 22,
+    "endWord": 9,
     "duration": 63,
-    "audioDuration": 58.45,
-    "category": "deserts_and_sand",
+    "audioDuration": 58.84,
+    "category": "snow_and_winter",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 2124.424,
-    "absEndSec": 2182.874,
-    "outputMp4": "quran_v2_shalabi_1797361532743_output.mp4",
-    "completedAt": "2026-12-15T19:09:10.205Z"
+    "absStartSec": 2352.104,
+    "absEndSec": 2410.944,
+    "outputMp4": "quran_v2_shalabi_1797545996012_output.mp4",
+    "completedAt": "2026-12-17T22:24:07.108Z"
   },
   "history": [
     {
@@ -317,6 +317,38 @@
       "category": "deserts_and_sand",
       "outputFile": "quran_v2_shalabi_1797361532743_output.mp4",
       "timestamp": "2026-12-15T19:09:10.205Z"
+    },
+    {
+      "start": "2:102w24",
+      "end": "2:103w9",
+      "duration": "63.00",
+      "category": "wildlife_and_animals",
+      "outputFile": "quran_v2_shalabi_1797544521171_output.mp4",
+      "timestamp": "2026-12-17T21:59:56.332Z"
+    },
+    {
+      "start": "2:103w10",
+      "end": "2:106w11",
+      "duration": "63.00",
+      "category": "countryside_and_rural_life",
+      "outputFile": "quran_v2_shalabi_1797545030100_output.mp4",
+      "timestamp": "2026-12-17T22:07:43.058Z"
+    },
+    {
+      "start": "2:106w12",
+      "end": "2:109w21",
+      "duration": "63.00",
+      "category": "aerial_and_drone_views",
+      "outputFile": "quran_v2_shalabi_1797545504548_output.mp4",
+      "timestamp": "2026-12-17T22:15:51.891Z"
+    },
+    {
+      "start": "2:109w22",
+      "end": "2:112w9",
+      "duration": "63.00",
+      "category": "snow_and_winter",
+      "outputFile": "quran_v2_shalabi_1797545996012_output.mp4",
+      "timestamp": "2026-12-17T22:24:07.108Z"
     }
   ]
 }

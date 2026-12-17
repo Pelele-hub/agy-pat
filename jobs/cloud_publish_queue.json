@@ -2537,7 +2537,71 @@
           "status": "scheduled"
         }
       ]
+    },
+    {
+      "id": "quran_v2_shalabi_1797544796319_xxdqrp",
+      "jobId": "quran_v2_shalabi_1797544521171_output",
+      "title": "Surah Al-Baqarah (2:102 - 2:103)",
+      "caption": "سورة البقرة الآيات (102 - 103)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:102 - 2:103) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1797544521171_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797544521171_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-17T21:59:56.319Z",
+      "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797545263055_fnyf0w",
+      "jobId": "quran_v2_shalabi_1797545030100_output",
+      "title": "Surah Al-Baqarah (2:103 - 2:106)",
+      "caption": "سورة البقرة الآيات (103 - 106)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:103 - 2:106) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1797545030100_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797545030100_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-17T22:07:43.055Z",
+      "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797545751888_kc9nse",
+      "jobId": "quran_v2_shalabi_1797545504548_output",
+      "title": "Surah Al-Baqarah (2:106 - 2:109)",
+      "caption": "سورة البقرة الآيات (106 - 109)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:106 - 2:109) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1797545504548_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797545504548_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-17T22:15:51.888Z",
+      "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797546247105_lswmzy",
+      "jobId": "quran_v2_shalabi_1797545996012_output",
+      "title": "Surah Al-Baqarah (2:109 - 2:112)",
+      "caption": "سورة البقرة الآيات (109 - 112)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:109 - 2:112) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1797545996012_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797545996012_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-17T22:24:07.105Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-17T22:14:09.573Z"
+  "updatedAt": "2026-12-17T22:25:08.173Z"
 }
