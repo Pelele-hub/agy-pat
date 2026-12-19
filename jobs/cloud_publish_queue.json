@@ -2758,7 +2758,23 @@
       "status": "pending",
       "createdAt": "2026-12-19T21:04:57.980Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797714684568_jijymv",
+      "jobId": "quran_v2_shalabi_1797714482002_output",
+      "title": "Surah Al-Baqarah (2:126 - 2:127)",
+      "caption": "سورة البقرة الآيات (126 - 127)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:126 - 2:127) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1797714482002_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797714482002_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-19T21:11:24.568Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-19T21:04:57.980Z"
+  "updatedAt": "2026-12-19T21:11:24.568Z"
 }
