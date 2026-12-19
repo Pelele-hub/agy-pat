@@ -2742,7 +2742,23 @@
       "status": "pending",
       "createdAt": "2026-12-19T19:15:48.225Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797714297980_m3jnrq",
+      "jobId": "quran_v2_shalabi_1797714088850_output",
+      "title": "Surah Al-Baqarah (2:124 - 2:125)",
+      "caption": "سورة البقرة الآيات (124 - 125)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:124 - 2:125) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1797714088850_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797714088850_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-19T21:04:57.980Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-19T19:15:48.225Z"
+  "updatedAt": "2026-12-19T21:04:57.980Z"
 }
