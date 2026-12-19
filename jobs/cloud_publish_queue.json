@@ -2694,7 +2694,23 @@
       "status": "pending",
       "createdAt": "2026-12-19T18:52:13.603Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797706901612_9h3ix7",
+      "jobId": "quran_v2_shalabi_1797706687428_output",
+      "title": "Surah Al-Baqarah (2:114 - 2:118)",
+      "caption": "سورة البقرة الآيات (114 - 118)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:114 - 2:118) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1797706687428_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797706687428_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-19T19:01:41.612Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-19T18:52:13.603Z"
+  "updatedAt": "2026-12-19T19:01:41.612Z"
 }
