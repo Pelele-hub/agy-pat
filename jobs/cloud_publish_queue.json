@@ -2710,7 +2710,23 @@
       "status": "pending",
       "createdAt": "2026-12-19T19:01:41.612Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1797707335599_kgagcm",
+      "jobId": "quran_v2_shalabi_1797707115429_output",
+      "title": "Surah Al-Baqarah (2:118 - 2:120)",
+      "caption": "سورة البقرة الآيات (118 - 120)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:118 - 2:120) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1797707115429_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1797707115429_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-19T19:08:55.599Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-19T19:01:41.612Z"
+  "updatedAt": "2026-12-19T19:08:55.599Z"
 }

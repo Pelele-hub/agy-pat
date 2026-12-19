@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 118,
-  "nextWord": 11,
-  "nextAudioOffsetSec": 2529.329,
+  "nextAyah": 121,
+  "nextWord": 1,
+  "nextAudioOffsetSec": 2587.389,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-19T19:01:41.615Z",
+  "lastRunAt": "2026-12-19T19:08:55.601Z",
   "lastBatch": {
-    "surahRange": "2:114 -> 2:118",
-    "startWord": 20,
-    "endWord": 10,
+    "surahRange": "2:118 -> 2:120",
+    "startWord": 11,
+    "endWord": null,
     "duration": 63,
-    "audioDuration": 56.47,
-    "category": "gardens_and_parks",
+    "audioDuration": 58.08,
+    "category": "light_and_atmospheric_effects",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 2472.879,
-    "absEndSec": 2529.349,
-    "outputMp4": "quran_v2_shalabi_1797706687428_output.mp4",
-    "completedAt": "2026-12-19T19:01:41.615Z"
+    "absStartSec": 2529.349,
+    "absEndSec": 2587.429,
+    "outputMp4": "quran_v2_shalabi_1797707115429_output.mp4",
+    "completedAt": "2026-12-19T19:08:55.601Z"
   },
   "history": [
     {
@@ -365,6 +365,14 @@
       "category": "gardens_and_parks",
       "outputFile": "quran_v2_shalabi_1797706687428_output.mp4",
       "timestamp": "2026-12-19T19:01:41.615Z"
+    },
+    {
+      "start": "2:118w11",
+      "end": "2:120",
+      "duration": "63.00",
+      "category": "light_and_atmospheric_effects",
+      "outputFile": "quran_v2_shalabi_1797707115429_output.mp4",
+      "timestamp": "2026-12-19T19:08:55.602Z"
     }
   ]
 }
