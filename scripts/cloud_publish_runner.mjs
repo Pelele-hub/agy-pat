@@ -10,6 +10,11 @@ import {
   fetchFacebookReels,
   scheduleFacebookReel
 } from './facebook_reels_publisher.mjs';
+import {
+  hasYouTubeDirectConfig,
+  fetchYouTubeChannelPosts,
+  scheduleYouTubeShort
+} from './youtube_direct_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -318,9 +323,10 @@ export async function runDailyPublish({ dryRun = false } = {}) {
   }
 
   const facebookDirect = hasFacebookDirectConfig();
-  const bufferChannels = facebookDirect
-    ? CHANNELS.filter(c => c.service !== 'facebook')
-    : CHANNELS;
+  const youtubeDirect = hasYouTubeDirectConfig();
+  const bufferChannels = CHANNELS.filter(
+    c => !(facebookDirect && c.service === 'facebook') && !(youtubeDirect && c.service === 'youtube')
+  );
   const youtubeChannelId = CHANNELS.find(c => c.service === 'youtube').channelId;
   const postsByChannel = {};
   const FIVE_MINUTES_MS = 5 * 60 * 1000;
@@ -344,6 +350,21 @@ export async function runDailyPublish({ dryRun = false } = {}) {
         });
       });
       postsByChannel[ch.channelId] = [...fbReels, ...extraBufferScheduled];
+    } else if (youtubeDirect && ch.service === 'youtube') {
+      const [ytDirectPosts, bufferYtPosts] = await Promise.all([
+        fetchYouTubeChannelPosts(),
+        fetchChannelPosts(ch.channelId)
+      ]);
+      const extraBufferScheduled = bufferYtPosts.filter(bp => {
+        if (bp.status !== 'scheduled') return false;
+        const bpMs = bp.dueAt ? new Date(bp.dueAt).getTime() : NaN;
+        if (!Number.isFinite(bpMs)) return true;
+        return !ytDirectPosts.some(yp => {
+          const ypMs = yp.dueAt ? new Date(yp.dueAt).getTime() : NaN;
+          return Number.isFinite(ypMs) && Math.abs(ypMs - bpMs) <= FIVE_MINUTES_MS;
+        });
+      });
+      postsByChannel[ch.channelId] = [...ytDirectPosts, ...extraBufferScheduled];
     } else {
       postsByChannel[ch.channelId] = await fetchChannelPosts(ch.channelId);
     }
@@ -357,6 +378,7 @@ export async function runDailyPublish({ dryRun = false } = {}) {
     console.log(
       `[Cloud Scheduler] ${ch.channelName}: scheduledReels=${futurePosts.length}` +
       (facebookDirect && ch.service === 'facebook' ? ' (direct Meta Graph)' : '') +
+      (youtubeDirect && ch.service === 'youtube' ? ' (direct YouTube API)' : '') +
       (lim ? ` (dailySent=${lim.sent}/${lim.limit ?? '∞'})` : '')
     );
     return Math.max(futurePosts.length, lim?.scheduled || 0);
@@ -405,7 +427,31 @@ export async function runDailyPublish({ dryRun = false } = {}) {
         for (const ch of CHANNELS) {
           console.log(`[Cloud Scheduler] Scheduling Reel on ${ch.channelName} for ${dueAtIso}...`);
           try {
-            if (facebookDirect && ch.service === 'facebook') {
+            if (youtubeDirect && ch.service === 'youtube') {
+              const ytRes = await scheduleYouTubeShort({
+                videoUrl: nextItem.cloudVideoUrl,
+                title: nextItem.title || 'تلاوة مباركة خاشعة',
+                description: nextItem.caption || nextItem.title || '',
+                tags: ['Quran', 'القرآن_الكريم', 'Shorts'],
+                categoryId: '22',
+                scheduledTimeIso: dueAtIso,
+                madeForKids: false
+              });
+              console.log(
+                `[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED via YouTube Data API ` +
+                `(Video ID: ${ytRes.postId}, Status: ${ytRes.status}, Due: ${ytRes.dueAt})`
+              );
+              dispatched.push({
+                channel: ch.channelName,
+                channelId: ch.channelId,
+                postId: ytRes.postId,
+                dueAt: ytRes.dueAt,
+                status: ytRes.status,
+                externalLink: ytRes.videoUrl,
+                transport: 'youtube_direct'
+              });
+              postsByChannel[ch.channelId].push({ id: ytRes.postId, status: ytRes.status, dueAt: ytRes.dueAt });
+            } else if (facebookDirect && ch.service === 'facebook') {
               const fbRes = await scheduleFacebookReel({
                 pageId: process.env.FB_PAGE_ID,
                 pageToken: process.env.FB_PAGE_ACCESS_TOKEN,

@@ -27,6 +27,10 @@ jobs:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
           FB_DIRECT_ENABLED: 'false'
           FB_IS_AI_GENERATED: 'false'
+          YT_DIRECT_ENABLED: 'true'
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           node scripts/cloud_publish_runner.mjs
 
