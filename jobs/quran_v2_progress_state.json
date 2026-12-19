@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 121,
+  "nextAyah": 124,
   "nextWord": 1,
-  "nextAudioOffsetSec": 2587.389,
+  "nextAudioOffsetSec": 2637.849,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-19T19:08:55.601Z",
+  "lastRunAt": "2026-12-19T19:15:48.227Z",
   "lastBatch": {
-    "surahRange": "2:118 -> 2:120",
-    "startWord": 11,
+    "surahRange": "2:121 -> 2:123",
+    "startWord": 1,
     "endWord": null,
     "duration": 63,
-    "audioDuration": 58.08,
-    "category": "light_and_atmospheric_effects",
+    "audioDuration": 50.48,
+    "category": "islamic_lifestyle_and_objects",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 2529.349,
-    "absEndSec": 2587.429,
-    "outputMp4": "quran_v2_shalabi_1797707115429_output.mp4",
-    "completedAt": "2026-12-19T19:08:55.601Z"
+    "absStartSec": 2587.389,
+    "absEndSec": 2637.869,
+    "outputMp4": "quran_v2_shalabi_1797707549420_output.mp4",
+    "completedAt": "2026-12-19T19:15:48.227Z"
   },
   "history": [
     {
@@ -373,6 +373,14 @@
       "category": "light_and_atmospheric_effects",
       "outputFile": "quran_v2_shalabi_1797707115429_output.mp4",
       "timestamp": "2026-12-19T19:08:55.602Z"
+    },
+    {
+      "start": "2:121",
+      "end": "2:123",
+      "duration": "63.00",
+      "category": "islamic_lifestyle_and_objects",
+      "outputFile": "quran_v2_shalabi_1797707549420_output.mp4",
+      "timestamp": "2026-12-19T19:15:48.227Z"
     }
   ]
 }
