@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 128,
+  "nextAyah": 131,
   "nextWord": 1,
-  "nextAudioOffsetSec": 2740.809,
+  "nextAudioOffsetSec": 2798.679,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-19T21:11:24.571Z",
+  "lastRunAt": "2026-12-19T21:17:44.055Z",
   "lastBatch": {
-    "surahRange": "2:126 -> 2:127",
+    "surahRange": "2:128 -> 2:130",
     "startWord": 1,
     "endWord": null,
     "duration": 63,
-    "audioDuration": 50.26,
-    "category": "rocks_and_natural_formations",
+    "audioDuration": 57.85,
+    "category": "macro_nature",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 2690.589,
-    "absEndSec": 2740.849,
-    "outputMp4": "quran_v2_shalabi_1797714482002_output.mp4",
-    "completedAt": "2026-12-19T21:11:24.571Z"
+    "absStartSec": 2740.869,
+    "absEndSec": 2798.719,
+    "outputMp4": "quran_v2_shalabi_1797714862766_output.mp4",
+    "completedAt": "2026-12-19T21:17:44.055Z"
   },
   "history": [
     {
@@ -397,6 +397,14 @@
       "category": "rocks_and_natural_formations",
       "outputFile": "quran_v2_shalabi_1797714482002_output.mp4",
       "timestamp": "2026-12-19T21:11:24.571Z"
+    },
+    {
+      "start": "2:128",
+      "end": "2:130",
+      "duration": "63.00",
+      "category": "macro_nature",
+      "outputFile": "quran_v2_shalabi_1797714862766_output.mp4",
+      "timestamp": "2026-12-19T21:17:44.055Z"
     }
   ]
 }
