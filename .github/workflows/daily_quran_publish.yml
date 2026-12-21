@@ -33,6 +33,10 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DM_DIRECT_ENABLED: 'true'
+          DM_CLIENT_ID: ${{ secrets.DM_CLIENT_ID }}
+          DM_CLIENT_SECRET: ${{ secrets.DM_CLIENT_SECRET }}
+          DM_PROFILE_ID: ${{ secrets.DM_PROFILE_ID }}
         run: |
           node scripts/cloud_publish_runner.mjs
 
