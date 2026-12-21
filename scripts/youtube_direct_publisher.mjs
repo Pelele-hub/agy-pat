@@ -122,8 +122,11 @@ export async function scheduleYouTubeShort({
   description = '',
   tags = [],
   categoryId = '22',
+  defaultLanguage = null,
+  defaultAudioLanguage = null,
   scheduledTimeIso = null,
   madeForKids = false,
+  notifySubscribers = true,
   fetchImpl = fetch
 }) {
   if (!videoUrl) throw new Error('scheduleYouTubeShort requires videoUrl');
@@ -152,18 +155,27 @@ export async function scheduleYouTubeShort({
     statusObj.publishAt = scheduledTimeIso;
   }
 
+  const snippet = {
+    title: String(title || 'Short').slice(0, 95),
+    description: String(description || ''),
+    tags: Array.isArray(tags) ? tags : [],
+    categoryId: String(categoryId || '22')
+  };
+  if (defaultLanguage) {
+    snippet.defaultLanguage = String(defaultLanguage);
+  }
+  if (defaultAudioLanguage) {
+    snippet.defaultAudioLanguage = String(defaultAudioLanguage);
+  }
+
   const metadata = {
-    snippet: {
-      title: String(title || 'Short').slice(0, 95),
-      description: String(description || ''),
-      tags: Array.isArray(tags) ? tags : [],
-      categoryId: String(categoryId || '22')
-    },
+    snippet,
     status: statusObj
   };
 
+  const notifyParam = notifySubscribers ? 'true' : 'false';
   const initRes = await fetchImpl(
-    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+    `https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=${notifyParam}`,
     {
       method: 'POST',
       headers: {
@@ -202,7 +214,7 @@ export async function scheduleYouTubeShort({
     postId: result.id,
     videoUrl: `https://www.youtube.com/watch?v=${result.id}`,
     status: useSchedule ? 'scheduled' : 'sent',
-    dueAt: result.status?.publishAt || scheduledTimeIso || null,
-    transport: 'youtube_direct'
+    dueAt: result.status?.publishAt || scheduledTimeIso || result.snippet?.publishedAt || new Date().toISOString(),
+    transport: useSchedule ? 'youtube_direct' : 'youtube_direct_immediate'
   };
 }
