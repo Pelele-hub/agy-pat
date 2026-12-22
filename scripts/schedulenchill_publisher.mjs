@@ -123,7 +123,7 @@ export function buildScheduleNChillPostLists(posts, youtubeAccount, tiktokAccoun
   return { ytPosts, ttPosts };
 }
 
-export async function ensureUploadedMedia(client, { videoUrl, filename, folder, altText }) {
+export async function ensureUploadedMedia(client, { videoUrl, filename, folder, altText, maxRetries = 3 }) {
   if (filename) {
     const existing = await client.callTool('browse_media', { search: filename, type: 'video', limit: 10 });
     const exact = (existing?.media || []).find(m => m.filename === filename);
@@ -131,17 +131,31 @@ export async function ensureUploadedMedia(client, { videoUrl, filename, folder, 
       return { mediaId: exact.id, url: exact.url, reused: true };
     }
   }
-  const uploaded = await client.callTool('upload_media', {
-    source: 'url',
-    url: videoUrl,
-    filename,
-    folder,
-    alt_text: altText
-  });
-  if (!uploaded?.media_id) {
-    throw new Error(`upload_media did not return media_id: ${JSON.stringify(uploaded)}`);
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const uploaded = await client.callTool('upload_media', {
+        source: 'url',
+        url: videoUrl,
+        filename,
+        folder,
+        alt_text: altText
+      });
+      if (!uploaded?.media_id) {
+        throw new Error(`upload_media did not return media_id: ${JSON.stringify(uploaded)}`);
+      }
+      return { mediaId: uploaded.media_id, url: uploaded.url, reused: false };
+    } catch (err) {
+      const msg = String(err?.message || '');
+      if (attempt < maxRetries && msg.includes('upload_server_busy')) {
+        const m = msg.match(/"retry_after_seconds"\s*:\s*(\d+)/);
+        const waitSec = Math.min(Math.max(m ? Number(m[1]) + 2 : 62, 10), 90);
+        console.warn(`[Schedule & Chill] Upload server busy (attempt ${attempt}/${maxRetries}). Waiting ${waitSec}s before retry...`);
+        await new Promise(r => setTimeout(r, waitSec * 1000));
+        continue;
+      }
+      throw err;
+    }
   }
-  return { mediaId: uploaded.media_id, url: uploaded.url, reused: false };
 }
 
 export async function scheduleViaScheduleNChill(client, {

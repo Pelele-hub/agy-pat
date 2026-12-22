@@ -481,6 +481,78 @@ export async function runDailyPublish({ dryRun = false } = {}) {
   let queueDirty = false;
   const directPublishedRuns = [];
 
+  if (hybridScheduleNChill) {
+    for (const item of items) {
+      if (item.status !== 'partially_scheduled') continue;
+      const scErrors = (item.dispatchedPosts || []).filter(
+        d => d.transport === 'schedulenchill' && d.status === 'error'
+      );
+      if (scErrors.length === 0) continue;
+
+      const targetIso = item.scheduledDueAt || item.scheduledSlot ||
+        (item.dispatchedPosts || []).find(d => d.dueAt)?.dueAt;
+      if (!targetIso) continue;
+
+      const scTargets = scErrors
+        .map(d => Number(d.channelId))
+        .filter(id => Number.isFinite(id));
+      if (scTargets.length === 0) continue;
+
+      if (dryRun) {
+        console.log(`[Cloud Scheduler] [dryRun] Would retry Schedule & Chill for "${item.title || item.id}" (${scTargets.join(',')}) at ${targetIso}`);
+        continue;
+      }
+
+      try {
+        const filename = item.videoFilename || path.basename(new URL(item.cloudVideoUrl).pathname) || `${item.id}.mp4`;
+        const media = await ensureUploadedMedia(scClient, {
+          videoUrl: item.cloudVideoUrl,
+          filename,
+          folder: 'quran',
+          altText: item.title || filename
+        });
+        const ytMeta = buildQuranYouTubeMetadata(item);
+        const ttPrivacy = (scContext.tiktokCreatorInfo?.publishable_privacy_levels || []).includes('PUBLIC_TO_EVERYONE')
+          ? 'PUBLIC_TO_EVERYONE'
+          : (scContext.tiktokCreatorInfo?.publishable_privacy_levels?.[0] || 'PUBLIC_TO_EVERYONE');
+
+        const scRes = await scheduleViaScheduleNChill(scClient, {
+          accountIds: scTargets,
+          whenIso: targetIso,
+          content: item.caption || item.title || '',
+          mediaId: media.mediaId,
+          youtubeAccountId: scContext.youtubeAccount?.id,
+          youtubeMeta: ytMeta,
+          tiktokAccountId: scContext.tiktokAccount?.id,
+          tiktokPrivacyLevel: ttPrivacy
+        });
+        const scPostId = scRes?.post_id;
+        for (const errEntry of scErrors) {
+          errEntry.postId = scPostId;
+          errEntry.dueAt = targetIso;
+          errEntry.status = 'scheduled';
+          delete errEntry.error;
+          const isYt = scContext.youtubeAccount && Number(errEntry.channelId) === scContext.youtubeAccount.id;
+          const bufCh = CHANNELS.find(c => c.service === (isYt ? 'youtube' : 'tiktok'));
+          if (bufCh) {
+            postsByChannel[bufCh.channelId].push({ id: `sc_${scPostId}_${errEntry.channelId}`, status: 'scheduled', dueAt: targetIso });
+          }
+        }
+        if ((item.dispatchedPosts || []).every(d => d.status !== 'error')) {
+          item.status = 'scheduled';
+        }
+        queueDirty = true;
+        console.log(`[Cloud Scheduler] ✓ Retried Schedule & Chill for "${item.title || item.id}" (Post ID: ${scPostId}, Due: ${targetIso})`);
+      } catch (err) {
+        for (const errEntry of scErrors) {
+          errEntry.error = err.message;
+        }
+        queueDirty = true;
+        console.error(`[Cloud Scheduler] ✗ Schedule & Chill retry failed for "${item.title || item.id}":`, err.message);
+      }
+    }
+  }
+
   if (youtubeImmediatePublic) {
     const nowMs = Date.now();
     const dueEntries = [];
