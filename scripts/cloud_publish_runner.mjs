@@ -19,6 +19,14 @@ import {
   hasDailymotionDirectConfig,
   publishDailymotionVideo
 } from './dailymotion_direct_publisher.mjs';
+import {
+  hasScheduleNChillConfig,
+  ScheduleNChillClient,
+  fetchScheduleNChillContext,
+  buildScheduleNChillPostLists,
+  ensureUploadedMedia,
+  scheduleViaScheduleNChill
+} from './schedulenchill_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -39,8 +47,9 @@ const BUFFER_TOKEN = process.env.BUFFER_TOKEN || 'UzOAWwEy9YPqjz67tZ6sqeyt2hqv0U
 const BUFFER_API_URL = 'https://api.buffer.com';
 const BUFFER_ORG_ID = '69ac22cb51aa2532be8a91fd';
 const TIMEZONE = 'Africa/Casablanca';
-const SLOT_TIMES = ['06:00:00', '18:00:00'];
-const TARGET_BUFFERED_SLOTS = Math.min(Math.max(Number(process.env.QURAN_BUFFERED_SLOTS || 2), 1), 6);
+const HYBRID_SCHEDULENCHILL_ENABLED = hasScheduleNChillConfig() && parseBoolEnv(process.env.SCHEDULENCHILL_ENABLED, true);
+const SLOT_TIMES = HYBRID_SCHEDULENCHILL_ENABLED ? ['09:00:00', '18:00:00'] : ['06:00:00', '18:00:00'];
+const TARGET_BUFFERED_SLOTS = Math.min(Math.max(Number(process.env.QURAN_BUFFERED_SLOTS || (HYBRID_SCHEDULENCHILL_ENABLED ? 9 : 2)), 1), 9);
 const BUFFER_FREE_MAX_SCHEDULED = 9; // Hard cap safely below Buffer Free's 10-post queue limit
 const MIN_LEAD_MS = 20 * 60 * 1000;
 const YOUTUBE_DAILY_MAX = 2;
@@ -370,6 +379,7 @@ export async function runDailyPublish({ dryRun = false } = {}) {
   const facebookDirect = hasFacebookDirectConfig();
   const youtubeDirect = hasYouTubeDirectConfig();
   const dailymotionDirect = hasDailymotionDirectConfig();
+  const hybridScheduleNChill = HYBRID_SCHEDULENCHILL_ENABLED;
   const youtubeImmediatePublic = youtubeDirect && parseBoolEnv(process.env.YT_IMMEDIATE_PUBLIC, true);
   const hasPendingDirect = items.some(item =>
     (item.dispatchedPosts || []).some(d => d.status === 'pending_direct')
@@ -380,13 +390,46 @@ export async function runDailyPublish({ dryRun = false } = {}) {
     return { ok: true, message: 'Queue empty', scheduledCount: 0 };
   }
 
+  let scClient = null;
+  let scContext = null;
+  let scLists = { ytPosts: [], ttPosts: [] };
+  if (hybridScheduleNChill) {
+    scClient = new ScheduleNChillClient();
+    scContext = await fetchScheduleNChillContext(scClient);
+    scLists = buildScheduleNChillPostLists(scContext.posts, scContext.youtubeAccount, scContext.tiktokAccount);
+    console.log(
+      `[Cloud Scheduler] Schedule & Chill hybrid active: YT=${scContext.youtubeAccount?.id || 'none'} ` +
+      `(${scLists.ytPosts.length} posts), TT=${scContext.tiktokAccount?.id || 'none'} (${scLists.ttPosts.length} posts)`
+    );
+  }
+
   const bufferChannels = CHANNELS.filter(
-    c => !(facebookDirect && c.service === 'facebook') && !(youtubeDirect && c.service === 'youtube')
+    c =>
+      !(facebookDirect && c.service === 'facebook') &&
+      !(youtubeDirect && !hybridScheduleNChill && c.service === 'youtube') &&
+      !(hybridScheduleNChill && c.service === 'tiktok')
   );
   const youtubeChannel = CHANNELS.find(c => c.service === 'youtube');
   const youtubeChannelId = youtubeChannel.channelId;
   const postsByChannel = {};
   const FIVE_MINUTES_MS = 5 * 60 * 1000;
+
+  const mergeUniqueByTime = (...lists) => {
+    const out = [];
+    for (const list of lists) {
+      for (const p of list || []) {
+        const ms = getPostTimestampMs(p);
+        if (Number.isFinite(ms) && out.some(ep => {
+          const ems = getPostTimestampMs(ep);
+          return Number.isFinite(ems) && Math.abs(ems - ms) <= FIVE_MINUTES_MS && ep.status === p.status;
+        })) {
+          continue;
+        }
+        out.push(p);
+      }
+    }
+    return out;
+  };
 
   const pendingDirectPosts = [];
   if (youtubeImmediatePublic) {
@@ -423,16 +466,13 @@ export async function runDailyPublish({ dryRun = false } = {}) {
         fetchYouTubeChannelPosts(),
         fetchChannelPosts(ch.channelId)
       ]);
-      const extraBufferScheduled = bufferYtPosts.filter(bp => {
-        if (bp.status !== 'scheduled') return false;
-        const bpMs = bp.dueAt ? new Date(bp.dueAt).getTime() : NaN;
-        if (!Number.isFinite(bpMs)) return true;
-        return !ytDirectPosts.some(yp => {
-          const ypMs = yp.dueAt ? new Date(yp.dueAt).getTime() : NaN;
-          return Number.isFinite(ypMs) && Math.abs(ypMs - bpMs) <= FIVE_MINUTES_MS;
-        });
-      });
-      postsByChannel[ch.channelId] = [...ytDirectPosts, ...extraBufferScheduled, ...pendingDirectPosts];
+      postsByChannel[ch.channelId] = mergeUniqueByTime(ytDirectPosts, bufferYtPosts, pendingDirectPosts, scLists.ytPosts);
+    } else if (hybridScheduleNChill && ch.service === 'youtube') {
+      const bufferYtPosts = await fetchChannelPosts(ch.channelId);
+      postsByChannel[ch.channelId] = mergeUniqueByTime(bufferYtPosts, scLists.ytPosts);
+    } else if (hybridScheduleNChill && ch.service === 'tiktok') {
+      const bufferTtPosts = await fetchChannelPosts(ch.channelId);
+      postsByChannel[ch.channelId] = mergeUniqueByTime(bufferTtPosts, scLists.ttPosts);
     } else {
       postsByChannel[ch.channelId] = await fetchChannelPosts(ch.channelId);
     }
@@ -599,7 +639,11 @@ export async function runDailyPublish({ dryRun = false } = {}) {
   if (maxChannelTotal >= BUFFER_FREE_MAX_SCHEDULED) {
     console.log(`[Cloud Scheduler] Channel queue near free cap (${maxChannelTotal}/${BUFFER_FREE_MAX_SCHEDULED} scheduled). Skipping reels.`);
   } else {
-    const slotsToFill = Math.min(TARGET_BUFFERED_SLOTS - currentMaxScheduled, pendingItems.length);
+    const slotsToFill = Math.min(
+      TARGET_BUFFERED_SLOTS - currentMaxScheduled,
+      BUFFER_FREE_MAX_SCHEDULED - maxChannelTotal,
+      pendingItems.length
+    );
     if (slotsToFill <= 0) {
       console.log(`[Cloud Scheduler] Already have ${currentMaxScheduled} upcoming Reel slot(s) scheduled (target: ${TARGET_BUFFERED_SLOTS}).`);
     } else {
@@ -614,10 +658,11 @@ export async function runDailyPublish({ dryRun = false } = {}) {
 
         const slotDate = findNextSafeSlot(postsByChannel, youtubeChannelId);
         const dueAtIso = slotDate.toISOString();
+        const isMorningSlot = slotDate.getUTCHours() < 14;
         const localLabel = slotDate.toLocaleString('en-GB', { timeZone: TIMEZONE, timeZoneName: 'short' });
 
         console.log(`\n[Cloud Scheduler] Reel Slot #${i + 1}: "${nextItem.title || nextItem.id}"`);
-        console.log(`[Cloud Scheduler] Target Buffer time: ${dueAtIso} (${localLabel})`);
+        console.log(`[Cloud Scheduler] Target time: ${dueAtIso} (${localLabel}, ${isMorningSlot ? 'MORNING_HYBRID' : 'NIGHT_HYBRID'})`);
 
         if (dryRun) {
           for (const ch of CHANNELS) {
@@ -630,115 +675,253 @@ export async function runDailyPublish({ dryRun = false } = {}) {
         const dispatched = [];
         let allSuccess = true;
 
-        for (const ch of CHANNELS) {
-          console.log(`[Cloud Scheduler] Scheduling Reel on ${ch.channelName} for ${dueAtIso}...`);
-          try {
-            if (youtubeImmediatePublic && ch.service === 'youtube') {
-              console.log(`[Cloud Scheduler] ⏳ ${ch.channelName} DEFERRED to immediate public upload at ${dueAtIso}`);
-              dispatched.push({
-                channel: ch.channelName,
-                channelId: ch.channelId,
-                dueAt: dueAtIso,
-                status: 'pending_direct',
-                transport: 'youtube_direct_immediate'
-              });
-              postsByChannel[ch.channelId].push({ id: `pending_${nextItem.id}`, status: 'pending_direct', dueAt: dueAtIso });
-            } else if (youtubeDirect && ch.service === 'youtube') {
-              const ytMeta = buildQuranYouTubeMetadata(nextItem);
-              const ytRes = await scheduleYouTubeShort({
-                videoUrl: nextItem.cloudVideoUrl,
-                title: ytMeta.title,
-                description: ytMeta.description,
-                tags: ytMeta.tags,
-                categoryId: '22',
-                defaultLanguage: ytMeta.defaultLanguage,
-                defaultAudioLanguage: ytMeta.defaultAudioLanguage,
-                scheduledTimeIso: dueAtIso,
-                madeForKids: false
-              });
-              console.log(
-                `[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED via YouTube Data API ` +
-                `(Video ID: ${ytRes.postId}, Status: ${ytRes.status}, Due: ${ytRes.dueAt})`
-              );
-              dispatched.push({
-                channel: ch.channelName,
-                channelId: ch.channelId,
-                postId: ytRes.postId,
-                dueAt: ytRes.dueAt,
-                status: ytRes.status,
-                externalLink: ytRes.videoUrl,
-                transport: 'youtube_direct'
-              });
-              postsByChannel[ch.channelId].push({ id: ytRes.postId, status: ytRes.status, dueAt: ytRes.dueAt });
-            } else if (facebookDirect && ch.service === 'facebook') {
-              const fbRes = await scheduleFacebookReel({
-                pageId: process.env.FB_PAGE_ID,
-                pageToken: process.env.FB_PAGE_ACCESS_TOKEN,
-                videoUrl: nextItem.cloudVideoUrl,
-                description: nextItem.caption || nextItem.title || '',
-                scheduledTimeIso: dueAtIso,
-                isAiGenerated: typeof nextItem.isAiGenerated === 'boolean'
-                  ? nextItem.isAiGenerated
-                  : parseBoolEnv(process.env.FB_IS_AI_GENERATED, false)
-              });
-              console.log(
-                `[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED via Meta Graph ` +
-                `(Post ID: ${fbRes.postId}, Status: ${fbRes.status}, Due: ${fbRes.dueAt}, AI: ${fbRes.isAiGenerated})`
-              );
-              dispatched.push({
-                channel: ch.channelName,
-                channelId: ch.channelId,
-                postId: fbRes.postId,
-                dueAt: fbRes.dueAt,
-                status: fbRes.status,
-                transport: 'facebook_direct',
-                isAiGenerated: fbRes.isAiGenerated
-              });
-              postsByChannel[ch.channelId].push({ id: fbRes.postId, status: fbRes.status, dueAt: fbRes.dueAt });
-            } else {
-              const res = await createBufferPost({
-                channelId: ch.channelId,
-                service: ch.service,
-                facebookType: 'reel',
-                text: nextItem.caption,
-                title: nextItem.title,
-                videoUrl: nextItem.cloudVideoUrl,
-                dueAt: dueAtIso
-              });
+        if (hybridScheduleNChill) {
+          // 1) Schedule & Chill handles TikTok (all slots) + Morning YouTube
+          const scTargets = [];
+          if (isMorningSlot && scContext.youtubeAccount) scTargets.push(scContext.youtubeAccount.id);
+          if (scContext.tiktokAccount) scTargets.push(scContext.tiktokAccount.id);
 
-              const post = res.data?.createPost?.post;
-              if (post && post.id && post.status !== 'error') {
-                console.log(`[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED (Post ID: ${post.id}, Status: ${post.status}, Due: ${post.dueAt})`);
+          if (scTargets.length > 0) {
+            try {
+              const filename = nextItem.videoFilename || path.basename(new URL(nextItem.cloudVideoUrl).pathname) || `${nextItem.id}.mp4`;
+              const media = await ensureUploadedMedia(scClient, {
+                videoUrl: nextItem.cloudVideoUrl,
+                filename,
+                folder: 'quran',
+                altText: nextItem.title || filename
+              });
+              const ytMeta = buildQuranYouTubeMetadata(nextItem);
+              const ttPrivacy = (scContext.tiktokCreatorInfo?.publishable_privacy_levels || []).includes('PUBLIC_TO_EVERYONE')
+                ? 'PUBLIC_TO_EVERYONE'
+                : (scContext.tiktokCreatorInfo?.publishable_privacy_levels?.[0] || 'PUBLIC_TO_EVERYONE');
+
+              const scRes = await scheduleViaScheduleNChill(scClient, {
+                accountIds: scTargets,
+                whenIso: dueAtIso,
+                content: nextItem.caption || nextItem.title || '',
+                mediaId: media.mediaId,
+                youtubeAccountId: scContext.youtubeAccount?.id,
+                youtubeMeta: ytMeta,
+                tiktokAccountId: scContext.tiktokAccount?.id,
+                tiktokPrivacyLevel: ttPrivacy
+              });
+              const scPostId = scRes?.post_id;
+              for (const acc of scRes?.resolved_accounts || []) {
+                const chName = acc.platform === 'youtube' ? 'YouTube Shorts' : 'TikTok';
+                const bufCh = CHANNELS.find(c => c.service === acc.platform);
+                console.log(`[Cloud Scheduler] ✓ ${chName} SCHEDULED via Schedule & Chill (Post ID: ${scPostId}, Due: ${dueAtIso})`);
                 dispatched.push({
-                  channel: ch.channelName,
-                  channelId: ch.channelId,
-                  postId: post.id,
-                  dueAt: post.dueAt,
-                  status: post.status
+                  channel: chName,
+                  channelId: String(acc.account_id),
+                  postId: scPostId,
+                  dueAt: dueAtIso,
+                  status: 'scheduled',
+                  transport: 'schedulenchill'
                 });
-                postsByChannel[ch.channelId].push({ id: post.id, status: post.status, dueAt: post.dueAt || dueAtIso });
-              } else {
-                const errMsg = res.data?.createPost?.message || (post?.status === 'error' ? 'Buffer returned error status' : JSON.stringify(res.errors || res));
-                console.error(`[Cloud Scheduler] ✗ ${ch.channelName} FAILED:`, errMsg);
-                dispatched.push({
-                  channel: ch.channelName,
-                  channelId: ch.channelId,
-                  ...(post?.id ? { postId: post.id } : {}),
-                  error: errMsg,
-                  status: 'error'
-                });
-                allSuccess = false;
+                if (bufCh) {
+                  postsByChannel[bufCh.channelId].push({ id: `sc_${scPostId}_${acc.account_id}`, status: 'scheduled', dueAt: dueAtIso });
+                }
               }
+            } catch (err) {
+              console.error(`[Cloud Scheduler] ✗ Schedule & Chill FAILED:`, err.message);
+              for (const tid of scTargets) {
+                const isYt = scContext.youtubeAccount && tid === scContext.youtubeAccount.id;
+                dispatched.push({
+                  channel: isYt ? 'YouTube Shorts' : 'TikTok',
+                  channelId: String(tid),
+                  error: err.message,
+                  status: 'error',
+                  transport: 'schedulenchill'
+                });
+              }
+              allSuccess = false;
             }
-          } catch (err) {
-            console.error(`[Cloud Scheduler] ✗ ${ch.channelName} EXCEPTION:`, err.message);
-            dispatched.push({
-              channel: ch.channelName,
-              channelId: ch.channelId,
-              error: err.message,
-              status: 'error'
-            });
-            allSuccess = false;
+          }
+
+          // 2) Buffer handles Facebook (all slots) + Night YouTube
+          const bufferServicesForSlot = isMorningSlot ? ['facebook'] : ['youtube', 'facebook'];
+          for (const ch of CHANNELS.filter(c => bufferServicesForSlot.includes(c.service))) {
+            console.log(`[Cloud Scheduler] Scheduling Reel on ${ch.channelName} via Buffer for ${dueAtIso}...`);
+            try {
+              if (facebookDirect && ch.service === 'facebook') {
+                const fbRes = await scheduleFacebookReel({
+                  pageId: process.env.FB_PAGE_ID,
+                  pageToken: process.env.FB_PAGE_ACCESS_TOKEN,
+                  videoUrl: nextItem.cloudVideoUrl,
+                  description: nextItem.caption || nextItem.title || '',
+                  scheduledTimeIso: dueAtIso,
+                  isAiGenerated: typeof nextItem.isAiGenerated === 'boolean'
+                    ? nextItem.isAiGenerated
+                    : parseBoolEnv(process.env.FB_IS_AI_GENERATED, false)
+                });
+                dispatched.push({
+                  channel: ch.channelName,
+                  channelId: ch.channelId,
+                  postId: fbRes.postId,
+                  dueAt: fbRes.dueAt,
+                  status: fbRes.status,
+                  transport: 'facebook_direct',
+                  isAiGenerated: fbRes.isAiGenerated
+                });
+                postsByChannel[ch.channelId].push({ id: fbRes.postId, status: fbRes.status, dueAt: fbRes.dueAt });
+              } else {
+                const res = await createBufferPost({
+                  channelId: ch.channelId,
+                  service: ch.service,
+                  facebookType: 'reel',
+                  text: nextItem.caption,
+                  title: nextItem.title,
+                  videoUrl: nextItem.cloudVideoUrl,
+                  dueAt: dueAtIso
+                });
+                const post = res.data?.createPost?.post;
+                if (post && post.id && post.status !== 'error') {
+                  console.log(`[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED via Buffer (Post ID: ${post.id}, Due: ${post.dueAt})`);
+                  dispatched.push({
+                    channel: ch.channelName,
+                    channelId: ch.channelId,
+                    postId: post.id,
+                    dueAt: post.dueAt,
+                    status: post.status,
+                    transport: 'buffer'
+                  });
+                  postsByChannel[ch.channelId].push({ id: post.id, status: post.status, dueAt: post.dueAt || dueAtIso });
+                } else {
+                  const errMsg = res.data?.createPost?.message || (post?.status === 'error' ? 'Buffer returned error status' : JSON.stringify(res.errors || res));
+                  console.error(`[Cloud Scheduler] ✗ ${ch.channelName} FAILED:`, errMsg);
+                  dispatched.push({
+                    channel: ch.channelName,
+                    channelId: ch.channelId,
+                    ...(post?.id ? { postId: post.id } : {}),
+                    error: errMsg,
+                    status: 'error',
+                    transport: 'buffer'
+                  });
+                  allSuccess = false;
+                }
+              }
+            } catch (err) {
+              console.error(`[Cloud Scheduler] ✗ ${ch.channelName} EXCEPTION:`, err.message);
+              dispatched.push({
+                channel: ch.channelName,
+                channelId: ch.channelId,
+                error: err.message,
+                status: 'error'
+              });
+              allSuccess = false;
+            }
+          }
+        } else {
+          for (const ch of CHANNELS) {
+            console.log(`[Cloud Scheduler] Scheduling Reel on ${ch.channelName} for ${dueAtIso}...`);
+            try {
+              if (youtubeImmediatePublic && ch.service === 'youtube') {
+                console.log(`[Cloud Scheduler] ⏳ ${ch.channelName} DEFERRED to immediate public upload at ${dueAtIso}`);
+                dispatched.push({
+                  channel: ch.channelName,
+                  channelId: ch.channelId,
+                  dueAt: dueAtIso,
+                  status: 'pending_direct',
+                  transport: 'youtube_direct_immediate'
+                });
+                postsByChannel[ch.channelId].push({ id: `pending_${nextItem.id}`, status: 'pending_direct', dueAt: dueAtIso });
+              } else if (youtubeDirect && ch.service === 'youtube') {
+                const ytMeta = buildQuranYouTubeMetadata(nextItem);
+                const ytRes = await scheduleYouTubeShort({
+                  videoUrl: nextItem.cloudVideoUrl,
+                  title: ytMeta.title,
+                  description: ytMeta.description,
+                  tags: ytMeta.tags,
+                  categoryId: '22',
+                  defaultLanguage: ytMeta.defaultLanguage,
+                  defaultAudioLanguage: ytMeta.defaultAudioLanguage,
+                  scheduledTimeIso: dueAtIso,
+                  madeForKids: false
+                });
+                console.log(
+                  `[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED via YouTube Data API ` +
+                  `(Video ID: ${ytRes.postId}, Status: ${ytRes.status}, Due: ${ytRes.dueAt})`
+                );
+                dispatched.push({
+                  channel: ch.channelName,
+                  channelId: ch.channelId,
+                  postId: ytRes.postId,
+                  dueAt: ytRes.dueAt,
+                  status: ytRes.status,
+                  externalLink: ytRes.videoUrl,
+                  transport: 'youtube_direct'
+                });
+                postsByChannel[ch.channelId].push({ id: ytRes.postId, status: ytRes.status, dueAt: ytRes.dueAt });
+              } else if (facebookDirect && ch.service === 'facebook') {
+                const fbRes = await scheduleFacebookReel({
+                  pageId: process.env.FB_PAGE_ID,
+                  pageToken: process.env.FB_PAGE_ACCESS_TOKEN,
+                  videoUrl: nextItem.cloudVideoUrl,
+                  description: nextItem.caption || nextItem.title || '',
+                  scheduledTimeIso: dueAtIso,
+                  isAiGenerated: typeof nextItem.isAiGenerated === 'boolean'
+                    ? nextItem.isAiGenerated
+                    : parseBoolEnv(process.env.FB_IS_AI_GENERATED, false)
+                });
+                console.log(
+                  `[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED via Meta Graph ` +
+                  `(Post ID: ${fbRes.postId}, Status: ${fbRes.status}, Due: ${fbRes.dueAt}, AI: ${fbRes.isAiGenerated})`
+                );
+                dispatched.push({
+                  channel: ch.channelName,
+                  channelId: ch.channelId,
+                  postId: fbRes.postId,
+                  dueAt: fbRes.dueAt,
+                  status: fbRes.status,
+                  transport: 'facebook_direct',
+                  isAiGenerated: fbRes.isAiGenerated
+                });
+                postsByChannel[ch.channelId].push({ id: fbRes.postId, status: fbRes.status, dueAt: fbRes.dueAt });
+              } else {
+                const res = await createBufferPost({
+                  channelId: ch.channelId,
+                  service: ch.service,
+                  facebookType: 'reel',
+                  text: nextItem.caption,
+                  title: nextItem.title,
+                  videoUrl: nextItem.cloudVideoUrl,
+                  dueAt: dueAtIso
+                });
+
+                const post = res.data?.createPost?.post;
+                if (post && post.id && post.status !== 'error') {
+                  console.log(`[Cloud Scheduler] ✓ ${ch.channelName} SCHEDULED (Post ID: ${post.id}, Status: ${post.status}, Due: ${post.dueAt})`);
+                  dispatched.push({
+                    channel: ch.channelName,
+                    channelId: ch.channelId,
+                    postId: post.id,
+                    dueAt: post.dueAt,
+                    status: post.status
+                  });
+                  postsByChannel[ch.channelId].push({ id: post.id, status: post.status, dueAt: post.dueAt || dueAtIso });
+                } else {
+                  const errMsg = res.data?.createPost?.message || (post?.status === 'error' ? 'Buffer returned error status' : JSON.stringify(res.errors || res));
+                  console.error(`[Cloud Scheduler] ✗ ${ch.channelName} FAILED:`, errMsg);
+                  dispatched.push({
+                    channel: ch.channelName,
+                    channelId: ch.channelId,
+                    ...(post?.id ? { postId: post.id } : {}),
+                    error: errMsg,
+                    status: 'error'
+                  });
+                  allSuccess = false;
+                }
+              }
+            } catch (err) {
+              console.error(`[Cloud Scheduler] ✗ ${ch.channelName} EXCEPTION:`, err.message);
+              dispatched.push({
+                channel: ch.channelName,
+                channelId: ch.channelId,
+                error: err.message,
+                status: 'error'
+              });
+              allSuccess = false;
+            }
           }
         }
 
