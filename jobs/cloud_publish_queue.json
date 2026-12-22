@@ -2861,7 +2861,7 @@
       "isAiGenerated": false,
       "status": "scheduled",
       "createdAt": "2026-12-19T19:15:48.225Z",
-      "publishedAt": null,
+      "publishedAt": "2026-12-22T20:40:06.249Z",
       "scheduledAt": "2026-12-21T23:30:29.462Z",
       "scheduledSlot": "2026-12-22T18:11:00.000Z",
       "scheduledDueAt": "2026-12-22T18:11:00.000Z",
@@ -2869,9 +2869,12 @@
         {
           "channel": "YouTube Shorts",
           "channelId": "6b0ae1038541f09ecbd3a32e",
-          "dueAt": "2026-12-22T18:11:00.000Z",
-          "status": "pending_direct",
-          "transport": "youtube_direct_immediate"
+          "dueAt": "2026-12-22T20:40:03Z",
+          "status": "sent",
+          "transport": "youtube_direct_immediate",
+          "postId": "Wt_A5HU8Gao",
+          "publishedAt": "2026-12-22T20:40:06.249Z",
+          "externalLink": "https://www.youtube.com/watch?v=Wt_A5HU8Gao"
         },
         {
           "channel": "TikTok",
@@ -2890,9 +2893,12 @@
         {
           "channel": "Dailymotion",
           "channelId": "x6xxdwq",
-          "dueAt": "2026-12-22T18:11:00.000Z",
-          "status": "pending_direct",
-          "transport": "dailymotion_direct_immediate"
+          "dueAt": "2026-12-22T20:40:09Z",
+          "status": "sent",
+          "transport": "dailymotion_direct_immediate",
+          "postId": "xc7kpve",
+          "publishedAt": "2026-12-22T20:40:10.490Z",
+          "externalLink": "https://www.dailymotion.com/video/xc7kpve"
         }
       ]
     },
@@ -2957,9 +2963,43 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "partially_scheduled",
       "createdAt": "2026-12-19T21:11:24.568Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-22T20:40:13.541Z",
+      "scheduledSlot": "2026-12-24T09:00:00.000Z",
+      "scheduledDueAt": "2026-12-24T09:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "1002",
+          "error": "Schedule & Chill upload_media failed: {\n    \"error\": {\n        \"code\": \"upload_server_busy\",\n        \"problem\": \"The server is busy with other large uploads, so this upload cannot start or continue right now.\",\n        \"cause\": \"Uploads are put together on the server's local disk, which only holds a few hundred MB at a time. The uploads already running fill it.\",\n        \"fix\": \"Nothing is wrong with the file. Wait 60 seconds and send the same request again.\",\n        \"retry_after_seconds\": 60\n    }\n}",
+          "status": "error",
+          "transport": "schedulenchill"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "1003",
+          "error": "Schedule & Chill upload_media failed: {\n    \"error\": {\n        \"code\": \"upload_server_busy\",\n        \"problem\": \"The server is busy with other large uploads, so this upload cannot start or continue right now.\",\n        \"cause\": \"Uploads are put together on the server's local disk, which only holds a few hundred MB at a time. The uploads already running fill it.\",\n        \"fix\": \"Nothing is wrong with the file. Wait 60 seconds and send the same request again.\",\n        \"retry_after_seconds\": 60\n    }\n}",
+          "status": "error",
+          "transport": "schedulenchill"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b2ae02d955a94e58bef45f7",
+          "dueAt": "2026-12-24T09:00:00.000Z",
+          "status": "scheduled",
+          "transport": "buffer"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2026-12-24T09:00:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1797715064052_x2m44c",
@@ -2994,5 +3034,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-22T12:32:54.658Z"
+  "updatedAt": "2026-12-22T20:40:13.541Z"
 }
