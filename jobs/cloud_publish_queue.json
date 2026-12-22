@@ -2806,7 +2806,7 @@
       "isAiGenerated": false,
       "status": "scheduled",
       "createdAt": "2026-12-19T19:08:55.599Z",
-      "publishedAt": null,
+      "publishedAt": "2026-12-22T12:32:44.614Z",
       "scheduledAt": "2026-12-21T23:30:27.372Z",
       "scheduledSlot": "2026-12-22T06:11:00.000Z",
       "scheduledDueAt": "2026-12-22T06:11:00.000Z",
@@ -2814,9 +2814,12 @@
         {
           "channel": "YouTube Shorts",
           "channelId": "6b0ae1038541f09ecbd3a32e",
-          "dueAt": "2026-12-22T06:11:00.000Z",
-          "status": "pending_direct",
-          "transport": "youtube_direct_immediate"
+          "dueAt": "2026-12-22T12:32:42Z",
+          "status": "sent",
+          "transport": "youtube_direct_immediate",
+          "postId": "K3rfbmrrdoc",
+          "publishedAt": "2026-12-22T12:32:44.614Z",
+          "externalLink": "https://www.youtube.com/watch?v=K3rfbmrrdoc"
         },
         {
           "channel": "TikTok",
@@ -2835,9 +2838,12 @@
         {
           "channel": "Dailymotion",
           "channelId": "x6xxdwq",
-          "dueAt": "2026-12-22T06:11:00.000Z",
-          "status": "pending_direct",
-          "transport": "dailymotion_direct_immediate"
+          "dueAt": "2026-12-22T12:32:51Z",
+          "status": "sent",
+          "transport": "dailymotion_direct_immediate",
+          "postId": "xc7gnpu",
+          "publishedAt": "2026-12-22T12:32:52.893Z",
+          "externalLink": "https://www.dailymotion.com/video/xc7gnpu"
         }
       ]
     },
@@ -2902,9 +2908,42 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-19T21:04:57.980Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-22T12:32:54.658Z",
+      "scheduledSlot": "2026-12-23T18:00:00.000Z",
+      "scheduledDueAt": "2026-12-23T18:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b0ae1038541f09ecbd3a32e",
+          "dueAt": "2026-12-23T18:00:00.000Z",
+          "status": "pending_direct",
+          "transport": "youtube_direct_immediate"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6afafea9ece6dfde5fe3e185",
+          "postId": "6b2a6df5f8057d7efacf8516",
+          "dueAt": "2026-12-23T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b2a6df6f8057d7efacf8517",
+          "dueAt": "2026-12-23T18:00:00.000Z",
+          "status": "scheduled"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2026-12-23T18:00:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1797714684568_jijymv",
@@ -2955,5 +2994,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-21T23:30:29.462Z"
+  "updatedAt": "2026-12-22T12:32:54.658Z"
 }
