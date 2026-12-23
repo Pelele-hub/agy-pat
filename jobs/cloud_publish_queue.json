@@ -3226,7 +3226,7 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "partially_scheduled",
+      "status": "scheduled",
       "createdAt": "2026-12-23T18:03:29.768Z",
       "publishedAt": null,
       "scheduledAt": "2026-12-23T20:50:33.441Z",
@@ -3252,9 +3252,10 @@
         {
           "channel": "Facebook Reels",
           "channelId": "6af0714462b70b94b0bde62b",
-          "error": "[{\"message\":\"The operation was aborted due to timeout\",\"path\":[\"createPost\"],\"extensions\":{\"request\":{\"method\":\"POST\",\"body\":\"{\\\"query\\\":\\\"mutation CreatePost($_createPost_input:CreatePostInput!){createPost(input:$_createPost_input){__typename ...on PostActionSuccess{post{id status dueAt}}...on InvalidInputError{message}...on LimitReachedError{message}...on UnexpectedError{message}}}\\\",\\\"variables\\\":{\\\"_createPost_input\\\":{\\\"assets\\\":[{\\\"video\\\":{\\\"url\\\":\\\"https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1798048811631_output.mp4\\\"}}],\\\"channelId\\\":\\\"6af0714462b70b94b0bde62b\\\",\\\"dueAt\\\":\\\"2026-12-26T18:48:00.000Z\\\",\\\"metadata\\\":{\\\"facebook\\\":{\\\"type\\\":\\\"reel\\\"}},\\\"mode\\\":\\\"customScheduled\\\",\\\"needsApproval\\\":false,\\\"schedulingType\\\":\\\"automatic\\\",\\\"text\\\":\\\"سورة البقرة الآيات (140 - 142)\\\\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\\\\n\\\\nSurah Al-Baqarah (2:140 - 2:142) recited with deep serenity by Sheikh Ahmad Al Shalabi.\\\\n\\\\n#Quran #القرآن_الكريم #قرآن #NATURE\\\"}},\\\"operationName\\\":\\\"CreatePost\\\"}\"},\"code\":\"SUBREQUEST_HTTP_ERROR\"}}]",
-          "status": "error",
-          "transport": "buffer"
+          "status": "scheduled",
+          "transport": "buffer",
+          "postId": "6b2c3473a67e7d5caa4c70c4",
+          "dueAt": "2026-12-26T18:48:00.000Z"
         },
         {
           "channel": "Dailymotion",
@@ -3277,9 +3278,45 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-23T18:09:50.730Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-23T20:52:14.361Z",
+      "scheduledSlot": "2026-12-27T09:48:00.000Z",
+      "scheduledDueAt": "2026-12-27T09:48:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b2c347da24be2046ff8ad05",
+          "dueAt": "2026-12-27T09:48:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b2c347da24be2046ff8ad14",
+          "dueAt": "2026-12-27T09:48:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b2c347e852c5fa7bd7d465e",
+          "dueAt": "2026-12-27T09:48:00.000Z",
+          "status": "scheduled",
+          "transport": "buffer"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2026-12-27T09:48:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1798055931546_kyrnyd",
@@ -3293,9 +3330,45 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-23T19:58:51.546Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-23T20:52:24.435Z",
+      "scheduledSlot": "2026-12-27T19:04:00.000Z",
+      "scheduledDueAt": "2026-12-27T19:04:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b2c3487a24be2046ff8ad32",
+          "dueAt": "2026-12-27T19:04:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b2c3487a24be2046ff8ad41",
+          "dueAt": "2026-12-27T19:04:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b2c34883503cc1080c7fdec",
+          "dueAt": "2026-12-27T19:04:00.000Z",
+          "status": "scheduled",
+          "transport": "buffer"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2026-12-27T19:04:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1798056340297_lhbhr6",
@@ -3314,5 +3387,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-23T20:50:33.441Z"
+  "updatedAt": "2026-12-23T20:52:24.435Z"
 }
