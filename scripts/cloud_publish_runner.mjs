@@ -20,13 +20,13 @@ import {
   publishDailymotionVideo
 } from './dailymotion_direct_publisher.mjs';
 import {
-  hasScheduleNChillConfig,
-  ScheduleNChillClient,
-  fetchScheduleNChillContext,
-  buildScheduleNChillPostLists,
-  ensureUploadedMedia,
-  scheduleViaScheduleNChill
-} from './schedulenchill_publisher.mjs';
+  hasPlanVortexConfig,
+  PlanVortexClient,
+  fetchPlanVortexContext,
+  buildPlanVortexPostLists,
+  ensurePlanVortexMedia,
+  scheduleViaPlanVortex
+} from './planvortex_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -47,9 +47,9 @@ const BUFFER_TOKEN = process.env.BUFFER_TOKEN || 'UzOAWwEy9YPqjz67tZ6sqeyt2hqv0U
 const BUFFER_API_URL = 'https://api.buffer.com';
 const BUFFER_ORG_ID = '69ac22cb51aa2532be8a91fd';
 const TIMEZONE = 'Africa/Casablanca';
-const HYBRID_SCHEDULENCHILL_ENABLED = hasScheduleNChillConfig() && parseBoolEnv(process.env.SCHEDULENCHILL_ENABLED, true);
-const SLOT_TIMES = HYBRID_SCHEDULENCHILL_ENABLED ? ['09:00:00', '18:00:00'] : ['06:00:00', '18:00:00'];
-const TARGET_BUFFERED_SLOTS = Math.min(Math.max(Number(process.env.QURAN_BUFFERED_SLOTS || (HYBRID_SCHEDULENCHILL_ENABLED ? 9 : 2)), 1), 9);
+const PLANVORTEX_ENABLED = hasPlanVortexConfig() && parseBoolEnv(process.env.PLANVORTEX_ENABLED, true);
+const SLOT_TIMES = PLANVORTEX_ENABLED ? ['09:00:00', '18:00:00'] : ['06:00:00', '18:00:00'];
+const TARGET_BUFFERED_SLOTS = Math.min(Math.max(Number(process.env.QURAN_BUFFERED_SLOTS || (PLANVORTEX_ENABLED ? 9 : 2)), 1), 9);
 const BUFFER_FREE_MAX_SCHEDULED = 9; // Hard cap safely below Buffer Free's 10-post queue limit
 const MIN_LEAD_MS = 20 * 60 * 1000;
 const YOUTUBE_DAILY_MAX = 2;
@@ -379,7 +379,7 @@ export async function runDailyPublish({ dryRun = false } = {}) {
   const facebookDirect = hasFacebookDirectConfig();
   const youtubeDirect = hasYouTubeDirectConfig();
   const dailymotionDirect = hasDailymotionDirectConfig();
-  const hybridScheduleNChill = HYBRID_SCHEDULENCHILL_ENABLED;
+  const hybridPlanVortex = PLANVORTEX_ENABLED;
   const youtubeImmediatePublic = youtubeDirect && parseBoolEnv(process.env.YT_IMMEDIATE_PUBLIC, true);
   const hasPendingDirect = items.some(item =>
     (item.dispatchedPosts || []).some(d => d.status === 'pending_direct')
@@ -390,24 +390,24 @@ export async function runDailyPublish({ dryRun = false } = {}) {
     return { ok: true, message: 'Queue empty', scheduledCount: 0 };
   }
 
-  let scClient = null;
-  let scContext = null;
-  let scLists = { ytPosts: [], ttPosts: [] };
-  if (hybridScheduleNChill) {
-    scClient = new ScheduleNChillClient();
-    scContext = await fetchScheduleNChillContext(scClient);
-    scLists = buildScheduleNChillPostLists(scContext.posts, scContext.youtubeAccount, scContext.tiktokAccount);
+  let pvClient = null;
+  let pvContext = null;
+  let pvLists = { ytPosts: [], ttPosts: [] };
+  if (hybridPlanVortex) {
+    pvClient = new PlanVortexClient();
+    pvContext = await fetchPlanVortexContext(pvClient);
+    pvLists = buildPlanVortexPostLists(pvContext.publications, pvContext.youtubeAccount, pvContext.tiktokAccount);
     console.log(
-      `[Cloud Scheduler] Schedule & Chill hybrid active: YT=${scContext.youtubeAccount?.id || 'none'} ` +
-      `(${scLists.ytPosts.length} posts), TT=${scContext.tiktokAccount?.id || 'none'} (${scLists.ttPosts.length} posts)`
+      `[Cloud Scheduler] PlanVortex hybrid active: YT=${pvContext.youtubeAccount?._id || 'none'} ` +
+      `(${pvLists.ytPosts.length} posts), TT=${pvContext.tiktokAccount?._id || 'none'} (${pvLists.ttPosts.length} posts)`
     );
   }
 
   const bufferChannels = CHANNELS.filter(
     c =>
       !(facebookDirect && c.service === 'facebook') &&
-      !(youtubeDirect && !hybridScheduleNChill && c.service === 'youtube') &&
-      !(hybridScheduleNChill && c.service === 'tiktok')
+      !(youtubeDirect && !hybridPlanVortex && c.service === 'youtube') &&
+      !(hybridPlanVortex && (c.service === 'youtube' || c.service === 'tiktok'))
   );
   const youtubeChannel = CHANNELS.find(c => c.service === 'youtube');
   const youtubeChannelId = youtubeChannel.channelId;
@@ -466,13 +466,13 @@ export async function runDailyPublish({ dryRun = false } = {}) {
         fetchYouTubeChannelPosts(),
         fetchChannelPosts(ch.channelId)
       ]);
-      postsByChannel[ch.channelId] = mergeUniqueByTime(ytDirectPosts, bufferYtPosts, pendingDirectPosts, scLists.ytPosts);
-    } else if (hybridScheduleNChill && ch.service === 'youtube') {
+      postsByChannel[ch.channelId] = mergeUniqueByTime(ytDirectPosts, bufferYtPosts, pendingDirectPosts, pvLists.ytPosts);
+    } else if (hybridPlanVortex && ch.service === 'youtube') {
       const bufferYtPosts = await fetchChannelPosts(ch.channelId);
-      postsByChannel[ch.channelId] = mergeUniqueByTime(bufferYtPosts, scLists.ytPosts);
-    } else if (hybridScheduleNChill && ch.service === 'tiktok') {
+      postsByChannel[ch.channelId] = mergeUniqueByTime(bufferYtPosts, pvLists.ytPosts);
+    } else if (hybridPlanVortex && ch.service === 'tiktok') {
       const bufferTtPosts = await fetchChannelPosts(ch.channelId);
-      postsByChannel[ch.channelId] = mergeUniqueByTime(bufferTtPosts, scLists.ttPosts);
+      postsByChannel[ch.channelId] = mergeUniqueByTime(bufferTtPosts, pvLists.ttPosts);
     } else {
       postsByChannel[ch.channelId] = await fetchChannelPosts(ch.channelId);
     }
@@ -481,74 +481,77 @@ export async function runDailyPublish({ dryRun = false } = {}) {
   let queueDirty = false;
   const directPublishedRuns = [];
 
-  if (hybridScheduleNChill) {
+  if (hybridPlanVortex) {
     for (const item of items) {
       if (item.status !== 'partially_scheduled') continue;
-      const scErrors = (item.dispatchedPosts || []).filter(
-        d => d.transport === 'schedulenchill' && d.status === 'error'
+      const pvErrors = (item.dispatchedPosts || []).filter(
+        d => d.transport === 'planvortex' && d.status === 'error'
       );
-      if (scErrors.length === 0) continue;
+      if (pvErrors.length === 0) continue;
 
       const targetIso = item.scheduledDueAt || item.scheduledSlot ||
         (item.dispatchedPosts || []).find(d => d.dueAt)?.dueAt;
       if (!targetIso) continue;
 
-      const scTargets = scErrors
-        .map(d => Number(d.channelId))
-        .filter(id => Number.isFinite(id));
-      if (scTargets.length === 0) continue;
+      const pvTargets = pvErrors
+        .map(d => ((d.channel || '').toLowerCase().includes('youtube') ? 'youtube' : 'tiktok'))
+        .filter((v, idx, a) => a.indexOf(v) === idx);
+      if (pvTargets.length === 0) continue;
 
       if (dryRun) {
-        console.log(`[Cloud Scheduler] [dryRun] Would retry Schedule & Chill for "${item.title || item.id}" (${scTargets.join(',')}) at ${targetIso}`);
+        console.log(`[Cloud Scheduler] [dryRun] Would retry PlanVortex for "${item.title || item.id}" (${pvTargets.join(',')}) at ${targetIso}`);
         continue;
       }
 
       try {
         const filename = item.videoFilename || path.basename(new URL(item.cloudVideoUrl).pathname) || `${item.id}.mp4`;
-        const media = await ensureUploadedMedia(scClient, {
+        const media = await ensurePlanVortexMedia(pvClient, pvContext.orgId, {
           videoUrl: item.cloudVideoUrl,
           filename,
-          folder: 'quran',
-          altText: item.title || filename
+          isAiGenerated: Boolean(item.isAiGenerated)
         });
         const ytMeta = buildQuranYouTubeMetadata(item);
-        const ttPrivacy = (scContext.tiktokCreatorInfo?.publishable_privacy_levels || []).includes('PUBLIC_TO_EVERYONE')
-          ? 'PUBLIC_TO_EVERYONE'
-          : (scContext.tiktokCreatorInfo?.publishable_privacy_levels?.[0] || 'PUBLIC_TO_EVERYONE');
-
-        const scRes = await scheduleViaScheduleNChill(scClient, {
-          accountIds: scTargets,
+        const results = await scheduleViaPlanVortex(pvClient, pvContext.orgId, {
+          targets: pvTargets,
           whenIso: targetIso,
           content: item.caption || item.title || '',
-          mediaId: media.mediaId,
-          youtubeAccountId: scContext.youtubeAccount?.id,
+          fileId: media.fileId,
+          youtubeAccount: pvContext.youtubeAccount,
           youtubeMeta: ytMeta,
-          tiktokAccountId: scContext.tiktokAccount?.id,
-          tiktokPrivacyLevel: ttPrivacy
+          tiktokAccount: pvContext.tiktokAccount,
+          tiktokPublishSettings: pvContext.tiktokPublishSettings
         });
-        const scPostId = scRes?.post_id;
-        for (const errEntry of scErrors) {
-          errEntry.postId = scPostId;
-          errEntry.dueAt = targetIso;
-          errEntry.status = 'scheduled';
-          delete errEntry.error;
-          const isYt = scContext.youtubeAccount && Number(errEntry.channelId) === scContext.youtubeAccount.id;
-          const bufCh = CHANNELS.find(c => c.service === (isYt ? 'youtube' : 'tiktok'));
-          if (bufCh) {
-            postsByChannel[bufCh.channelId].push({ id: `sc_${scPostId}_${errEntry.channelId}`, status: 'scheduled', dueAt: targetIso });
+        for (const r of results) {
+          const errEntry = pvErrors.find(e =>
+            (r.platform === 'youtube' && (e.channel || '').toLowerCase().includes('youtube')) ||
+            (r.platform === 'tiktok' && (e.channel || '').toLowerCase().includes('tiktok'))
+          );
+          if (!errEntry) continue;
+          if (r.ok) {
+            errEntry.postId = r.postId;
+            errEntry.dueAt = r.dueAt || targetIso;
+            errEntry.status = 'scheduled';
+            delete errEntry.error;
+            const bufCh = CHANNELS.find(c => c.service === r.platform);
+            if (bufCh) {
+              postsByChannel[bufCh.channelId].push({ id: `pv_${r.postId}`, status: 'scheduled', dueAt: errEntry.dueAt });
+            }
+            console.log(`[Cloud Scheduler] ✓ Retried PlanVortex ${r.channelName} for "${item.title || item.id}" (Post ID: ${r.postId}, Due: ${errEntry.dueAt})`);
+          } else {
+            errEntry.error = r.error;
+            console.error(`[Cloud Scheduler] ✗ PlanVortex retry failed (${r.channelName}):`, r.error);
           }
         }
         if ((item.dispatchedPosts || []).every(d => d.status !== 'error')) {
           item.status = 'scheduled';
         }
         queueDirty = true;
-        console.log(`[Cloud Scheduler] ✓ Retried Schedule & Chill for "${item.title || item.id}" (Post ID: ${scPostId}, Due: ${targetIso})`);
       } catch (err) {
-        for (const errEntry of scErrors) {
+        for (const errEntry of pvErrors) {
           errEntry.error = err.message;
         }
         queueDirty = true;
-        console.error(`[Cloud Scheduler] ✗ Schedule & Chill retry failed for "${item.title || item.id}":`, err.message);
+        console.error(`[Cloud Scheduler] ✗ PlanVortex retry failed for "${item.title || item.id}":`, err.message);
       }
     }
   }
@@ -747,71 +750,76 @@ export async function runDailyPublish({ dryRun = false } = {}) {
         const dispatched = [];
         let allSuccess = true;
 
-        if (hybridScheduleNChill) {
-          // 1) Schedule & Chill handles TikTok (all slots) + Morning YouTube
-          const scTargets = [];
-          if (isMorningSlot && scContext.youtubeAccount) scTargets.push(scContext.youtubeAccount.id);
-          if (scContext.tiktokAccount) scTargets.push(scContext.tiktokAccount.id);
+        if (hybridPlanVortex) {
+          // 1) PlanVortex handles ALL YouTube + ALL TikTok slots
+          const pvTargets = [];
+          if (pvContext.youtubeAccount) pvTargets.push('youtube');
+          if (pvContext.tiktokAccount) pvTargets.push('tiktok');
 
-          if (scTargets.length > 0) {
+          if (pvTargets.length > 0) {
             try {
               const filename = nextItem.videoFilename || path.basename(new URL(nextItem.cloudVideoUrl).pathname) || `${nextItem.id}.mp4`;
-              const media = await ensureUploadedMedia(scClient, {
+              const media = await ensurePlanVortexMedia(pvClient, pvContext.orgId, {
                 videoUrl: nextItem.cloudVideoUrl,
                 filename,
-                folder: 'quran',
-                altText: nextItem.title || filename
+                isAiGenerated: Boolean(nextItem.isAiGenerated)
               });
               const ytMeta = buildQuranYouTubeMetadata(nextItem);
-              const ttPrivacy = (scContext.tiktokCreatorInfo?.publishable_privacy_levels || []).includes('PUBLIC_TO_EVERYONE')
-                ? 'PUBLIC_TO_EVERYONE'
-                : (scContext.tiktokCreatorInfo?.publishable_privacy_levels?.[0] || 'PUBLIC_TO_EVERYONE');
-
-              const scRes = await scheduleViaScheduleNChill(scClient, {
-                accountIds: scTargets,
+              const results = await scheduleViaPlanVortex(pvClient, pvContext.orgId, {
+                targets: pvTargets,
                 whenIso: dueAtIso,
                 content: nextItem.caption || nextItem.title || '',
-                mediaId: media.mediaId,
-                youtubeAccountId: scContext.youtubeAccount?.id,
+                fileId: media.fileId,
+                youtubeAccount: pvContext.youtubeAccount,
                 youtubeMeta: ytMeta,
-                tiktokAccountId: scContext.tiktokAccount?.id,
-                tiktokPrivacyLevel: ttPrivacy
+                tiktokAccount: pvContext.tiktokAccount,
+                tiktokPublishSettings: pvContext.tiktokPublishSettings
               });
-              const scPostId = scRes?.post_id;
-              for (const acc of scRes?.resolved_accounts || []) {
-                const chName = acc.platform === 'youtube' ? 'YouTube Shorts' : 'TikTok';
-                const bufCh = CHANNELS.find(c => c.service === acc.platform);
-                console.log(`[Cloud Scheduler] ✓ ${chName} SCHEDULED via Schedule & Chill (Post ID: ${scPostId}, Due: ${dueAtIso})`);
-                dispatched.push({
-                  channel: chName,
-                  channelId: String(acc.account_id),
-                  postId: scPostId,
-                  dueAt: dueAtIso,
-                  status: 'scheduled',
-                  transport: 'schedulenchill'
-                });
-                if (bufCh) {
-                  postsByChannel[bufCh.channelId].push({ id: `sc_${scPostId}_${acc.account_id}`, status: 'scheduled', dueAt: dueAtIso });
+              for (const r of results) {
+                const bufCh = CHANNELS.find(c => c.service === r.platform);
+                if (r.ok) {
+                  console.log(`[Cloud Scheduler] ✓ ${r.channelName} SCHEDULED via PlanVortex (Post ID: ${r.postId}, Due: ${r.dueAt})`);
+                  dispatched.push({
+                    channel: r.channelName,
+                    channelId: r.accountId,
+                    postId: r.postId,
+                    dueAt: r.dueAt,
+                    status: 'scheduled',
+                    transport: 'planvortex'
+                  });
+                  if (bufCh) {
+                    postsByChannel[bufCh.channelId].push({ id: `pv_${r.postId}`, status: 'scheduled', dueAt: r.dueAt });
+                  }
+                } else {
+                  console.error(`[Cloud Scheduler] ✗ ${r.channelName} PlanVortex FAILED:`, r.error);
+                  dispatched.push({
+                    channel: r.channelName,
+                    channelId: r.accountId,
+                    error: r.error,
+                    status: 'error',
+                    transport: 'planvortex'
+                  });
+                  allSuccess = false;
                 }
               }
             } catch (err) {
-              console.error(`[Cloud Scheduler] ✗ Schedule & Chill FAILED:`, err.message);
-              for (const tid of scTargets) {
-                const isYt = scContext.youtubeAccount && tid === scContext.youtubeAccount.id;
+              console.error(`[Cloud Scheduler] ✗ PlanVortex FAILED:`, err.message);
+              for (const t of pvTargets) {
+                const isYt = t === 'youtube';
                 dispatched.push({
                   channel: isYt ? 'YouTube Shorts' : 'TikTok',
-                  channelId: String(tid),
+                  channelId: isYt ? pvContext.youtubeAccount._id : pvContext.tiktokAccount._id,
                   error: err.message,
                   status: 'error',
-                  transport: 'schedulenchill'
+                  transport: 'planvortex'
                 });
               }
               allSuccess = false;
             }
           }
 
-          // 2) Buffer handles Facebook (all slots) + Night YouTube
-          const bufferServicesForSlot = isMorningSlot ? ['facebook'] : ['youtube', 'facebook'];
+          // 2) Buffer handles Facebook Reels (all slots)
+          const bufferServicesForSlot = ['facebook'];
           for (const ch of CHANNELS.filter(c => bufferServicesForSlot.includes(c.service))) {
             console.log(`[Cloud Scheduler] Scheduling Reel on ${ch.channelName} via Buffer for ${dueAtIso}...`);
             try {

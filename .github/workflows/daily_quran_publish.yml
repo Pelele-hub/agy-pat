@@ -1,4 +1,4 @@
-name: Quran Hybrid Scheduler (Schedule & Chill + Buffer)
+name: Quran Hybrid Scheduler (PlanVortex + Buffer)
 
 on:
   schedule:
@@ -23,11 +23,13 @@ jobs:
         with:
           node-version: 24
 
-      - name: Schedule Upcoming Reels (Hybrid S&C + Buffer)
+      - name: Schedule Upcoming Reels (Hybrid PlanVortex + Buffer)
         env:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
-          SCHEDULENCHILL_TOKEN: ${{ secrets.SCHEDULENCHILL_TOKEN }}
-          SCHEDULENCHILL_ENABLED: 'true'
+          PLANVORTEX_CLIENT_ID: ${{ secrets.PLANVORTEX_CLIENT_ID }}
+          PLANVORTEX_CLIENT_SECRET: ${{ secrets.PLANVORTEX_CLIENT_SECRET }}
+          PLANVORTEX_ORGANIZATION_ID: ${{ secrets.PLANVORTEX_ORGANIZATION_ID }}
+          PLANVORTEX_ENABLED: 'true'
           QURAN_BUFFERED_SLOTS: '9'
           FB_DIRECT_ENABLED: 'false'
           FB_IS_AI_GENERATED: 'false'
