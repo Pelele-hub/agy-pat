@@ -2971,22 +2971,6 @@
       "scheduledDueAt": "2026-12-24T09:00:00.000Z",
       "dispatchedPosts": [
         {
-          "channel": "YouTube Shorts",
-          "channelId": "1002",
-          "status": "scheduled",
-          "transport": "schedulenchill",
-          "postId": 31483,
-          "dueAt": "2026-12-24T09:00:00.000Z"
-        },
-        {
-          "channel": "TikTok",
-          "channelId": "1003",
-          "status": "scheduled",
-          "transport": "schedulenchill",
-          "postId": 31483,
-          "dueAt": "2026-12-24T09:00:00.000Z"
-        },
-        {
           "channel": "Facebook Reels",
           "channelId": "6af0714462b70b94b0bde62b",
           "postId": "6b2ae02d955a94e58bef45f7",
@@ -3000,6 +2984,22 @@
           "dueAt": "2026-12-24T09:00:00.000Z",
           "status": "pending_direct",
           "transport": "dailymotion_direct_immediate"
+        },
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b2c335ba24be2046ff8aa6c",
+          "dueAt": "2026-12-24T09:00:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b2c335ba24be2046ff8aa7b",
+          "dueAt": "2026-12-24T09:00:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
         }
       ]
     },
@@ -3023,14 +3023,6 @@
       "scheduledDueAt": "2026-12-24T18:16:00.000Z",
       "dispatchedPosts": [
         {
-          "channel": "TikTok",
-          "channelId": "1003",
-          "postId": 31485,
-          "dueAt": "2026-12-24T18:16:00.000Z",
-          "status": "scheduled",
-          "transport": "schedulenchill"
-        },
-        {
           "channel": "YouTube Shorts",
           "channelId": "6b0ae1038541f09ecbd3a32e",
           "postId": "6b2ae22626d3a0dbe53a3cc6",
@@ -3052,6 +3044,14 @@
           "dueAt": "2026-12-24T18:16:00.000Z",
           "status": "pending_direct",
           "transport": "dailymotion_direct_immediate"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b2c3373a24be2046ff8aa9b",
+          "dueAt": "2026-12-24T18:16:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
         }
       ]
     },
@@ -3075,22 +3075,6 @@
       "scheduledDueAt": "2026-12-25T09:16:00.000Z",
       "dispatchedPosts": [
         {
-          "channel": "TikTok",
-          "channelId": "1003",
-          "postId": 31486,
-          "dueAt": "2026-12-25T09:16:00.000Z",
-          "status": "scheduled",
-          "transport": "schedulenchill"
-        },
-        {
-          "channel": "YouTube Shorts",
-          "channelId": "1002",
-          "postId": 31486,
-          "dueAt": "2026-12-25T09:16:00.000Z",
-          "status": "scheduled",
-          "transport": "schedulenchill"
-        },
-        {
           "channel": "Facebook Reels",
           "channelId": "6af0714462b70b94b0bde62b",
           "postId": "6b2ae233a30292cd831e44f3",
@@ -3104,6 +3088,22 @@
           "dueAt": "2026-12-25T09:16:00.000Z",
           "status": "pending_direct",
           "transport": "dailymotion_direct_immediate"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b2c3399a24be2046ff8aab9",
+          "dueAt": "2026-12-25T09:16:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b2c3399a24be2046ff8aac8",
+          "dueAt": "2026-12-25T09:16:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
         }
       ]
     },
@@ -3204,5 +3204,5 @@
       "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-23T20:05:40.297Z"
+  "updatedAt": "2026-12-23T20:48:25.921Z"
 }
