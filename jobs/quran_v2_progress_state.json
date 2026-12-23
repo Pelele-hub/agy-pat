@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 142,
-  "nextWord": 8,
-  "nextAudioOffsetSec": 3032.029,
+  "nextAyah": 143,
+  "nextWord": 28,
+  "nextAudioOffsetSec": 3085.959,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-23T18:03:29.770Z",
+  "lastRunAt": "2026-12-23T18:09:50.733Z",
   "lastBatch": {
-    "surahRange": "2:140 -> 2:142",
-    "startWord": 1,
-    "endWord": 7,
+    "surahRange": "2:142 -> 2:143",
+    "startWord": 8,
+    "endWord": 27,
     "duration": 63,
-    "audioDuration": 58.583,
-    "category": "ocean_and_seas",
+    "audioDuration": 53.95,
+    "category": "water_and_rivers",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 2973.486,
-    "absEndSec": 3032.069,
-    "outputMp4": "quran_v2_shalabi_1798048811631_output.mp4",
-    "completedAt": "2026-12-23T18:03:29.770Z"
+    "absStartSec": 3032.049,
+    "absEndSec": 3085.999,
+    "outputMp4": "quran_v2_shalabi_1798049185969_output.mp4",
+    "completedAt": "2026-12-23T18:09:50.733Z"
   },
   "history": [
     {
@@ -437,6 +437,14 @@
       "category": "ocean_and_seas",
       "outputFile": "quran_v2_shalabi_1798048811631_output.mp4",
       "timestamp": "2026-12-23T18:03:29.770Z"
+    },
+    {
+      "start": "2:142w8",
+      "end": "2:143w27",
+      "duration": "63.00",
+      "category": "water_and_rivers",
+      "outputFile": "quran_v2_shalabi_1798049185969_output.mp4",
+      "timestamp": "2026-12-23T18:09:50.733Z"
     }
   ]
 }
