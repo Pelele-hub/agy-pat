@@ -3186,7 +3186,23 @@
       "status": "pending",
       "createdAt": "2026-12-23T19:58:51.546Z",
       "publishedAt": null
+    },
+    {
+      "id": "quran_v2_shalabi_1798056340297_lhbhr6",
+      "jobId": "quran_v2_shalabi_1798056107328_output",
+      "title": "Surah Al-Baqarah (2:144 - 2:146)",
+      "caption": "سورة البقرة الآيات (144 - 146)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:144 - 2:146) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1798056107328_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1798056107328_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-23T20:05:40.297Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-23T19:58:51.546Z"
+  "updatedAt": "2026-12-23T20:05:40.297Z"
 }
