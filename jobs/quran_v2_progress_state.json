@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 136,
-  "nextWord": 24,
-  "nextAudioOffsetSec": 2915.386,
+  "nextAyah": 140,
+  "nextWord": 1,
+  "nextAudioOffsetSec": 2973.456,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-23T17:51:59.393Z",
+  "lastRunAt": "2026-12-23T17:57:55.770Z",
   "lastBatch": {
-    "surahRange": "2:133 -> 2:136",
-    "startWord": 27,
-    "endWord": 23,
+    "surahRange": "2:136 -> 2:139",
+    "startWord": 24,
+    "endWord": null,
     "duration": 63,
-    "audioDuration": 58.54,
-    "category": "abstract_and_minimalist_backgrounds",
+    "audioDuration": 58.11,
+    "category": "islamic_architecture",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 2856.886,
-    "absEndSec": 2915.426,
-    "outputMp4": "quran_v2_shalabi_1798048103258_output.mp4",
-    "completedAt": "2026-12-23T17:51:59.393Z"
+    "absStartSec": 2915.386,
+    "absEndSec": 2973.496,
+    "outputMp4": "quran_v2_shalabi_1798048468472_output.mp4",
+    "completedAt": "2026-12-23T17:57:55.770Z"
   },
   "history": [
     {
@@ -421,6 +421,14 @@
       "category": "abstract_and_minimalist_backgrounds",
       "outputFile": "quran_v2_shalabi_1798048103258_output.mp4",
       "timestamp": "2026-12-23T17:51:59.393Z"
+    },
+    {
+      "start": "2:136w24",
+      "end": "2:139",
+      "duration": "63.00",
+      "category": "islamic_architecture",
+      "outputFile": "quran_v2_shalabi_1798048468472_output.mp4",
+      "timestamp": "2026-12-23T17:57:55.771Z"
     }
   ]
 }
