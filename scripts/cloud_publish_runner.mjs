@@ -556,6 +556,77 @@ export async function runDailyPublish({ dryRun = false } = {}) {
     }
   }
 
+  // Auto-heal any transient Buffer errors on upcoming partially_scheduled items
+  for (const item of items) {
+    if (item.status !== 'partially_scheduled') continue;
+    const bufErrors = (item.dispatchedPosts || []).filter(
+      d => (!d.transport || d.transport === 'buffer') && d.status === 'error'
+    );
+    if (bufErrors.length === 0) continue;
+
+    const targetIso = item.scheduledDueAt || item.scheduledSlot ||
+      (item.dispatchedPosts || []).find(d => d.dueAt)?.dueAt;
+    if (!targetIso) continue;
+    const targetMs = new Date(targetIso).getTime();
+    if (!Number.isFinite(targetMs) || targetMs <= Date.now() + MIN_LEAD_MS) continue;
+
+    if (dryRun) {
+      console.log(`[Cloud Scheduler] [dryRun] Would retry Buffer for "${item.title || item.id}" at ${targetIso}`);
+      continue;
+    }
+
+    for (const errEntry of bufErrors) {
+      const ch = CHANNELS.find(c => c.channelId === errEntry.channelId || c.channelName === errEntry.channel);
+      if (!ch) continue;
+      const existing = (postsByChannel[ch.channelId] || []).find(p => {
+        const pm = p.dueAt ? new Date(p.dueAt).getTime() : NaN;
+        return Number.isFinite(pm) && Math.abs(pm - targetMs) <= FIVE_MINUTES_MS;
+      });
+      if (existing) {
+        errEntry.postId = existing.id;
+        errEntry.dueAt = existing.dueAt || targetIso;
+        errEntry.status = existing.status || 'scheduled';
+        delete errEntry.error;
+        queueDirty = true;
+        console.log(`[Cloud Scheduler] ✓ Buffer ${ch.channelName} already scheduled (${existing.id}) for "${item.title || item.id}"`);
+        continue;
+      }
+      try {
+        const res = await createBufferPost({
+          channelId: ch.channelId,
+          service: ch.service,
+          facebookType: 'reel',
+          text: item.caption,
+          title: item.title,
+          videoUrl: item.cloudVideoUrl,
+          dueAt: targetIso
+        });
+        const post = res.data?.createPost?.post;
+        if (post && post.id && post.status !== 'error') {
+          errEntry.postId = post.id;
+          errEntry.dueAt = post.dueAt || targetIso;
+          errEntry.status = post.status;
+          delete errEntry.error;
+          postsByChannel[ch.channelId].push({ id: post.id, status: post.status, dueAt: errEntry.dueAt });
+          queueDirty = true;
+          console.log(`[Cloud Scheduler] ✓ Retried Buffer ${ch.channelName} for "${item.title || item.id}" (Post ID: ${post.id}, Due: ${errEntry.dueAt})`);
+        } else {
+          errEntry.error = res.data?.createPost?.message || JSON.stringify(res.errors || res);
+          queueDirty = true;
+          console.error(`[Cloud Scheduler] ✗ Buffer retry failed (${ch.channelName}):`, errEntry.error);
+        }
+      } catch (err) {
+        errEntry.error = err.message;
+        queueDirty = true;
+        console.error(`[Cloud Scheduler] ✗ Buffer retry exception (${ch.channelName}):`, err.message);
+      }
+    }
+    if ((item.dispatchedPosts || []).every(d => d.status !== 'error')) {
+      item.status = 'scheduled';
+      queueDirty = true;
+    }
+  }
+
   if (youtubeImmediatePublic) {
     const nowMs = Date.now();
     const dueEntries = [];
