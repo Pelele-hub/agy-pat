@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 143,
-  "nextWord": 28,
-  "nextAudioOffsetSec": 3085.959,
+  "nextAyah": 144,
+  "nextWord": 30,
+  "nextAudioOffsetSec": 3140.049,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-23T18:09:50.733Z",
+  "lastRunAt": "2026-12-23T19:58:51.548Z",
   "lastBatch": {
-    "surahRange": "2:142 -> 2:143",
-    "startWord": 8,
-    "endWord": 27,
+    "surahRange": "2:143 -> 2:144",
+    "startWord": 28,
+    "endWord": 29,
     "duration": 63,
-    "audioDuration": 53.95,
-    "category": "water_and_rivers",
+    "audioDuration": 54.07,
+    "category": "mountains_and_valleys",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 3032.049,
-    "absEndSec": 3085.999,
-    "outputMp4": "quran_v2_shalabi_1798049185969_output.mp4",
-    "completedAt": "2026-12-23T18:09:50.733Z"
+    "absStartSec": 3086.019,
+    "absEndSec": 3140.089,
+    "outputMp4": "quran_v2_shalabi_1798055726203_output.mp4",
+    "completedAt": "2026-12-23T19:58:51.548Z"
   },
   "history": [
     {
@@ -445,6 +445,14 @@
       "category": "water_and_rivers",
       "outputFile": "quran_v2_shalabi_1798049185969_output.mp4",
       "timestamp": "2026-12-23T18:09:50.733Z"
+    },
+    {
+      "start": "2:143w28",
+      "end": "2:144w29",
+      "duration": "63.00",
+      "category": "mountains_and_valleys",
+      "outputFile": "quran_v2_shalabi_1798055726203_output.mp4",
+      "timestamp": "2026-12-23T19:58:51.549Z"
     }
   ]
 }
