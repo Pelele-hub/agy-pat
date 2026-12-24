@@ -2968,7 +2968,7 @@
       "isAiGenerated": false,
       "status": "scheduled",
       "createdAt": "2026-12-19T21:11:24.568Z",
-      "publishedAt": null,
+      "publishedAt": "2026-12-24T14:57:42.754Z",
       "scheduledAt": "2026-12-22T20:40:13.541Z",
       "scheduledSlot": "2026-12-24T09:00:00.000Z",
       "scheduledDueAt": "2026-12-24T09:00:00.000Z",
@@ -2984,9 +2984,12 @@
         {
           "channel": "Dailymotion",
           "channelId": "x6xxdwq",
-          "dueAt": "2026-12-24T09:00:00.000Z",
-          "status": "pending_direct",
-          "transport": "dailymotion_direct_immediate"
+          "dueAt": "2026-12-24T14:57:41Z",
+          "status": "sent",
+          "transport": "dailymotion_direct_immediate",
+          "postId": "xc800f6",
+          "publishedAt": "2026-12-24T14:57:42.754Z",
+          "externalLink": "https://www.dailymotion.com/video/xc800f6"
         },
         {
           "channel": "YouTube Shorts",
@@ -3382,10 +3385,46 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-23T20:05:40.297Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-24T14:57:53.012Z",
+      "scheduledSlot": "2026-12-28T10:04:00.000Z",
+      "scheduledDueAt": "2026-12-28T10:04:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b2d32f08cc2e5e63cb6e1b0",
+          "dueAt": "2026-12-28T10:04:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b2d32f08cc2e5e63cb6e1c0",
+          "dueAt": "2026-12-28T10:04:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b2d32f0d256f8ae321f9428",
+          "dueAt": "2026-12-28T10:04:00.000Z",
+          "status": "scheduled",
+          "transport": "buffer"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2026-12-28T10:04:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-23T20:52:24.435Z"
+  "updatedAt": "2026-12-24T14:57:53.012Z"
 }
