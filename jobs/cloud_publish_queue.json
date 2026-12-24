@@ -3023,7 +3023,7 @@
       "isAiGenerated": false,
       "status": "scheduled",
       "createdAt": "2026-12-19T21:17:44.053Z",
-      "publishedAt": null,
+      "publishedAt": "2026-12-24T21:56:01.775Z",
       "scheduledAt": "2026-12-22T20:48:39.204Z",
       "scheduledSlot": "2026-12-24T18:16:00.000Z",
       "scheduledDueAt": "2026-12-24T18:16:00.000Z",
@@ -3047,9 +3047,12 @@
         {
           "channel": "Dailymotion",
           "channelId": "x6xxdwq",
-          "dueAt": "2026-12-24T18:16:00.000Z",
-          "status": "pending_direct",
-          "transport": "dailymotion_direct_immediate"
+          "dueAt": "2026-12-24T21:56:00Z",
+          "status": "sent",
+          "transport": "dailymotion_direct_immediate",
+          "postId": "xc832k2",
+          "publishedAt": "2026-12-24T21:56:01.775Z",
+          "externalLink": "https://www.dailymotion.com/video/xc832k2"
         },
         {
           "channel": "TikTok",
@@ -3426,5 +3429,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-24T14:57:53.012Z"
+  "updatedAt": "2026-12-24T21:56:01.775Z"
 }
