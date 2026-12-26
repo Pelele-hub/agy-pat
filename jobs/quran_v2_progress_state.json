@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 146,
-  "nextWord": 8,
-  "nextAudioOffsetSec": 3193.419,
+  "nextAyah": 150,
+  "nextWord": 1,
+  "nextAudioOffsetSec": 3249.729,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-23T20:05:40.300Z",
+  "lastRunAt": "2026-12-26T16:13:33.640Z",
   "lastBatch": {
-    "surahRange": "2:144 -> 2:146",
-    "startWord": 30,
-    "endWord": 7,
+    "surahRange": "2:146 -> 2:149",
+    "startWord": 8,
+    "endWord": null,
     "duration": 63,
-    "audioDuration": 53.4,
-    "category": "forests_and_trees",
+    "audioDuration": 56.32,
+    "category": "flowers_and_blossoms",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 3140.059,
-    "absEndSec": 3193.459,
-    "outputMp4": "quran_v2_shalabi_1798056107328_output.mp4",
-    "completedAt": "2026-12-23T20:05:40.300Z"
+    "absStartSec": 3193.449,
+    "absEndSec": 3249.769,
+    "outputMp4": "quran_v2_shalabi_1798301401582_output.mp4",
+    "completedAt": "2026-12-26T16:13:33.640Z"
   },
   "history": [
     {
@@ -461,6 +461,14 @@
       "category": "forests_and_trees",
       "outputFile": "quran_v2_shalabi_1798056107328_output.mp4",
       "timestamp": "2026-12-23T20:05:40.300Z"
+    },
+    {
+      "start": "2:146w8",
+      "end": "2:149",
+      "duration": "63.00",
+      "category": "flowers_and_blossoms",
+      "outputFile": "quran_v2_shalabi_1798301401582_output.mp4",
+      "timestamp": "2026-12-26T16:13:33.640Z"
     }
   ]
 }
