@@ -2924,9 +2924,12 @@
         {
           "channel": "YouTube Shorts",
           "channelId": "6b0ae1038541f09ecbd3a32e",
-          "dueAt": "2026-12-23T18:00:00.000Z",
-          "status": "pending_direct",
-          "transport": "youtube_direct_immediate"
+          "dueAt": "2026-12-26T14:19:46Z",
+          "status": "sent",
+          "transport": "youtube_direct_immediate",
+          "postId": "xHkiI9kTZCo",
+          "publishedAt": "2026-12-26T14:19:48.639Z",
+          "externalLink": "https://www.youtube.com/watch?v=xHkiI9kTZCo"
         },
         {
           "channel": "TikTok",
@@ -3188,7 +3191,7 @@
       "isAiGenerated": false,
       "status": "scheduled",
       "createdAt": "2026-12-23T17:57:55.768Z",
-      "publishedAt": null,
+      "publishedAt": "2026-12-26T14:19:55.198Z",
       "scheduledAt": "2026-12-23T20:49:53.999Z",
       "scheduledSlot": "2026-12-26T09:32:00.000Z",
       "scheduledDueAt": "2026-12-26T09:32:00.000Z",
@@ -3220,9 +3223,12 @@
         {
           "channel": "Dailymotion",
           "channelId": "x6xxdwq",
-          "dueAt": "2026-12-26T09:32:00.000Z",
-          "status": "pending_direct",
-          "transport": "dailymotion_direct_immediate"
+          "dueAt": "2026-12-26T14:19:53Z",
+          "status": "sent",
+          "transport": "dailymotion_direct_immediate",
+          "postId": "xc8imzu",
+          "publishedAt": "2026-12-26T14:19:55.198Z",
+          "externalLink": "https://www.dailymotion.com/video/xc8imzu"
         }
       ]
     },
@@ -3435,5 +3441,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-25T21:55:01.909Z"
+  "updatedAt": "2026-12-26T14:19:55.199Z"
 }
