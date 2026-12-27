@@ -3335,7 +3335,9 @@
           "channelId": "x6xxdwq",
           "dueAt": "2026-12-27T09:48:00.000Z",
           "status": "pending_direct",
-          "transport": "dailymotion_direct_immediate"
+          "transport": "dailymotion_direct_immediate",
+          "error": "Unexpected token 'o', \"no healthy upstream\" is not valid JSON",
+          "lastAttemptAt": "2026-12-27T14:42:44.431Z"
         }
       ]
     },
@@ -3704,5 +3706,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-26T20:46:37.026Z"
+  "updatedAt": "2026-12-27T14:42:44.431Z"
 }
