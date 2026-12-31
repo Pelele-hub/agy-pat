@@ -1,25 +1,25 @@
 {
   "currentSurah": 2,
-  "nextAyah": 167,
-  "nextWord": 1,
-  "nextAudioOffsetSec": 3636.197,
+  "nextAyah": 169,
+  "nextWord": 5,
+  "nextAudioOffsetSec": 3694.118,
   "reciter": "Sheikh Ahmad Al Shalabi",
   "reciterArabic": "الشيخ أحمد الشلبي",
   "source": "way2quran.com",
-  "lastRunAt": "2026-12-31T21:39:52.177Z",
+  "lastRunAt": "2026-12-31T21:46:36.878Z",
   "lastBatch": {
-    "surahRange": "2:165 -> 2:166",
+    "surahRange": "2:167 -> 2:169",
     "startWord": 1,
-    "endWord": null,
+    "endWord": 4,
     "duration": 63,
-    "audioDuration": 54.73,
-    "category": "wildlife_and_animals",
+    "audioDuration": 57.941,
+    "category": "countryside_and_rural_life",
     "imageDuration": 16.2,
     "imageCount": 4,
-    "absStartSec": 3581.507,
-    "absEndSec": 3636.237,
-    "outputMp4": "quran_v2_shalabi_1798752963673_output.mp4",
-    "completedAt": "2026-12-31T21:39:52.177Z"
+    "absStartSec": 3636.217,
+    "absEndSec": 3694.158,
+    "outputMp4": "quran_v2_shalabi_1798753364235_output.mp4",
+    "completedAt": "2026-12-31T21:46:36.878Z"
   },
   "history": [
     {
@@ -525,6 +525,14 @@
       "category": "wildlife_and_animals",
       "outputFile": "quran_v2_shalabi_1798752963673_output.mp4",
       "timestamp": "2026-12-31T21:39:52.177Z"
+    },
+    {
+      "start": "2:167",
+      "end": "2:169w4",
+      "duration": "63.00",
+      "category": "countryside_and_rural_life",
+      "outputFile": "quran_v2_shalabi_1798753364235_output.mp4",
+      "timestamp": "2026-12-31T21:46:36.878Z"
     }
   ]
 }
