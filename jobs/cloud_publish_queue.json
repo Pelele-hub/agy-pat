@@ -3727,7 +3727,23 @@
           "externalLink": "https://www.dailymotion.com/video/xca2f1i"
         }
       ]
+    },
+    {
+      "id": "quran_v2_shalabi_1798752334272_usj4wg",
+      "jobId": "quran_v2_shalabi_1798752028762_output",
+      "title": "Surah Al-Baqarah (2:160 - 2:164)",
+      "caption": "سورة البقرة الآيات (160 - 164)\nبصوت الشيخ أحمد الشلبي تلاوة خاشعة تريح القلوب.\n\nSurah Al-Baqarah (2:160 - 2:164) recited with deep serenity by Sheikh Ahmad Al Shalabi.\n\n#Quran #القرآن_الكريم #قرآن #NATURE",
+      "videoFilename": "quran_v2_shalabi_1798752028762_output.mp4",
+      "cloudVideoUrl": "https://github.com/Pelele-hub/agy-pat/releases/download/stock-videos/quran_v2_shalabi_1798752028762_output.mp4",
+      "surah": 2,
+      "reciter": "Sheikh Ahmad Al Shalabi",
+      "engine": "quran_v2_shalabi",
+      "visualBackend": "pixabay",
+      "isAiGenerated": false,
+      "status": "pending",
+      "createdAt": "2026-12-31T21:25:34.272Z",
+      "publishedAt": null
     }
   ],
-  "updatedAt": "2026-12-31T15:30:39.200Z"
+  "updatedAt": "2026-12-31T21:25:34.272Z"
 }
