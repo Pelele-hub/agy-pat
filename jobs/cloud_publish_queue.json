@@ -3740,9 +3740,45 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-31T21:25:34.272Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-31T21:47:11.189Z",
+      "scheduledSlot": "2027-01-01T09:00:00.000Z",
+      "scheduledDueAt": "2027-01-01T09:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b36cd5e3d17ac244da37e47",
+          "dueAt": "2027-01-01T09:00:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b36cd5e3d17ac244da37e57",
+          "dueAt": "2027-01-01T09:00:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b36cd5ebb0f54f22d1a69a9",
+          "dueAt": "2027-01-01T09:00:00.000Z",
+          "status": "scheduled",
+          "transport": "buffer"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2027-01-01T09:00:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1798752787107_s3fthx",
@@ -3756,9 +3792,45 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-31T21:33:07.107Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-31T21:47:17.773Z",
+      "scheduledSlot": "2027-01-01T18:00:00.000Z",
+      "scheduledDueAt": "2027-01-01T18:00:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b36cd643d17ac244da37e77",
+          "dueAt": "2027-01-01T18:00:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b36cd653d17ac244da37e87",
+          "dueAt": "2027-01-01T18:00:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b36cd652d966fc1e36ab41b",
+          "dueAt": "2027-01-01T18:00:00.000Z",
+          "status": "scheduled",
+          "transport": "buffer"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2027-01-01T18:00:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1798753192174_s9rmiu",
@@ -3772,9 +3844,45 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-31T21:39:52.174Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-31T21:47:23.808Z",
+      "scheduledSlot": "2027-01-02T09:16:00.000Z",
+      "scheduledDueAt": "2027-01-02T09:16:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b36cd6b3d17ac244da37ea6",
+          "dueAt": "2027-01-02T09:16:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b36cd6b3d17ac244da37eb6",
+          "dueAt": "2027-01-02T09:16:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b36cd6b7dc5efb273e5d125",
+          "dueAt": "2027-01-02T09:16:00.000Z",
+          "status": "scheduled",
+          "transport": "buffer"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2027-01-02T09:16:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     },
     {
       "id": "quran_v2_shalabi_1798753596875_49stkz",
@@ -3788,10 +3896,46 @@
       "engine": "quran_v2_shalabi",
       "visualBackend": "pixabay",
       "isAiGenerated": false,
-      "status": "pending",
+      "status": "scheduled",
       "createdAt": "2026-12-31T21:46:36.875Z",
-      "publishedAt": null
+      "publishedAt": null,
+      "scheduledAt": "2026-12-31T21:47:30.983Z",
+      "scheduledSlot": "2027-01-02T18:16:00.000Z",
+      "scheduledDueAt": "2027-01-02T18:16:00.000Z",
+      "dispatchedPosts": [
+        {
+          "channel": "YouTube Shorts",
+          "channelId": "6b2c2ab9a24be2046ff89af2",
+          "postId": "6b36cd723d17ac244da37ed5",
+          "dueAt": "2027-01-02T18:16:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "TikTok",
+          "channelId": "6b2c2e99a24be2046ff89fa9",
+          "postId": "6b36cd723d17ac244da37ee5",
+          "dueAt": "2027-01-02T18:16:00.000Z",
+          "status": "scheduled",
+          "transport": "planvortex"
+        },
+        {
+          "channel": "Facebook Reels",
+          "channelId": "6af0714462b70b94b0bde62b",
+          "postId": "6b36cd725871fb99d51830da",
+          "dueAt": "2027-01-02T18:16:00.000Z",
+          "status": "scheduled",
+          "transport": "buffer"
+        },
+        {
+          "channel": "Dailymotion",
+          "channelId": "x6xxdwq",
+          "dueAt": "2027-01-02T18:16:00.000Z",
+          "status": "pending_direct",
+          "transport": "dailymotion_direct_immediate"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-31T21:46:36.875Z"
+  "updatedAt": "2026-12-31T21:47:30.983Z"
 }
