@@ -3797,7 +3797,7 @@
       "isAiGenerated": false,
       "status": "scheduled",
       "createdAt": "2026-12-31T21:33:07.107Z",
-      "publishedAt": null,
+      "publishedAt": "2027-01-01T22:39:37.168Z",
       "scheduledAt": "2026-12-31T21:47:17.773Z",
       "scheduledSlot": "2027-01-01T18:00:00.000Z",
       "scheduledDueAt": "2027-01-01T18:00:00.000Z",
@@ -3829,9 +3829,12 @@
         {
           "channel": "Dailymotion",
           "channelId": "x6xxdwq",
-          "dueAt": "2027-01-01T18:00:00.000Z",
-          "status": "pending_direct",
-          "transport": "dailymotion_direct_immediate"
+          "dueAt": "2027-01-01T22:39:35Z",
+          "status": "sent",
+          "transport": "dailymotion_direct_immediate",
+          "postId": "xcaejoi",
+          "publishedAt": "2027-01-01T22:39:37.168Z",
+          "externalLink": "https://www.dailymotion.com/video/xcaejoi"
         }
       ]
     },
@@ -3940,5 +3943,5 @@
       ]
     }
   ],
-  "updatedAt": "2027-01-01T15:55:57.754Z"
+  "updatedAt": "2027-01-01T22:39:37.168Z"
 }
